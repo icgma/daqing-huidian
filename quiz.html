@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>研学自测 · 《钦定大清会典》数字研学馆</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%239E2A22'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23FDFBF6' font-family='serif' font-size='34' font-weight='bold'%3E典%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="quiz" data-mode="dual" data-lang="zh">
+
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <div id="siteHeader"></div>
+
+  <main>
+    <section id="quiz-arena" class="chapter">
+      <div class="container quiz-container">
+        <div class="chapter-header">
+          <div class="chapter-kicker" data-i18n="kicker">第五章 · 闯关验收</div>
+          <h2 data-i18n="h1">研学自测：测测你对清代官制与《大清会典》掌握几成</h2>
+          <p class="prose-short" data-i18n="short">共 8 道由浅入深的交互考题，覆盖高中历史核心考点与大学文献考据方法。</p>
+        </div>
+
+        <div class="card">
+          <div class="quiz-progress-row">
+            <span id="quizProgressText">第 1 / 8 题</span>
+            <span class="tag tag-cinnabar" data-i18n="badge">实时解析 · 错题回链</span>
+          </div>
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quizProgressFill" style="width:0%;"></div>
+          </div>
+          <div id="quizBody"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="page-pager" id="pagePager" aria-label="展厅翻页导航"></nav>
+  <div id="siteFooter"></div>
+
+  <div class="svg-tooltip" id="svgTooltip" role="status" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data/ui_i18n.js"></script>
+  <script src="js/data/huidian_static_data.js"></script>
+  <script src="js/data/huidian_static_en.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>帝国中枢与十八省职官架构 · 《钦定大清会典》数字研学馆</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%239E2A22'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23FDFBF6' font-family='serif' font-size='34' font-weight='bold'%3E典%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="architecture" data-mode="dual" data-lang="zh">
+
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <div id="siteHeader"></div>
+
+  <main>
+    <section id="architecture" class="chapter chapter--warm">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-kicker" data-i18n="kicker">第二章 · 职官体系</div>
+          <h2 data-i18n="h1">帝国的操作系统：中央权力枢纽与地方十八省</h2>
+          <p class="prose-short" data-i18n="short">清代中央讲究“满汉并用”，地方则靠“总督、巡抚、藩臬二司”互相盯着。</p>
+          <p class="prose" data-i18n="p1">
+            翻开《大清会典》的目录，最先看到的不是负责行政的吏户礼兵刑工六部，而是管皇室家谱的宗人府，紧接着才是内阁和军机处。六部则是帝国干活的六大主力部门，每个部门按规矩都得同时配一名满族尚书和一名汉族尚书，遇到蒙古、西藏与新疆边疆事务，清廷还独创了全由满蒙官员坐镇的理藩院。
+          </p>
+          <p class="prose" data-i18n="p2">
+            这套体系最聪明也最紧张的设计藏在省一级。一省最高行政长官巡抚和管两三省军政的总督固然位高权重，但皇帝同时在省里安插了管钱的布政使和管案子的按察使。这两位副手官品虽只比巡抚低半级到一级，却有权跳过总督和巡抚，直接把秘密奏折递到皇帝桌前。
+          </p>
+        </div>
+
+        <figure class="museum-figure museum-banner">
+          <img src="assets/images/six_ministries_governance.png" alt="青绿工笔长卷描绘清代大运河漕运粮船、科举考棚、八百里加急驿马与黄河堤工">
+          <figcaption data-i18n="imgCap">图 2-1：六部政务实景长卷意象——从左至右依次展现户部漕粮储运、礼部科举文风、兵部驿传急递与工部河防筑堤。</figcaption>
+        </figure>
+
+        <div class="org-layout">
+          <div class="card">
+            <h3 style="margin-bottom:6px;" data-i18n="orgTitle">交互图 2 · 点击任一衙门，直读《会典》原文与职场权力关系</h3>
+            <p style="font-size:0.85rem;color:var(--ink-muted);margin:0 0 12px;" data-i18n="orgDesc">图谱涵盖中枢、六部、边疆与监察三院及十八省封疆大吏，点击任意方框即可联动右侧拆解面板。</p>
+            <div class="chart-wrap" id="orgChartContainer"></div>
+          </div>
+
+          <aside class="card-imperial" id="institutionInspector" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="page-pager" id="pagePager" aria-label="展厅翻页导航"></nav>
+  <div id="siteFooter"></div>
+
+  <div class="svg-tooltip" id="svgTooltip" role="status" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data/ui_i18n.js"></script>
+  <script src="js/data/huidian_static_data.js"></script>
+  <script src="js/data/huidian_static_en.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

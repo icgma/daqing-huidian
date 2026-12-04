@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《大清会典》原典精读室与文献工具箱 · 《钦定大清会典》数字研学馆</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%239E2A22'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23FDFBF6' font-family='serif' font-size='34' font-weight='bold'%3E典%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="sources" data-mode="dual" data-lang="zh">
+
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <div id="siteHeader"></div>
+
+  <main>
+    <section id="primary-sources" class="chapter chapter--warm">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-kicker" data-i18n="kicker">第四章 · 原典与文献</div>
+          <h2 data-i18n="h1">《大清会典》原典精读室与学术科研指南</h2>
+          <p class="prose-short" data-i18n="short">一边读文言原典配白话串讲，一边直接复制学术论文标准引文并直达一线科研数据库。</p>
+        </div>
+
+        <div class="card" style="margin-bottom:28px;">
+          <div class="source-tabs" id="sourceTabs"></div>
+          <div id="primarySourceStage"></div>
+        </div>
+
+        <div class="research-only">
+          <h3 style="margin-bottom:14px;" data-i18n="debatesTitle">大学与学术史焦点：《大清会典》究竟是什么性质的文献？</h3>
+          <div class="grid-3" id="academicDebatesGrid" style="margin-bottom:28px;"></div>
+
+          <div class="grid-2" style="margin-bottom:24px;">
+            <div class="card">
+              <h4 style="margin-bottom:10px;" data-i18n="editionsTitle">科研首选权威版本与点校影印指南</h4>
+              <ul id="editionsList" style="padding-left:18px;margin:0;font-size:0.9rem;color:var(--ink-secondary);"></ul>
+            </div>
+            <div class="card">
+              <h4 style="margin-bottom:10px;" data-i18n="pitfallsTitle">写清史论文的三大实操防坑准则</h4>
+              <ol data-i18n-html="pitfallsList" style="padding-left:18px;margin:0;font-size:0.9rem;color:var(--ink-secondary);line-height:1.75;">
+                <li><strong>先查正典立坐标，再查事例追年份</strong>：正典定下“谁管什么”，《会典事例》才写明“某年某月上谕怎么改”。</li>
+                <li><strong>看清是哪朝版本</strong>：写乾隆年事不可径引光绪《会典》卷三军机处当作乾隆初年成法。</li>
+                <li><strong>切忌望文生义混淆文书类别</strong>：清代户工二部常规“奏销”黄册与题本虽字面带“奏”字，实属按例核算的日常公文，不可径同于皇帝特许密折。</li>
+              </ol>
+            </div>
+          </div>
+
+          <h3 style="margin-bottom:14px;" data-i18n="dbTitle">推荐开放数字人文与清史一手数据库导航</h3>
+          <div class="grid-3" id="databasesGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="page-pager" id="pagePager" aria-label="展厅翻页导航"></nav>
+  <div id="siteFooter"></div>
+
+  <div class="svg-tooltip" id="svgTooltip" role="status" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data/ui_i18n.js"></script>
+  <script src="js/data/huidian_static_data.js"></script>
+  <script src="js/data/huidian_static_en.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

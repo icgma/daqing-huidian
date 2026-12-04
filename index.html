@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《钦定大清会典》数字研学馆 · 总览导览</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%239E2A22'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23FDFBF6' font-family='serif' font-size='34' font-weight='bold'%3E典%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Bilingual Chinese/English multi-page historical learning and research portal on the Daqing Huidian (《大清会典》) for high-school learners and university researchers.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home" data-mode="dual" data-lang="zh">
+
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <div id="siteHeader"></div>
+
+  <main>
+    <section id="hero" class="hero">
+      <img src="assets/images/hero_forbidden_city_archive.png" alt="清晨紫禁城太和殿与内阁档案库房青绿山水界画" class="hero-bg">
+      <div class="hero-scrim"></div>
+      <div class="hero-content">
+        <div class="hero-top-row">
+          <div class="hero-badge" data-i18n="heroBadge">清代最高官修行政法典 · 高中学习与大学科研导览门户</div>
+          <button type="button" class="hero-inspect-btn" id="heroInspectBtn" data-i18n="heroInspect">🔍 鉴赏太和殿界画全图</button>
+        </div>
+        <h1 data-i18n="heroH1">《大清会典》：一部给大清帝国定规矩的“国家说明书”</h1>
+        <p class="deck" data-i18n="heroDeck">
+          假如今天把你空降到清代州县担任知县，或调入京城六部主理政务，面对宗室、官阶、财政奏销与公文规制，你该依循哪部典章？清代从康熙二十三年到光绪二十五年，五位皇帝先后主持编纂《大清会典》，把皇室宗法、百官品级、六部职掌乃至晚清外交全部写入典册。本馆设立五大专题展厅，带高中生读懂制度脉络，也陪大学研究者直击百卷目录与原典考据。
+        </p>
+
+        <div class="hero-actions">
+          <a href="reigns.html" class="btn btn-primary" data-i18n="cta1">开启第一展厅：五朝修典 →</a>
+          <a href="architecture.html" class="btn btn-outline-light" data-i18n="cta2">探索帝国中枢与十八省架构</a>
+          <a href="sources.html" class="btn btn-outline-light" data-i18n="cta3">直达原典精读与引文库</a>
+        </div>
+
+        <div class="hero-kpis">
+          <div class="kpi-card">
+            <div class="kpi-num" data-i18n="kpi1Num">5 朝纂修</div>
+            <div class="kpi-label" data-i18n="kpi1Lbl">康熙 · 雍正 · 乾隆 · 嘉庆 · 光绪</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num" data-i18n="kpi2Num">1,590 卷</div>
+            <div class="kpi-label" data-i18n="kpi2Lbl">光绪朝定本：正典 100 + 事例 1220 + 图 270</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num" data-i18n="kpi3Num">215 年</div>
+            <div class="kpi-label" data-i18n="kpi3Lbl">从 1684 年初修到 1899 年告成的制度长河</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num" data-i18n="kpi4Num">18 级官阶</div>
+            <div class="kpi-label" data-i18n="kpi4Lbl">文禽武兽补服与风宪獬豸冠服定制</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 研学路线指引 -->
+    <section class="chapter">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-kicker" data-i18n="pathwaysKicker">研学路线指引</div>
+          <h2 data-i18n="pathwaysH2">选择最适合你的游览路线</h2>
+          <p class="prose-short" data-i18n="pathwaysDeck">你可以点击顶部随时切换视角与语言，也可以直接按身份进入专属导览路线。</p>
+        </div>
+
+        <div class="pathway-grid">
+          <article class="card-imperial learning-accent">
+            <span class="tag tag-gold" data-i18n="pathLearnBadge">高中生 · 历史通识路线</span>
+            <h3 style="margin:10px 0 8px;" data-i18n="pathLearnTitle">从官服、中枢架构到历史考点</h3>
+            <p class="prose" style="font-size:0.95rem;" data-i18n="pathLearnDesc">
+              少背枯燥条文，先看懂官员胸前的飞禽走兽为什么能当名片，再理清中枢军机与地方督抚的制衡逻辑，最后通过 8 道闯关题巩固高考核心制度脉络。
+            </p>
+            <a href="ranks.html" class="btn btn-primary btn-sm" data-i18n="pathLearnBtn">按学习路线逛展厅</a>
+          </article>
+
+          <article class="card-imperial research-accent">
+            <span class="tag tag-indigo" data-i18n="pathResBadge">大学生 · 历史与文献科研路线</span>
+            <h3 style="margin:10px 0 8px;" data-i18n="pathResTitle">从典例分编到原典文本深度考据</h3>
+            <p class="prose" style="font-size:0.95rem;" data-i18n="pathResDesc">
+              直击乾隆与光绪百卷目录的权力结构变迁，精读《会典》核心条文与学术史争鸣，并一键复制国标与国际引文格式直达公开一手数据库。
+            </p>
+            <a href="sources.html" class="btn btn-outline-dark btn-sm" data-i18n="pathResBtn">直达原典与文献工具箱</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 五大专题展厅导览 -->
+    <section class="chapter chapter--warm">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-kicker" data-i18n="galleriesKicker">五大专题展厅</div>
+          <h2 data-i18n="galleriesH2">点击进入独立专题页面，图文并茂深度学习</h2>
+          <p class="prose-short" data-i18n="galleriesDeck">每个展厅均独立成页，保留你的语言与视角偏好，支持流畅跨页研读。</p>
+        </div>
+
+        <div class="gallery-grid" id="homeGalleryGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="page-pager" id="pagePager" aria-label="展厅翻页导航"></nav>
+  <div id="siteFooter"></div>
+
+  <div class="svg-tooltip" id="svgTooltip" role="status" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data/ui_i18n.js"></script>
+  <script src="js/data/huidian_static_data.js"></script>
+  <script src="js/data/huidian_static_en.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

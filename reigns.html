@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>五朝修典与制度时间轴 · 《钦定大清会典》数字研学馆</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%239E2A22'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23FDFBF6' font-family='serif' font-size='34' font-weight='bold'%3E典%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="reigns" data-mode="dual" data-lang="zh">
+
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <div id="siteHeader"></div>
+
+  <main>
+    <section id="five-reigns" class="chapter">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-kicker" data-i18n="kicker">第一章 · 典册源流</div>
+          <h2 data-i18n="h1">五朝修典与制度时间轴：从 162 卷到 1,590 卷</h2>
+          <p class="prose-short" data-i18n="short">清朝立国近三百年，光靠一部死法典管不住日新月异的疆域和政务，于是五位皇帝接力把规矩越修越细。</p>
+          <p class="prose" data-i18n="p1">
+            康熙二十三年，清军入关刚满四十年，朝廷照着明朝旧书的模式，编出第一部 162 卷的《大清会典》。那时候规矩写得直来直去，每个部委占几卷，后面直接挂着一堆历年处理过的小案件。到了雍正十年，皇帝推进税制改革、新设军机房，书里装进的条例越来越多，整部书一口气膨大到 250 卷。
+          </p>
+          <p class="prose" data-i18n="p2">
+            真正让这部书脱胎换骨的是乾隆十二年。乾隆皇帝发现，旧书把百年不变的根本制度和随时修改的临时办法混在一起，后人翻书经常不知道哪条还能用、哪条早改了。他索性把书劈成两半：不可轻动的大原则缩编成 100 卷正典，具体办案细则全拆进 180 卷《则例》，这便是清代政书史上著名的“以典为纲，以则为目”。到了嘉庆与光绪两朝，朝廷又把礼器、官服和全国地图单独抽出来画成《大清会典图》，最终在 1899 年凑成正典、事例与图合计 1,590 卷的百科巨著。
+          </p>
+        </div>
+
+        <div class="grid-split">
+          <div class="card">
+            <h3 style="margin-bottom:8px;" data-i18n="chartTitle">交互图 1A · 五朝《大清会典》卷帙结构演进</h3>
+            <p style="font-size:0.86rem;color:var(--ink-muted);margin:0 0 14px;" data-i18n="chartDesc">点击下方朝代标签或柱状图，查看每一朝的修纂起止年份、总裁官与体例革新。</p>
+            <div class="reign-tabs" id="reignTabs"></div>
+            <div class="chart-wrap" id="fiveReignsChart"></div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="card-imperial" id="reignDetailCard"></div>
+            <figure class="museum-figure">
+              <img src="assets/images/woodblock_huidian_scroll.png" alt="清代武英殿靛蓝布面函套线装古籍、朱漆雕花印盒、御制卷轴与端砚馆藏陈列">
+              <figcaption data-i18n="imgCap">图 1-1：清代官修政书典藏意象（靛蓝函套线装书卷、雕漆印匣与古旧舆图卷轴）。</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div id="codification-gantt" class="card" style="margin-top:28px;">
+          <h3 style="margin-bottom:6px;" data-i18n="ganttTitle">交互图 1B · 五朝修典工期 × 记事断限甘特图（1636–1899）</h3>
+          <p style="font-size:0.86rem;color:var(--ink-muted);margin:0 0 14px;" data-i18n="ganttDesc">蓝色长条展示每部《会典》实际收录的历史年份跨度，朱红实条标示修书馆从开修到告成的工期；点击任意一朝可与上方图鉴联动。</p>
+          <div class="chart-wrap" id="codificationGanttChart"></div>
+        </div>
+
+        <div id="institutional-timeline" class="card" style="margin-top:28px;">
+          <h3 style="margin-bottom:6px;" data-i18n="timelineTitle">交互图 1C · 《大清会典》跨朝代制度演进多轨大事年表（1636–1899）</h3>
+          <p style="font-size:0.86rem;color:var(--ink-muted);margin:0 0 14px;" data-i18n="timelineDesc">按“中枢政治、财税考课、边疆治理、科举外交”四条制度长河追踪关键节点，点击任意圆点即可读取白话详解与会典出处。</p>
+          <div class="timeline-filter-row">
+            <button type="button" class="pill-btn active" data-timeline-track="all" data-i18n="filterAll">全部四轨 (18)</button>
+            <button type="button" class="pill-btn" data-timeline-track="pivot" data-i18n="filterPivot">中枢政治</button>
+            <button type="button" class="pill-btn" data-timeline-track="fiscal" data-i18n="filterFiscal">财税与考课</button>
+            <button type="button" class="pill-btn" data-timeline-track="frontier" data-i18n="filterFrontier">边疆治理</button>
+            <button type="button" class="pill-btn" data-timeline-track="diplomacy" data-i18n="filterDiplomacy">科举与外交</button>
+          </div>
+          <div class="chart-wrap" id="institutionalTimelineChart"></div>
+          <div class="card-imperial" id="timelineEventDetail" aria-live="polite" style="margin-top:18px;"></div>
+        </div>
+
+        <div id="administrative-clock" class="card" style="margin-top:28px;">
+          <h3 style="margin-bottom:6px;" data-i18n="clockTitle">交互图 1D · 《会典》规定的帝国周期性政务时钟（一年节律 & 多年大比）</h3>
+          <p style="font-size:0.86rem;color:var(--ink-muted);margin:0 0 18px;" data-i18n="clockDesc">除历史大事外，《大清会典》还把开印、热审、秋审、封印等全年行政日历，以及三年科考京察、五年军政、十年修玉牒写成固定国家节拍。</p>
+          <div class="clock-layout">
+            <div>
+              <div style="font-weight:700;font-size:0.92rem;color:var(--indigo-official);margin-bottom:8px;" data-i18n="clockSubAnnual">全年十二月法定行政节律</div>
+              <div class="chart-wrap" id="administrativeClockChart"></div>
+            </div>
+            <div>
+              <div class="card-imperial" id="cycleDetailPanel" aria-live="polite"></div>
+              <div style="font-weight:700;font-size:0.92rem;color:var(--indigo-official);margin:18px 0 10px;" data-i18n="clockSubMulti">三年 · 五年 · 十年法定长周期</div>
+              <div class="multi-cycle-grid" id="multiYearCycleGrid"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="catalog-diff" class="card" style="margin-top:28px;">
+          <div class="search-bar-row">
+            <div>
+              <h3 style="margin-bottom:4px;" data-i18n="diffTitle">乾隆百卷 vs 光绪百卷目录对照检索器</h3>
+              <p style="font-size:0.86rem;color:var(--ink-muted);margin:0;" data-i18n="diffDesc">高亮标注乾隆本与光绪本之间最关键的两处中枢与外交制度剧变。</p>
+            </div>
+            <input type="search" id="catalogSearchInput" class="search-input" data-i18n-placeholder="searchPh" placeholder="输入关键词筛选（如：军机处、总理、刑部、理藩院）…" aria-label="Catalog search">
+          </div>
+          <div class="table-scroll">
+            <table class="huidian-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thSection">制度板块</th>
+                  <th data-i18n="thQl">乾隆《钦定大清会典》（100 卷）</th>
+                  <th data-i18n="thGx">光绪《钦定大清会典》（100 卷）</th>
+                  <th data-i18n="thNote">制度演进解读</th>
+                </tr>
+              </thead>
+              <tbody id="catalogTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="page-pager" id="pagePager" aria-label="展厅翻页导航"></nav>
+  <div id="siteFooter"></div>
+
+  <div class="svg-tooltip" id="svgTooltip" role="status" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data/ui_i18n.js"></script>
+  <script src="js/data/huidian_static_data.js"></script>
+  <script src="js/data/huidian_static_en.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

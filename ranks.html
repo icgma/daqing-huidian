@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>九品十八级官服补子与俸禄账本 · 《钦定大清会典》数字研学馆</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%239E2A22'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23FDFBF6' font-family='serif' font-size='34' font-weight='bold'%3E典%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="ranks" data-mode="dual" data-lang="zh">
+
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <div id="siteHeader"></div>
+
+  <main>
+    <section id="rank-atlas" class="chapter chapter--warm">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-kicker" data-i18n="kicker">第三章 · 衣冠与俸禄</div>
+          <h2 data-i18n="h1">飞禽走兽与官场账本：九品十八级官制图鉴</h2>
+          <p class="prose-short" data-i18n="short">清朝官服上绣着动物不是为了好看，而是行走在朝堂上的“立体人事名片”；可真正养活一家老小的，却藏在正俸之外的“养廉银”账本里。</p>
+          <p class="prose" data-i18n="p1">
+            按《大清会典》及《大清会典图》定制，文官补服绣一只飞禽，武官绣一只走兽，顶戴帽珠也从一品红宝石一路降到九品阳文镂花金。高中同学常把七品知县胸前的水鸟念成“鸳鸯”，其实按礼部图式它叫“㶉𫛶”，真正负责反腐纠察的御史与按察使，更打破文禽武兽常规一律绣上神兽“獬豸”。
+          </p>
+          <p class="prose" data-i18n="p2">
+            比官服更有戏剧性的，是藏在户部卷册里的官员薪水单。正一品总督的法定年俸只有 180 两银子，七品知县一年才领 45 两，可一个县衙光师爷和衙役就得雇上好几百人。为了堵住官员私下加派税款的口子，雍正帝推行“火耗归公”，把原先私收的熔银损耗收归省库，再折算成高出正俸几十倍的“养廉银”光明正大地发下去。
+          </p>
+        </div>
+
+        <div class="grid-split-even" style="margin-bottom:28px;">
+          <figure class="museum-figure">
+            <img src="assets/images/rank_robes_museum.png" alt="故宫展陈式清代石青缎绣一品仙鹤方补官服、红宝石顶戴花翎凉帽与朝珠">
+            <figcaption data-i18n="imgCap">图 3-1：文官一品仙鹤补服、红宝石花翎顶戴与朝珠陈列（据《钦定大清会典图》冠服定制绘意）。</figcaption>
+          </figure>
+          <div class="card">
+            <h3 style="margin-bottom:6px;" data-i18n="salTitle">交互图 3 · 《会典》正俸银 vs 雍正后养廉银悬殊对比</h3>
+            <p style="font-size:0.86rem;color:var(--ink-muted);margin:0 0 12px;" data-i18n="salDesc">以七品知县为例，正俸仅 45 两，而各省核定养廉银常在 400 至 2,000 两之间，高出近 20 余倍。</p>
+            <div class="chart-wrap" id="salaryComparatorChart"></div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;">
+          <h3 style="margin:0;" data-i18n="atlasTitle">交互九品官服与俸禄图鉴</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="pill-btn active" data-rank-filter="civil" data-i18n="filterCivil">文官九品（独禽）</button>
+            <button type="button" class="pill-btn" data-rank-filter="military" data-i18n="filterMil">武官九品（独兽）</button>
+            <button type="button" class="pill-btn" data-rank-filter="xiezhi" data-i18n="filterXiezhi">风宪官特例（獬豸）</button>
+          </div>
+        </div>
+        <div class="rank-grid" id="rankGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="page-pager" id="pagePager" aria-label="展厅翻页导航"></nav>
+  <div id="siteFooter"></div>
+
+  <div class="svg-tooltip" id="svgTooltip" role="status" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data/ui_i18n.js"></script>
+  <script src="js/data/huidian_static_data.js"></script>
+  <script src="js/data/huidian_static_en.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
