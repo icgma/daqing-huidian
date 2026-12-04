@@ -844,6 +844,330 @@
     container.appendChild(svg);
   }
 
+  // 11. Qianlong 60-Year x 9-Topic Chronicle Matrix Heatmap
+  function renderChronicleHeatmap(containerId, data, lang, activeYear, activeTopic, onSelectCell) {
+    const container = document.getElementById(containerId);
+    if (!container || !data || !data.year_topic_matrix) return;
+    container.innerHTML = "";
+    const isEn = lang === "en";
+
+    const W = 1060, H = 358;
+    const padL = 172, padR = 54, padT = 32;
+    const gridW = W - padL - padR;
+    const nYears = data.year_totals.length;
+    const nTopics = data.topics.length;
+    const cellW = gridW / nYears;
+    const rowH = 24;
+    const gridH = nTopics * rowH;
+
+    const svg = el("svg", {
+      viewBox: `0 0 ${W} ${H}`,
+      class: "chart-svg",
+      role: "img",
+      "aria-label": isEn
+        ? "Qianlong 60-Year by 9-Topic Chronicle Heatmap (2,330 Events)"
+        : "乾隆六十年九大主题大事密度热力图（2,330 条）"
+    });
+
+    svg.appendChild(el("text", { x: padL, y: 17, fill: "#5A6470", "font-size": "10.6", "font-weight": "700" },
+      isEn
+        ? "Click any cell (year + theme), year column, or theme label to filter the 2,330-event ledger below"
+        : "点击任意年份×主题色块、底部年份柱或左侧主题名称，即可即时联动筛选下方 2,330 条编年账本"
+    ));
+
+    // Per-topic row max for normalized opacity scaling
+    const rowMax = data.topics.map((_, ti) => {
+      let mx = 1;
+      for (let yi = 0; yi < nYears; yi++) {
+        if (data.year_topic_matrix[yi][ti] > mx) mx = data.year_topic_matrix[yi][ti];
+      }
+      return mx;
+    });
+
+    // Subtle column highlight if activeYear is set
+    if (activeYear >= 1 && activeYear <= nYears) {
+      svg.appendChild(el("rect", {
+        x: padL + (activeYear - 1) * cellW - 1,
+        y: padT - 3,
+        width: cellW + 2,
+        height: gridH + 54,
+        rx: 2,
+        fill: "rgba(158,42,34,0.08)",
+        stroke: "#9E2A22",
+        "stroke-width": "1.2",
+        "stroke-dasharray": "3 2"
+      }));
+    }
+
+    // Topic rows + cells
+    data.topics.forEach((topic, ti) => {
+      const ry = padT + ti * rowH;
+      const isTopicActive = activeTopic === ti;
+
+      const labelBtn = el("g", { style: "cursor:pointer;" });
+      labelBtn.appendChild(el("rect", {
+        x: 6, y: ry + 2, width: padL - 14, height: rowH - 4, rx: 4,
+        fill: isTopicActive ? "#F9EFE4" : "transparent",
+        stroke: isTopicActive ? topic.color : "transparent",
+        "stroke-width": "1.2"
+      }));
+      labelBtn.appendChild(el("circle", { cx: 16, cy: ry + rowH / 2, r: 4.5, fill: topic.color }));
+      labelBtn.appendChild(el("text", {
+        x: 26, y: ry + rowH / 2 + 4,
+        fill: isTopicActive ? "#9E2A22" : "#1C232B",
+        "font-size": isEn ? "10.3" : "11.2",
+        "font-weight": isTopicActive ? "700" : "600"
+      }, isEn ? topic.name_en : topic.name_zh));
+      labelBtn.addEventListener("click", () => onSelectCell(0, isTopicActive ? -1 : ti));
+      labelBtn.addEventListener("mousemove", (evt) => {
+        showTooltip(evt, `<strong>${isEn ? topic.name_en : topic.name_zh}</strong><br>${topic.primary_count} ${isEn ? "primary" : "条主类"} · ${topic.multi_count} ${isEn ? "multi-tag hits" : "条全关联"}`);
+      });
+      labelBtn.addEventListener("mouseleave", hideTooltip);
+      svg.appendChild(labelBtn);
+
+      for (let yi = 0; yi < nYears; yi++) {
+        const val = data.year_topic_matrix[yi][ti];
+        const qYear = yi + 1;
+        const gYear = 1735 + qYear;
+        const cx = padL + yi * cellW;
+        const isCellActive = activeYear === qYear && activeTopic === ti;
+        const dimmed = (activeTopic >= 0 && activeTopic !== ti) || (activeYear > 0 && activeYear !== qYear);
+
+        const cellG = el("g", { style: "cursor:pointer;" });
+        cellG.appendChild(el("rect", {
+          x: cx + 1,
+          y: ry + 2,
+          width: Math.max(4, cellW - 2),
+          height: rowH - 4,
+          rx: 2,
+          fill: val === 0 ? "#F4EFE3" : topic.color,
+          opacity: val === 0 ? (dimmed ? "0.45" : "0.85") : (dimmed ? "0.24" : (0.24 + 0.76 * (val / rowMax[ti])).toFixed(2)),
+          stroke: isCellActive ? "#1C232B" : "none",
+          "stroke-width": isCellActive ? "1.8" : "0"
+        }));
+        cellG.addEventListener("click", () => {
+          if (isCellActive) onSelectCell(0, -1);
+          else onSelectCell(qYear, ti);
+        });
+        cellG.addEventListener("mousemove", (evt) => {
+          const ttl = isEn
+            ? `QL ${qYear} (${gYear}) · ${topic.name_en}`
+            : `乾隆${qYear}年（${gYear}）· ${topic.name_zh}`;
+          showTooltip(evt, `<strong>${ttl}</strong><br>${val} ${isEn ? "events in category" : "条事件（当年总计 " + data.year_totals[yi] + " 条）"}`);
+        });
+        cellG.addEventListener("mouseleave", hideTooltip);
+        svg.appendChild(cellG);
+      }
+
+      // Row total on right
+      svg.appendChild(el("text", {
+        x: padL + gridW + 8,
+        y: ry + rowH / 2 + 4,
+        fill: isTopicActive ? "#9E2A22" : "#5A6470",
+        "font-size": "10.2",
+        "font-weight": "700"
+      }, String(topic.primary_count)));
+    });
+
+    // Annual sparkbar strip at bottom
+    const barTop = padT + gridH + 14;
+    const barMaxH = 38;
+    const maxYearTotal = Math.max(...data.year_totals, 1);
+
+    svg.appendChild(el("text", {
+      x: padL - 10, y: barTop + barMaxH - 8,
+      "text-anchor": "end", fill: "#5A6470", "font-size": "9.8", "font-weight": "700"
+    }, isEn ? "Year Total" : "逐年总条数"));
+
+    data.year_totals.forEach((tot, yi) => {
+      const qYear = yi + 1;
+      const gYear = 1735 + qYear;
+      const cx = padL + yi * cellW;
+      const bh = Math.max(3, (tot / maxYearTotal) * barMaxH);
+      const isYr = activeYear === qYear;
+
+      const bg = el("g", { style: "cursor:pointer;" });
+      bg.appendChild(el("rect", {
+        x: cx + 1.5,
+        y: barTop + barMaxH - bh,
+        width: Math.max(3, cellW - 3),
+        height: bh,
+        rx: 1.5,
+        fill: isYr ? "#9E2A22" : "#254656",
+        opacity: activeYear > 0 && !isYr ? "0.42" : "0.88"
+      }));
+      bg.addEventListener("click", () => onSelectCell(isYr ? 0 : qYear, activeTopic));
+      bg.addEventListener("mousemove", (evt) => {
+        showTooltip(evt, `<strong>${isEn ? `QL ${qYear} (${gYear})` : `乾隆${qYear}年（${gYear}）`}</strong><br>${tot} ${isEn ? "total dated events" : "条编年大事"}`);
+      });
+      bg.addEventListener("mouseleave", hideTooltip);
+      svg.appendChild(bg);
+
+      if (qYear === 1 || qYear % 10 === 0) {
+        svg.appendChild(el("text", {
+          x: cx + cellW / 2,
+          y: barTop + barMaxH + 16,
+          "text-anchor": "middle",
+          fill: isYr ? "#9E2A22" : "#39424C",
+          "font-size": "9.6",
+          "font-weight": "700"
+        }, isEn ? `'${String(gYear).slice(2)} (Q${qYear})` : `${gYear} (乾${qYear})`));
+      }
+    });
+
+    container.appendChild(svg);
+  }
+
+  // 12. Dual-Panel Geographic Distribution Chart (18 Inner Provinces + 8 Frontier Zones)
+  function renderChronicleGeoChart(containerId, data, lang, activeRegion, onSelectRegion) {
+    const container = document.getElementById(containerId);
+    if (!container || !data || !data.regions) return;
+    container.innerHTML = "";
+    const isEn = lang === "en";
+
+    const innerList = data.regions
+      .map((r, idx) => ({ ...r, idx }))
+      .filter((r) => r.group === "inner")
+      .sort((a, b) => b.count - a.count);
+    const frontierList = data.regions
+      .map((r, idx) => ({ ...r, idx }))
+      .filter((r) => r.group === "frontier")
+      .sort((a, b) => b.count - a.count);
+
+    const W = 620, H = 438;
+    const svg = el("svg", {
+      viewBox: `0 0 ${W} ${H}`,
+      class: "chart-svg",
+      role: "img",
+      "aria-label": isEn ? "Provincial & Frontier Event Distribution" : "十八省与边疆外藩事件分布图"
+    });
+
+    const maxInner = Math.max(...innerList.map((r) => r.count), 1);
+    const maxFrontier = Math.max(...frontierList.map((r) => r.count), 1);
+
+    svg.appendChild(el("text", { x: 14, y: 20, fill: "#254656", "font-size": "11.2", "font-weight": "700" },
+      isEn ? "18 Inner Provinces (Click to filter)" : "内地十八省涉及频次（点击筛选）"));
+    svg.appendChild(el("text", { x: 326, y: 20, fill: "#9E2A22", "font-size": "11.2", "font-weight": "700" },
+      isEn ? "Frontiers & Foreign Zones (Click)" : "边疆军府与外藩涉外（点击筛选）"));
+
+    innerList.forEach((reg, i) => {
+      const y = 34 + i * 21.5;
+      const bw = Math.max(4, (reg.count / maxInner) * 175);
+      const isAct = activeRegion === reg.idx;
+      const dim = activeRegion >= 0 && !isAct;
+      const g = el("g", { style: "cursor:pointer;" });
+      g.appendChild(el("text", {
+        x: 68, y: y + 12, "text-anchor": "end",
+        fill: isAct ? "#9E2A22" : "#1C232B", "font-size": "10.2", "font-weight": isAct ? "700" : "500"
+      }, isEn ? reg.name_en : reg.name_zh));
+      g.appendChild(el("rect", {
+        x: 74, y: y + 2, width: bw, height: 13.5, rx: 3,
+        fill: isAct ? "#9E2A22" : "#254656", opacity: dim ? "0.35" : "0.9"
+      }));
+      g.appendChild(el("text", {
+        x: 74 + bw + 5, y: y + 12, fill: "#39424C", "font-size": "9.6", "font-weight": "700"
+      }, String(reg.count)));
+      g.addEventListener("click", () => onSelectRegion(isAct ? -1 : reg.idx));
+      g.addEventListener("mousemove", (evt) => showTooltip(evt, `<strong>${isEn ? reg.name_en : reg.name_zh}</strong><br>${reg.count} ${isEn ? "matched events" : "条相关大事"}`));
+      g.addEventListener("mouseleave", hideTooltip);
+      svg.appendChild(g);
+    });
+
+    frontierList.forEach((reg, i) => {
+      const y = 38 + i * 38;
+      const bw = Math.max(4, (reg.count / maxFrontier) * 142);
+      const isAct = activeRegion === reg.idx;
+      const dim = activeRegion >= 0 && !isAct;
+      const label = isEn ? reg.name_en : reg.name_zh;
+      const g = el("g", { style: "cursor:pointer;" });
+      g.appendChild(el("text", {
+        x: 326, y: y + 11, fill: isAct ? "#9E2A22" : "#1C232B", "font-size": "10.4", "font-weight": isAct ? "700" : "600"
+      }, label));
+      g.appendChild(el("rect", {
+        x: 326, y: y + 16, width: bw, height: 14, rx: 3,
+        fill: isAct ? "#1C232B" : "#9E2A22", opacity: dim ? "0.35" : "0.9"
+      }));
+      g.appendChild(el("text", {
+        x: 326 + bw + 6, y: y + 26, fill: "#39424C", "font-size": "9.8", "font-weight": "700"
+      }, String(reg.count)));
+      g.addEventListener("click", () => onSelectRegion(isAct ? -1 : reg.idx));
+      g.addEventListener("mousemove", (evt) => showTooltip(evt, `<strong>${label}</strong><br>${reg.count} ${isEn ? "matched events" : "条相关大事"}`));
+      g.addEventListener("mouseleave", hideTooltip);
+      svg.appendChild(g);
+    });
+
+    container.appendChild(svg);
+  }
+
+  // 13. Lunar Month Seasonal Rhythm Bar Chart
+  function renderChronicleLunarChart(containerId, data, lang, activeMonth, onSelectMonth) {
+    const container = document.getElementById(containerId);
+    if (!container || !data || !data.lunar_month_counts) return;
+    container.innerHTML = "";
+    const isEn = lang === "en";
+
+    const W = 470, H = 232;
+    const svg = el("svg", {
+      viewBox: `0 0 ${W} ${H}`,
+      class: "chart-svg",
+      role: "img",
+      "aria-label": isEn ? "Lunar Month Distribution of Chronicle Events" : "农历月份大事节律分布图"
+    });
+
+    const mLabelsZh = ["岁计", "正月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "冬月", "腊月", "闰月"];
+    const mLabelsEn = ["Yr", "M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10", "M11", "M12", "Leap"];
+    const order = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
+    const maxCnt = Math.max(...order.map((mi) => data.lunar_month_counts[mi] || 0), 1);
+
+    svg.appendChild(el("text", { x: 14, y: 18, fill: "#5A6470", "font-size": "10.6", "font-weight": "700" },
+      isEn
+        ? `Monthly court cadence (Click bar to filter; ${data.lunar_month_counts[0]} undated entries)`
+        : `农历月份分布（点击柱条按月筛选；另有 ${data.lunar_month_counts[0]} 条系年/岁次不定条目）`
+    ));
+
+    const padL = 18, padR = 14, topY = 38, chartH = 144;
+    const stepW = (W - padL - padR) / order.length;
+
+    order.forEach((mi, idx) => {
+      const cnt = data.lunar_month_counts[mi] || 0;
+      const cx = padL + idx * stepW;
+      const bw = stepW * 0.68;
+      const bh = Math.max(4, (cnt / maxCnt) * chartH);
+      const isAct = activeMonth === mi;
+      const baseColor = mi === 13 ? "#B58338" : "#254656";
+
+      const g = el("g", { style: "cursor:pointer;" });
+      g.appendChild(el("rect", {
+        x: cx + (stepW - bw) / 2,
+        y: topY + chartH - bh,
+        width: bw,
+        height: bh,
+        rx: 3,
+        fill: isAct ? "#9E2A22" : baseColor,
+        opacity: activeMonth > 0 && !isAct ? "0.38" : "0.92"
+      }));
+      g.appendChild(el("text", {
+        x: cx + stepW / 2, y: topY + chartH - bh - 5,
+        "text-anchor": "middle", fill: "#39424C", "font-size": "8.8", "font-weight": "700"
+      }, String(cnt)));
+      g.appendChild(el("text", {
+        x: cx + stepW / 2, y: topY + chartH + 17,
+        "text-anchor": "middle",
+        fill: isAct ? "#9E2A22" : "#1C232B",
+        "font-size": "9.4",
+        "font-weight": isAct ? "700" : "600"
+      }, isEn ? mLabelsEn[mi] : mLabelsZh[mi]));
+      g.addEventListener("click", () => onSelectMonth(isAct ? 0 : mi));
+      g.addEventListener("mousemove", (evt) => {
+        showTooltip(evt, `<strong>${isEn ? mLabelsEn[mi] : mLabelsZh[mi]}</strong><br>${cnt} ${isEn ? "events across 60 years" : "条史实（乾隆六十朝累计）"}`);
+      });
+      g.addEventListener("mouseleave", hideTooltip);
+      svg.appendChild(g);
+    });
+
+    container.appendChild(svg);
+  }
+
   global.HUIDIAN_CHARTS = {
     renderFiveReignsChart,
     renderOrgChart,
@@ -853,6 +1177,9 @@
     renderInstitutionalTimeline,
     renderAdministrativeClock,
     renderVolumeDistributionBar,
-    renderWorkflowDiagram
+    renderWorkflowDiagram,
+    renderChronicleHeatmap,
+    renderChronicleGeoChart,
+    renderChronicleLunarChart
   };
 })(window);

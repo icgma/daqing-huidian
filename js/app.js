@@ -36,6 +36,22 @@
   let quizAnswered = false;
   let quizWrongLog = [];
 
+  // Chronicle Lab (2,330 events, 1736-1796) filter state
+  let chrSearchQuery = "";
+  let chrYear = 0;
+  let chrYearFrom = 1;
+  let chrYearTo = 60;
+  let chrTopic = -1;
+  let chrRegion = -1;
+  let chrOrgan = -1;
+  let chrMonth = 0;
+  let chrLensId = "";
+  let chrFlagshipOnly = false;
+  let chrSortOrder = "asc";
+  let chrPage = 1;
+  const CHR_PAGE_SIZE = 40;
+  let chrLensCountsCache = null;
+
   function lang() {
     return LAYOUT.getState().lang;
   }
@@ -63,6 +79,36 @@
     if (p.get("prov")) highlightProvId = p.get("prov");
     if (p.get("src")) activeSourceId = p.get("src");
     if (p.get("term")) highlightTermId = p.get("term");
+
+    if (p.get("q")) chrSearchQuery = p.get("q");
+    if (p.get("year")) {
+      const yNum = Number(p.get("year"));
+      if (yNum >= 1 && yNum <= 60) chrYear = yNum;
+    }
+    if (p.get("flagship") === "1") chrFlagshipOnly = true;
+    if (p.get("month")) chrMonth = Number(p.get("month")) || 0;
+    if (window.HUIDIAN_CHRONICLE) {
+      const C = window.HUIDIAN_CHRONICLE;
+      if (p.get("topic") !== null) {
+        const tp = p.get("topic");
+        const idx = C.topics.findIndex((t, i) => t.id === tp || String(i) === tp);
+        if (idx >= 0) chrTopic = idx;
+      }
+      if (p.get("region") !== null) {
+        const rg = p.get("region");
+        const idx = C.regions.findIndex((r, i) => r.id === rg || String(i) === rg);
+        if (idx >= 0) chrRegion = idx;
+      }
+      if (p.get("organ") !== null) {
+        const og = p.get("organ");
+        const idx = C.organs.findIndex((o, i) => o.id === og || String(i) === og);
+        if (idx >= 0) chrOrgan = idx;
+      }
+      if (p.get("lens")) {
+        const ln = p.get("lens");
+        if (C.study_lenses.some((l) => l.id === ln)) chrLensId = ln;
+      }
+    }
   }
 
   // =========================================================================
@@ -119,6 +165,7 @@
     const isEn = lang() === "en";
     const links = isEn
       ? [
+          { href: "chronicle.html", label: "2,330 Qianlong Events Lab (1736–1796)" },
           { href: "reigns.html#vol-explorer", label: "100-Juan Catalog Explorer" },
           { href: "reigns.html#institutional-timeline", label: "30-Event Timeline (1636–1905)" },
           { href: "architecture.html#sub-bureaus", label: "56 Ministerial Sub-Bureaus" },
@@ -130,6 +177,7 @@
           { href: "sources.html#classic-biblio", label: "10 Classic Monographs" }
         ]
       : [
+          { href: "chronicle.html", label: "乾隆60年 2,330 事编年库" },
           { href: "reigns.html#vol-explorer", label: "百卷全目检索器" },
           { href: "reigns.html#institutional-timeline", label: "1636–1905 三十大节点" },
           { href: "architecture.html#sub-bureaus", label: "六部九卿 56 司署" },
@@ -290,6 +338,9 @@
       <div class="callout callout-research research-only research-accent" style="margin-top:8px;">
         <div class="callout-title">${isEn ? "Archival & Institutional Context" : "文献脉络提示"}</div>
         ${ev.research_note}
+      </div>
+      <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+        <a href="${LAYOUT.buildPageHref("chronicle.html")}" class="btn btn-outline-dark btn-sm">${isEn ? "Open 2,330-Event Qianlong Chronicle Lab →" : "进入《乾隆六十年 2,330 事编年实验室》 →"}</a>
       </div>
     `;
   }
@@ -1358,6 +1409,512 @@
   }
 
   // =========================================================================
+  // Gallery 02: Qianlong 60-Year Historical Chronicle Lab (2,330 Events)
+  // =========================================================================
+  function getFilteredChronicleEvents() {
+    const C = window.HUIDIAN_CHRONICLE;
+    if (!C) return [];
+    const tokens = (chrSearchQuery || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let lensRe = null;
+    if (chrLensId) {
+      const ln = C.study_lenses.find((l) => l.id === chrLensId);
+      if (ln && ln.regex) lensRe = new RegExp(ln.regex);
+    }
+
+    const filtered = C.events.filter((ev) => {
+      const gYear = ev[1];
+      const qYear = ev[2];
+      const lMonth = ev[3];
+      const lLeap = ev[4];
+      const dateStr = ev[5];
+      const bodyStr = ev[6];
+      const secTopics = ev[8];
+      const regArr = ev[9];
+      const orgArr = ev[10];
+      const glossArr = ev[11] || [];
+      const flObj = ev[12] || null;
+
+      if (chrYear > 0 && qYear !== chrYear) return false;
+      if (qYear < Math.min(chrYearFrom, chrYearTo) || qYear > Math.max(chrYearFrom, chrYearTo)) return false;
+      if (chrTopic >= 0 && !secTopics.includes(chrTopic)) return false;
+      if (chrRegion >= 0 && !regArr.includes(chrRegion)) return false;
+      if (chrOrgan >= 0 && !orgArr.includes(chrOrgan)) return false;
+      if (chrMonth > 0) {
+        if (chrMonth === 13 && lLeap !== 1) return false;
+        if (chrMonth >= 1 && chrMonth <= 12 && (lMonth !== chrMonth || lLeap === 1)) return false;
+      }
+      if (chrFlagshipOnly && !flObj) return false;
+      if (lensRe && !lensRe.test(`${dateStr}，${bodyStr}`)) return false;
+      if (tokens.length) {
+        const regText = regArr.map((ri) => `${C.regions[ri].name_zh} ${C.regions[ri].name_en}`).join(" ");
+        const orgText = orgArr.map((oi) => `${C.organs[oi].name_zh} ${C.organs[oi].name_en}`).join(" ");
+        const tpText = C.topics[ev[7]] ? `${C.topics[ev[7]].name_zh} ${C.topics[ev[7]].name_en}` : "";
+        const flText = flObj ? `${flObj[0]} ${flObj[1]} ${flObj[2]}` : "";
+        const hay = `${gYear} ql${qYear} 乾隆${qYear}年 ${dateStr} ${bodyStr} ${glossArr.join(" ")} ${regText} ${orgText} ${tpText} ${flText}`.toLowerCase();
+        if (!tokens.every((tk) => hay.includes(tk))) return false;
+      }
+      return true;
+    });
+
+    if (chrSortOrder === "desc") {
+      return [...filtered].sort((a, b) => b[0] - a[0]);
+    }
+    return filtered;
+  }
+
+  function escapeRegex(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function highlightTextTokens(text, tokens) {
+    let html = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    if (!tokens || !tokens.length) return html;
+    tokens.forEach((tk) => {
+      if (tk.length >= 1) {
+        const re = new RegExp(`(${escapeRegex(tk)})`, "gi");
+        html = html.replace(re, "<mark class=\"chr-mark\">$1</mark>");
+      }
+    });
+    return html;
+  }
+
+  function triggerBlobDownload(filename, mimeType, content) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function renderChroniclePage() {
+    const C = window.HUIDIAN_CHRONICLE;
+    if (!C) return;
+    const isEn = lang() === "en";
+    const pDict = getI18nPage("chronicle");
+
+    // 1. KPI strip
+    const kpiEl = document.getElementById("chronicleKpis");
+    if (kpiEl) {
+      const kpis = isEn
+        ? [
+            { num: C.meta.total_events.toLocaleString(), lbl: "Dated Chronicle Events (1736–1796)" },
+            { num: `${C.meta.ql_years} Years`, lbl: "Complete QL 1–60 Reign Coverage" },
+            { num: `${C.meta.geo_tagged_events.toLocaleString()} / 26`, lbl: "Geo-Tagged Events Across Provinces & Frontiers" },
+            { num: `${C.meta.organ_tagged_events.toLocaleString()} / 42`, lbl: "Organ-Linked Entries & Landmark Highlights" }
+          ]
+        : [
+            { num: C.meta.total_events.toLocaleString(), lbl: "乾隆朝逐日编年大事坐标（1736–1796）" },
+            { num: "60 整年", lbl: "完整覆盖乾隆元年至乾隆六十年岁次" },
+            { num: `${C.meta.geo_tagged_events.toLocaleString()} 条 / 26 区`, lbl: "精准定位十八省与八大边疆外藩空间坐标" },
+            { num: `${C.meta.organ_tagged_events.toLocaleString()} 条 / 42 标`, lbl: "贯通十部院司署与核心里程碑导读" }
+          ];
+      kpiEl.innerHTML = kpis
+        .map((k) => `<div class="kpi-card"><div class="kpi-num">${k.num}</div><div class="kpi-label">${k.lbl}</div></div>`)
+        .join("");
+    }
+
+    // 2. Provenance notice
+    const provEl = document.getElementById("chronicleProvenance");
+    if (provEl) {
+      provEl.innerHTML = `<strong>${pDict.provenanceTitle}：</strong>${pDict.provenanceBody}`;
+    }
+
+    // 3. Precompute study lens counts once
+    if (!chrLensCountsCache) {
+      chrLensCountsCache = {};
+      C.study_lenses.forEach((ln) => {
+        const re = new RegExp(ln.regex);
+        chrLensCountsCache[ln.id] = C.events.reduce((acc, ev) => acc + (re.test(`${ev[5]}，${ev[6]}`) ? 1 : 0), 0);
+      });
+    }
+
+    const flBtn = document.getElementById("chronicleFlagshipBtn");
+    if (flBtn) {
+      flBtn.textContent = pDict.flagshipBtn;
+      flBtn.classList.toggle("active", chrFlagshipOnly);
+    }
+
+    const lensEl = document.getElementById("chronicleLenses");
+    if (lensEl) {
+      lensEl.innerHTML = C.study_lenses
+        .map((ln) => {
+          const isAct = chrLensId === ln.id;
+          const cnt = chrLensCountsCache[ln.id] || 0;
+          return `
+            <button type="button" class="chr-lens-card ${isAct ? "active" : ""}" data-chr-lens="${ln.id}">
+              <div class="chr-lens-top">
+                <span class="chr-lens-name">${isEn ? ln.name_en : ln.name_zh}</span>
+                <span class="tag ${isAct ? "tag-cinnabar" : "tag-indigo"}">${cnt}</span>
+              </div>
+              <div class="chr-lens-desc">${isEn ? ln.desc_en : ln.desc_zh}</div>
+            </button>`;
+        })
+        .join("");
+      lensEl.querySelectorAll("[data-chr-lens]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-chr-lens");
+          chrLensId = chrLensId === id ? "" : id;
+          chrPage = 1;
+          renderChroniclePage();
+        });
+      });
+    }
+
+    // 4. Interactive SVG Charts
+    CHARTS.renderChronicleHeatmap("chronicleHeatmapChart", C, lang(), chrYear, chrTopic, (pickedYear, pickedTopic) => {
+      chrYear = pickedYear;
+      chrTopic = pickedTopic;
+      chrPage = 1;
+      renderChroniclePage();
+    });
+
+    CHARTS.renderChronicleGeoChart("chronicleGeoChart", C, lang(), chrRegion, (pickedRegion) => {
+      chrRegion = pickedRegion;
+      chrPage = 1;
+      renderChroniclePage();
+    });
+
+    CHARTS.renderChronicleLunarChart("chronicleLunarChart", C, lang(), chrMonth, (pickedMonth) => {
+      chrMonth = pickedMonth;
+      chrPage = 1;
+      renderChroniclePage();
+    });
+
+    // 5. Sync filter dropdowns & buttons
+    const searchInput = document.getElementById("chronicleSearchInput");
+    if (searchInput) {
+      searchInput.placeholder = pDict.searchPh;
+      if (searchInput.value !== chrSearchQuery) searchInput.value = chrSearchQuery;
+    }
+
+    const fromSel = document.getElementById("chronicleYearFrom");
+    const toSel = document.getElementById("chronicleYearTo");
+    if (fromSel && toSel) {
+      const optsFrom = [];
+      const optsTo = [];
+      for (let q = 1; q <= 60; q++) {
+        const g = 1735 + q;
+        const lbl = isEn ? `QL ${q} (${g})` : `乾隆${q}年 (${g})`;
+        optsFrom.push(`<option value="${q}">${pDict.yearFromPrefix}${lbl}</option>`);
+        optsTo.push(`<option value="${q}">${pDict.yearToPrefix}${lbl}</option>`);
+      }
+      fromSel.innerHTML = optsFrom.join("");
+      toSel.innerHTML = optsTo.join("");
+      fromSel.value = String(chrYearFrom);
+      toSel.value = String(chrYearTo);
+    }
+
+    const regSel = document.getElementById("chronicleRegionSelect");
+    if (regSel) {
+      const innerOpts = C.regions
+        .map((r, i) => ({ r, i }))
+        .filter((x) => x.r.group === "inner")
+        .map((x) => `<option value="${x.i}">${isEn ? x.r.name_en : x.r.name_zh} (${x.r.count})</option>`)
+        .join("");
+      const frontierOpts = C.regions
+        .map((r, i) => ({ r, i }))
+        .filter((x) => x.r.group === "frontier")
+        .map((x) => `<option value="${x.i}">${isEn ? x.r.name_en : x.r.name_zh} (${x.r.count})</option>`)
+        .join("");
+      regSel.innerHTML = `
+        <option value="-1">${pDict.allRegions}</option>
+        <optgroup label="${isEn ? "18 Inner Provinces" : "内地十八省"}">${innerOpts}</optgroup>
+        <optgroup label="${isEn ? "Frontiers & Foreign" : "边疆军府与外藩"}">${frontierOpts}</optgroup>
+      `;
+      regSel.value = String(chrRegion);
+    }
+
+    const orgSel = document.getElementById("chronicleOrganSelect");
+    if (orgSel) {
+      orgSel.innerHTML = `<option value="-1">${pDict.allOrgans}</option>` +
+        C.organs.map((o, i) => `<option value="${i}">${isEn ? o.name_en : o.name_zh} (${o.count})</option>`).join("");
+      orgSel.value = String(chrOrgan);
+    }
+
+    const sortSel = document.getElementById("chronicleSortSelect");
+    if (sortSel) {
+      sortSel.innerHTML = `<option value="asc">${pDict.sortAsc}</option><option value="desc">${pDict.sortDesc}</option>`;
+      sortSel.value = chrSortOrder;
+    }
+
+    const csvBtn = document.getElementById("chronicleExportCsvBtn");
+    const jsonBtn = document.getElementById("chronicleExportJsonBtn");
+    const rstBtn = document.getElementById("chronicleResetBtn");
+    if (csvBtn) csvBtn.textContent = pDict.exportCsv;
+    if (jsonBtn) jsonBtn.textContent = pDict.exportJson;
+    if (rstBtn) rstBtn.textContent = pDict.resetBtn;
+
+    // 6. Topic filter pills
+    const pillsEl = document.getElementById("chronicleTopicPills");
+    if (pillsEl) {
+      const allBtn = `<button type="button" class="reign-tab ${chrTopic === -1 ? "active" : ""}" data-chr-topic="-1">${pDict.allTopics}</button>`;
+      const tBtns = C.topics
+        .map((t, i) => `<button type="button" class="reign-tab ${chrTopic === i ? "active" : ""}" data-chr-topic="${i}"><span class="chr-dot" style="background:${t.color};"></span>${isEn ? t.name_en : t.name_zh} (${t.primary_count})</button>`)
+        .join("");
+      pillsEl.innerHTML = allBtn + tBtns;
+      pillsEl.querySelectorAll("[data-chr-topic]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          chrTopic = Number(btn.getAttribute("data-chr-topic"));
+          chrPage = 1;
+          renderChroniclePage();
+        });
+      });
+    }
+
+    // 7. Apply filters & render active chips + paginated event cards
+    const filtered = getFilteredChronicleEvents();
+    const sumEl = document.getElementById("chronicleFilterSummary");
+    if (sumEl) {
+      sumEl.textContent = isEn
+        ? `Showing ${filtered.length.toLocaleString()} of ${C.meta.total_events.toLocaleString()} dated entries (${Math.round((filtered.length / C.meta.total_events) * 100)}%)`
+        : `当前共命中 ${filtered.length.toLocaleString()} / ${C.meta.total_events.toLocaleString()} 条史实大事（占比 ${Math.round((filtered.length / C.meta.total_events) * 100)}%）`;
+    }
+
+    const chipsEl = document.getElementById("chronicleActiveChips");
+    if (chipsEl) {
+      const activeChips = [];
+      if (chrYear > 0) activeChips.push({ key: "year", label: isEn ? `Year: QL ${chrYear} (${1735 + chrYear}) ×` : `限定年份：乾隆${chrYear}年（${1735 + chrYear}）×` });
+      if (chrTopic >= 0) activeChips.push({ key: "topic", label: `${isEn ? C.topics[chrTopic].name_en : C.topics[chrTopic].name_zh} ×` });
+      if (chrRegion >= 0) activeChips.push({ key: "region", label: `${isEn ? C.regions[chrRegion].name_en : C.regions[chrRegion].name_zh} ×` });
+      if (chrOrgan >= 0) activeChips.push({ key: "organ", label: `${isEn ? C.organs[chrOrgan].name_en : C.organs[chrOrgan].name_zh} ×` });
+      if (chrMonth > 0) {
+        const mNamesZh = ["", "正月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "冬月", "腊月", "闰月"];
+        activeChips.push({ key: "month", label: isEn ? `Month: ${chrMonth === 13 ? "Leap Month" : "Lunar M" + chrMonth} ×` : `月份：${mNamesZh[chrMonth]} ×` });
+      }
+      if (chrLensId) {
+        const ln = C.study_lenses.find((l) => l.id === chrLensId);
+        if (ln) activeChips.push({ key: "lens", label: `${isEn ? ln.name_en : ln.name_zh} ×` });
+      }
+      if (chrFlagshipOnly) activeChips.push({ key: "flagship", label: isEn ? "42 Flagships Only ×" : "仅核心里程碑 ×" });
+      if (chrSearchQuery.trim()) activeChips.push({ key: "query", label: `“${chrSearchQuery.trim()}” ×` });
+
+      chipsEl.innerHTML = activeChips
+        .map((c) => `<button type="button" class="chr-filter-chip" data-clear-chip="${c.key}">${c.label}</button>`)
+        .join("");
+      chipsEl.querySelectorAll("[data-clear-chip]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const k = btn.getAttribute("data-clear-chip");
+          if (k === "year") chrYear = 0;
+          else if (k === "topic") chrTopic = -1;
+          else if (k === "region") chrRegion = -1;
+          else if (k === "organ") chrOrgan = -1;
+          else if (k === "month") chrMonth = 0;
+          else if (k === "lens") chrLensId = "";
+          else if (k === "flagship") chrFlagshipOnly = false;
+          else if (k === "query") chrSearchQuery = "";
+          chrPage = 1;
+          renderChroniclePage();
+        });
+      });
+    }
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / CHR_PAGE_SIZE));
+    if (chrPage > totalPages) chrPage = totalPages;
+    const startIdx = (chrPage - 1) * CHR_PAGE_SIZE;
+    const pageRows = filtered.slice(startIdx, startIdx + CHR_PAGE_SIZE);
+    const qTokens = (chrSearchQuery || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+
+    const listEl = document.getElementById("chronicleEventList");
+    if (listEl) {
+      if (!pageRows.length) {
+        listEl.innerHTML = `<div class="gs-empty">${isEn ? "No matching events in the selected filter window. Click Reset All Filters above." : "当前筛选条件下无匹配事件，请点击上方“重置全部筛选”或放宽条件。"}</div>`;
+      } else {
+        listEl.innerHTML = pageRows
+          .map((ev) => {
+            const tp = C.topics[ev[7]];
+            const regChips = ev[9]
+              .map((ri) => `<button type="button" class="chr-tag-btn" data-jump-reg="${ri}">${isEn ? C.regions[ri].name_en : C.regions[ri].name_zh}</button>`)
+              .join("");
+            const orgChips = ev[10]
+              .map((oi) => {
+                const org = C.organs[oi];
+                const href = LAYOUT.buildPageHref(`architecture.html?inst=${encodeURIComponent(org.arch_inst_id)}#architecture`);
+                return `<a href="${href}" class="chr-organ-link">${isEn ? org.name_en : org.name_zh} ↗</a>`;
+              })
+              .join("");
+            const flObj = ev[12] || null;
+            const glossHtml = isEn && ev[11] && ev[11].length
+              ? `<div class="chr-en-glosses">${ev[11].map((g) => `<span class="tag tag-gold">${g}</span>`).join("")}</div>`
+              : "";
+            const bodyHtml = highlightTextTokens(ev[6], qTokens);
+            const flagshipHtml = flObj
+              ? `<div class="chr-flagship-note"><strong>${isEn ? flObj[0] : "关键里程碑导读"}：</strong>${isEn ? flObj[1] : flObj[2]}</div>`
+              : "";
+
+            return `
+              <article class="chr-event-card ${flObj ? "is-flagship" : ""}" style="border-left-color:${tp.color};">
+                <div class="chr-ev-head">
+                  <div class="chr-ev-date">
+                    <span class="chr-ev-year">${ev[1]}</span>
+                    <span class="chr-ev-reign">${isEn ? `QL ${ev[2]} · ${ev[5].replace(" / Undated", "")}` : `乾隆${ev[2]}年 · ${ev[5]}`}</span>
+                  </div>
+                  <div class="chr-ev-badges">
+                    ${flObj ? `<span class="tag tag-cinnabar">${isEn ? "Landmark" : "里程碑"}</span>` : ""}
+                    <span class="tag" style="background:rgba(37,70,86,0.1);color:${tp.color};border-color:${tp.color};">${isEn ? tp.name_en : tp.name_zh}</span>
+                  </div>
+                </div>
+                ${isEn && flObj ? "" : `<div class="chr-ev-body">${bodyHtml}</div>`}
+                ${isEn && !flObj ? glossHtml : ""}
+                ${isEn && flObj ? `${glossHtml}<div class="chr-ev-zh-orig">${bodyHtml}</div>` : ""}
+                ${flagshipHtml}
+                ${(regChips || orgChips) ? `<div class="chr-ev-links">${regChips}${orgChips}</div>` : ""}
+              </article>`;
+          })
+          .join("");
+
+        listEl.querySelectorAll("[data-jump-reg]").forEach((b) => {
+          b.addEventListener("click", () => {
+            chrRegion = Number(b.getAttribute("data-jump-reg"));
+            chrPage = 1;
+            renderChroniclePage();
+          });
+        });
+      }
+    }
+
+    // 8. Pagination
+    const pagEl = document.getElementById("chroniclePagination");
+    if (pagEl) {
+      if (totalPages <= 1) {
+        pagEl.innerHTML = "";
+      } else {
+        const prevDis = chrPage <= 1 ? "disabled" : "";
+        const nextDis = chrPage >= totalPages ? "disabled" : "";
+        pagEl.innerHTML = `
+          <button type="button" class="reign-tab" id="chrPrevPageBtn" ${prevDis}>← ${isEn ? "Prev" : "上一页"}</button>
+          <span class="chr-page-info">${isEn ? `Page ${chrPage} / ${totalPages}` : `第 ${chrPage} / ${totalPages} 页`}（${filtered.length} ${isEn ? "items" : "条"}）</span>
+          <button type="button" class="reign-tab" id="chrNextPageBtn" ${nextDis}>${isEn ? "Next" : "下一页"} →</button>
+        `;
+        const pBtn = document.getElementById("chrPrevPageBtn");
+        const nBtn = document.getElementById("chrNextPageBtn");
+        if (pBtn) pBtn.addEventListener("click", () => { if (chrPage > 1) { chrPage -= 1; renderChroniclePage(); document.getElementById("chronicle-ledger-sec")?.scrollIntoView({ behavior: "smooth" }); } });
+        if (nBtn) nBtn.addEventListener("click", () => { if (chrPage < totalPages) { chrPage += 1; renderChroniclePage(); document.getElementById("chronicle-ledger-sec")?.scrollIntoView({ behavior: "smooth" }); } });
+      }
+    }
+
+    LAYOUT.enhanceExpandableVisuals();
+  }
+
+  function bindChronicleControls() {
+    const searchInput = document.getElementById("chronicleSearchInput");
+    if (searchInput) {
+      searchInput.addEventListener("input", (e) => {
+        chrSearchQuery = e.target.value;
+        chrPage = 1;
+        renderChroniclePage();
+      });
+    }
+    const fromSel = document.getElementById("chronicleYearFrom");
+    const toSel = document.getElementById("chronicleYearTo");
+    if (fromSel) {
+      fromSel.addEventListener("change", (e) => {
+        chrYearFrom = Number(e.target.value) || 1;
+        chrYear = 0;
+        chrPage = 1;
+        renderChroniclePage();
+      });
+    }
+    if (toSel) {
+      toSel.addEventListener("change", (e) => {
+        chrYearTo = Number(e.target.value) || 60;
+        chrYear = 0;
+        chrPage = 1;
+        renderChroniclePage();
+      });
+    }
+    const regSel = document.getElementById("chronicleRegionSelect");
+    if (regSel) {
+      regSel.addEventListener("change", (e) => {
+        chrRegion = Number(e.target.value);
+        chrPage = 1;
+        renderChroniclePage();
+      });
+    }
+    const orgSel = document.getElementById("chronicleOrganSelect");
+    if (orgSel) {
+      orgSel.addEventListener("change", (e) => {
+        chrOrgan = Number(e.target.value);
+        chrPage = 1;
+        renderChroniclePage();
+      });
+    }
+    const sortSel = document.getElementById("chronicleSortSelect");
+    if (sortSel) {
+      sortSel.addEventListener("change", (e) => {
+        chrSortOrder = e.target.value === "desc" ? "desc" : "asc";
+        chrPage = 1;
+        renderChroniclePage();
+      });
+    }
+    const flBtn = document.getElementById("chronicleFlagshipBtn");
+    if (flBtn) {
+      flBtn.addEventListener("click", () => {
+        chrFlagshipOnly = !chrFlagshipOnly;
+        chrPage = 1;
+        renderChroniclePage();
+      });
+    }
+    const rstBtn = document.getElementById("chronicleResetBtn");
+    if (rstBtn) {
+      rstBtn.addEventListener("click", () => {
+        chrSearchQuery = "";
+        chrYear = 0;
+        chrYearFrom = 1;
+        chrYearTo = 60;
+        chrTopic = -1;
+        chrRegion = -1;
+        chrOrgan = -1;
+        chrMonth = 0;
+        chrLensId = "";
+        chrFlagshipOnly = false;
+        chrSortOrder = "asc";
+        chrPage = 1;
+        renderChroniclePage();
+      });
+    }
+    const csvBtn = document.getElementById("chronicleExportCsvBtn");
+    if (csvBtn) {
+      csvBtn.addEventListener("click", () => {
+        const C = window.HUIDIAN_CHRONICLE;
+        const rows = getFilteredChronicleEvents();
+        const header = ["id", "gregorian_year", "ql_year", "lunar_date", "primary_theme_zh", "primary_theme_en", "regions", "organs", "event_text"];
+        const lines = [header.join(",")];
+        const esc = (v) => `"${String(v).replace(/"/g, "\"\"")}"`;
+        rows.forEach((ev) => {
+          const tp = C.topics[ev[7]];
+          const regs = ev[9].map((ri) => C.regions[ri].name_zh).join(";");
+          const orgs = ev[10].map((oi) => C.organs[oi].name_zh).join(";");
+          lines.push([ev[0], ev[1], ev[2], esc(ev[5]), esc(tp.name_zh), esc(tp.name_en), esc(regs), esc(orgs), esc(ev[6])].join(","));
+        });
+        triggerBlobDownload("qianlong_chronicle_filtered.csv", "text/csv;charset=utf-8", "\uFEFF" + lines.join("\n"));
+      });
+    }
+    const jsonBtn = document.getElementById("chronicleExportJsonBtn");
+    if (jsonBtn) {
+      jsonBtn.addEventListener("click", () => {
+        const C = window.HUIDIAN_CHRONICLE;
+        const rows = getFilteredChronicleEvents().map((ev) => ({
+          id: ev[0],
+          gregorian_year: ev[1],
+          ql_year: ev[2],
+          lunar_date: ev[5],
+          primary_theme_zh: C.topics[ev[7]].name_zh,
+          primary_theme_en: C.topics[ev[7]].name_en,
+          regions: ev[9].map((ri) => C.regions[ri].name_zh),
+          organs: ev[10].map((oi) => C.organs[oi].name_zh),
+          en_entities: ev[11],
+          event_text: ev[6]
+        }));
+        triggerBlobDownload("qianlong_chronicle_filtered.json", "application/json;charset=utf-8", JSON.stringify(rows, null, 2));
+      });
+    }
+  }
+
+  // =========================================================================
   // Master Dispatch
   // =========================================================================
   function renderActivePage() {
@@ -1372,6 +1929,8 @@
       renderVolumeExplorer();
       const searchEl = document.getElementById("catalogSearchInput");
       renderCatalogTable(searchEl ? searchEl.value : "");
+    } else if (pageId === "chronicle") {
+      renderChroniclePage();
     } else if (pageId === "architecture") {
       selectInstitution(activeInstId);
       renderSubBureaus();
@@ -1408,6 +1967,8 @@
       if (catalogSearch) catalogSearch.addEventListener("input", (e) => renderCatalogTable(e.target.value));
       const volSearch = document.getElementById("volSearchInput");
       if (volSearch) volSearch.addEventListener("input", () => renderVolumeExplorer());
+    } else if (pageId === "chronicle") {
+      bindChronicleControls();
     } else if (pageId === "architecture") {
       const provSearch = document.getElementById("provSearchInput");
       if (provSearch) provSearch.addEventListener("input", () => renderProvincesAndFrontier());

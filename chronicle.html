@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>乾隆六十年编年事件库 · 《钦定大清会典》数字研学馆</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%239E2A22'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23FDFBF6' font-family='serif' font-size='34' font-weight='bold'%3E编%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="chronicle" data-mode="dual" data-lang="zh">
+
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <div id="siteHeader"></div>
+
+  <main>
+    <section id="chronicle-lab" class="chapter">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-kicker" data-i18n="kicker">第二展厅 · 乾隆六十年编年事件库</div>
+          <h2 data-i18n="h1">2,330 条逐日大事记与清史时空坐标</h2>
+          <p class="prose-short" data-i18n="short">六十年里皇帝一天天忙了些什么？把 2,330 天逐日大事装进可检索的时间坐标里。</p>
+          <p class="prose" data-i18n="p1">
+            乾隆朝上承康雍、下启嘉道，六十年间大小军国要政密集交织。单读几部法典条文，很难看出南巡、开边、河决与整肃贪腐到底在哪几年扎堆发生。本馆据编年大事索引梳理出 2,330 条客观史实坐标，让你按公元年份、乾隆年号、农历月份、省区边疆与六部衙门交叉对照。
+          </p>
+          <p class="prose" data-i18n="p2">
+            每一条记录，既能定位乾隆二十四年平定新疆与三十八年开馆《四库》，也能直击甘肃冒赈大案；还能一键跳转对应六部与中枢衙门，既助高中生梳理清史脉络，也方便研究者核对历史时间冲击。
+          </p>
+        </div>
+
+        <div class="chronicle-kpi-strip" id="chronicleKpis"></div>
+
+        <div class="chronicle-provenance-box" id="chronicleProvenance"></div>
+
+        <div class="card" style="margin-top:22px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
+            <div>
+              <h3 style="margin:0 0 4px;" data-i18n="lensTitle">一键专题研学镜片（聚焦高频核心事件）</h3>
+              <p style="margin:0;font-size:0.86rem;color:var(--ink-muted);" data-i18n="lensDesc">点击任一研学主题快捷筛选相关年份大事，或只看 42 项重大历史里程碑。</p>
+            </div>
+            <button type="button" class="reign-tab" id="chronicleFlagshipBtn"></button>
+          </div>
+          <div class="chronicle-lens-grid" id="chronicleLenses"></div>
+        </div>
+
+        <div class="card" style="margin-top:24px;" id="chronicle-heatmap-sec">
+          <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;">
+            <h3 style="margin:0 0 6px;" data-i18n="heatmapTitle">交互图 C1 · 乾隆六十年 × 九大主题事件密度热力矩阵（1736–1796）</h3>
+            <span style="font-size:0.82rem;color:var(--ink-muted);" data-i18n="heatmapSub">60 年逐年大事分布与九大制度主题耦合谱</span>
+          </div>
+          <p style="font-size:0.86rem;color:var(--ink-muted);margin:0 0 12px;" data-i18n="heatmapDesc">颜色越深代表当年该领域事件越密集；点按任意格点、底部年柱或左侧主题即可锁定范围。</p>
+          <div class="chart-wrap" id="chronicleHeatmapChart"></div>
+        </div>
+
+        <div class="chronicle-subcharts-grid">
+          <div class="card">
+            <h3 style="margin:0 0 6px;" data-i18n="geoChartTitle">交互图 C2 · 十八省与边疆外藩空间频次图</h3>
+            <p style="font-size:0.85rem;color:var(--ink-muted);margin:0 0 10px;" data-i18n="geoChartDesc">已自动屏蔽督抚兼辖官衔泛词溢出，并单独析出新疆、西藏、蒙古、台湾及藩属外事。</p>
+            <div class="chart-wrap" id="chronicleGeoChart"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 6px;" data-i18n="lunarChartTitle">交互图 C3 · 农历月份朝政节律分布图</h3>
+            <p style="font-size:0.85rem;color:var(--ink-muted);margin:0 0 10px;" data-i18n="lunarChartDesc">观察秋狝启跸、秋审覆核、年终开印封印等政务随农历月份呈现的周期起伏。</p>
+            <div class="chart-wrap" id="chronicleLunarChart"></div>
+          </div>
+        </div>
+
+        <div class="card" id="chronicle-ledger-sec" style="margin-top:26px;">
+          <div class="chronicle-filter-header">
+            <div>
+              <h3 style="margin:0 0 4px;" data-i18n="ledgerTitle">乾隆朝编年大事多维检索账本</h3>
+              <p style="margin:0;font-size:0.85rem;color:var(--ink-muted);" id="chronicleFilterSummary"></p>
+            </div>
+            <div class="chronicle-export-actions">
+              <button type="button" class="cite-btn" id="chronicleExportCsvBtn"></button>
+              <button type="button" class="cite-btn" id="chronicleExportJsonBtn"></button>
+              <button type="button" class="reign-tab" id="chronicleResetBtn"></button>
+            </div>
+          </div>
+
+          <div class="chronicle-controls-grid">
+            <input type="search" id="chronicleSearchInput" class="search-input" placeholder="搜关键词（如：会典、金川、王亶望、南巡、英吉利）…" aria-label="Chronicle keyword search">
+            <select id="chronicleYearFrom" class="chronicle-select" aria-label="Start year"></select>
+            <select id="chronicleYearTo" class="chronicle-select" aria-label="End year"></select>
+            <select id="chronicleRegionSelect" class="chronicle-select" aria-label="Filter by region"></select>
+            <select id="chronicleOrganSelect" class="chronicle-select" aria-label="Filter by organ"></select>
+            <select id="chronicleSortSelect" class="chronicle-select" aria-label="Sort order"></select>
+          </div>
+
+          <div class="reign-tabs" id="chronicleTopicPills" style="margin:12px 0 10px;"></div>
+          <div id="chronicleActiveChips" class="chronicle-active-chips"></div>
+          <div id="chronicleEventList" class="chronicle-event-list"></div>
+          <div id="chroniclePagination" class="chronicle-pagination"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="page-pager" id="pagePager" aria-label="展厅翻页导航"></nav>
+  <div id="siteFooter"></div>
+
+  <div class="svg-tooltip" id="svgTooltip" role="status" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data/ui_i18n.js"></script>
+  <script src="js/data/huidian_static_data.js"></script>
+  <script src="js/data/huidian_static_en.js"></script>
+  <script src="js/data/huidian_encyclopedia_zh.js"></script>
+  <script src="js/data/huidian_encyclopedia_en.js"></script>
+  <script src="js/data/qianlong_chronicle_data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

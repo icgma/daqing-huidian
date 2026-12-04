@@ -7,6 +7,7 @@ window.HUIDIAN_I18N = {
     nav: [
       { id: "home", href: "index.html", label: "总览导览" },
       { id: "reigns", href: "reigns.html", label: "五朝修典" },
+      { id: "chronicle", href: "chronicle.html", label: "乾隆编年" },
       { id: "architecture", href: "architecture.html", label: "帝国架构" },
       { id: "ranks", href: "ranks.html", label: "官服与俸禄" },
       { id: "sources", href: "sources.html", label: "原典与工具" },
@@ -37,9 +38,11 @@ window.HUIDIAN_I18N = {
       placeholder: "输入关键词筛选（如：秋审、军机处、知县、养廉银、两江、卷三）…",
       hint: "即时搜索百卷目录、56 个司署、十八省建制、19 级品阶、60 条术语及 16 篇原典",
       empty: "暂未找到匹配条目，请尝试改搜较短词根（如：礼部、巡抚、科举、回避）。",
+      chronicleJump: "在《乾隆六十年编年事件库》（2,330 事）中检索",
       countLabel: "条命中结果（展示前 24 条）",
       close: "关闭 (Esc)",
       categories: {
+        chronicle: "乾隆编年",
         volume: "百卷目录",
         timeline: "制度大事",
         institution: "中枢地方署",
@@ -123,15 +126,16 @@ window.HUIDIAN_I18N = {
         threeBodyH2: "懂清史先懂《会典》《事例》《图》三体互证",
         threeBodyDesc: "乾隆开启典例分编、嘉庆确立三书并行，同一件事分藏在三类文本与图卷里。点击下方专题标签，一键拆解正典、事例与图说怎样严丝合缝搭配。",
         quickJumpTitle: "全馆高频专题直达通道",
-        galleriesKicker: "五大专题展厅",
+        galleriesKicker: "六大专题展厅",
         galleriesH2: "点击进入独立专题页面，图文并茂深度学习",
         galleriesDeck: "每个展厅均独立成页，保留你的语言与视角偏好，支持全馆快捷检索。",
         galleryCards: [
           { page: "reigns", badge: "第一展厅", title: "五朝修典、30 节点年表与百卷全目", desc: "追踪 162 卷至 1,590 卷体例革新，浏览 30 项大事年表、政务时钟与完整的 100 卷乾隆总目检索器。", img: "assets/images/woodblock_huidian_scroll.png" },
-          { page: "architecture", badge: "第二展厅", title: "中枢 56 司、四大流程与十八省边疆", desc: "涵盖六部九卿 56 司、科举与秋审等四大政务流程图、十八省督抚实表，以及八旗与绿营体系。", img: "assets/images/six_ministries_governance.png" },
-          { page: "ranks", badge: "第三展厅", title: "19 级全表、冠服细则与养廉实额", desc: "囊括正一品至未入流 19 级京外官全表、宗室八爵俸禄、朝珠花翎规矩与各省督抚州县养廉银账本。", img: "assets/images/rank_robes_museum.png" },
-          { page: "sources", badge: "第四展厅", title: "16 篇原典、60 术语百科与十部书目", desc: "16 篇原典精读配白话引文，60 条清制术语随时查词，以及清史经典研究专著导读与六大开放库。", img: "assets/images/hero_forbidden_city_archive.png" },
-          { page: "quiz", badge: "第五展厅", title: "24 题分层通关题库", desc: "分高中通识、制度细节与科研方法三轨筛选，支持十题模拟并汇总错题本供精准回看复习。", img: "assets/images/woodblock_huidian_scroll.png" }
+          { page: "chronicle", badge: "第二展厅", title: "乾隆六十年 2,330 事编年事件实验室", desc: "逐日拆解 1736 至 1796 年九大主题热度、十八省及边疆频次、农历节律与 42 项里程碑，一键联动六部衙门。", img: "assets/images/hero_forbidden_city_archive.png" },
+          { page: "architecture", badge: "第三展厅", title: "中枢 56 司、四大流程与十八省边疆", desc: "涵盖六部九卿 56 司、科举与秋审等四大政务流程图、十八省督抚实表，以及八旗与绿营体系。", img: "assets/images/six_ministries_governance.png" },
+          { page: "ranks", badge: "第四展厅", title: "19 级全表、冠服细则与养廉实额", desc: "囊括正一品至未入流 19 级京外官全表、宗室八爵俸禄、朝珠花翎规矩与各省督抚州县养廉银账本。", img: "assets/images/rank_robes_museum.png" },
+          { page: "sources", badge: "第五展厅", title: "16 篇原典、60 术语百科与十部书目", desc: "16 篇原典精读配白话引文，60 条清制术语随时查词，以及清史经典研究专著导读与六大开放库。", img: "assets/images/hero_forbidden_city_archive.png" },
+          { page: "quiz", badge: "第六展厅", title: "24 题分层通关题库", desc: "分高中通识、制度细节与科研方法三轨筛选，支持十题模拟并汇总错题本供精准回看复习。", img: "assets/images/woodblock_huidian_scroll.png" }
         ]
       },
       reigns: {
@@ -241,6 +245,38 @@ window.HUIDIAN_I18N = {
         h1: "24 题分层挑战：测测你对清代官制与《大清会典》掌握几成",
         short: "覆盖高中历史通识、六部十八省官制细节与大学原典考据方法，支持分赛道抽题及错题复盘。",
         badge: "分轨筛选 · 错题复盘"
+      },
+      chronicle: {
+        title: "乾隆六十年编年事件库 · 《钦定大清会典》数字研学馆",
+        kicker: "第二展厅 · 乾隆六十年编年事件库",
+        h1: "2,330 条逐日大事记与清史时空坐标",
+        short: "六十年里皇帝一天天忙了些什么？把 2,330 天逐日大事装进可检索的时间坐标里。",
+        p1: "乾隆朝上承康雍、下启嘉道，六十年间大小军国要政密集交织。单读几部法典条文，很难看出南巡、开边、河决与整肃贪腐到底在哪几年扎堆发生。本馆据编年大事索引梳理出 2,330 条客观史实坐标，让你按公元年份、乾隆年号、农历月份、省区边疆与六部衙门交叉对照。",
+        p2: "每一条记录，既能定位乾隆二十四年平定新疆与三十八年开馆《四库》，也能直击甘肃冒赈大案；还能一键跳转对应六部与中枢衙门，既助高中生梳理清史脉络，也方便研究者核对历史时间冲击。",
+        lensTitle: "一键专题研学镜片（聚焦高频核心事件）",
+        lensDesc: "点击任一研学主题快捷筛选相关年份大事，或只看 42 项重大历史里程碑。",
+        flagshipBtn: "只看 42 项核心里程碑",
+        heatmapTitle: "交互图 C1 · 乾隆六十年 × 九大主题事件密度热力矩阵（1736–1796）",
+        heatmapSub: "60 年逐年大事分布与九大制度主题耦合谱",
+        heatmapDesc: "颜色越深代表当年该领域事件越密集；点按任意格点、底部年柱或左侧主题即可锁定范围。",
+        geoChartTitle: "交互图 C2 · 十八省与边疆外藩空间频次图",
+        geoChartDesc: "已自动屏蔽督抚兼辖官衔泛词溢出，并单独析出新疆、西藏、蒙古、台湾及藩属外事。",
+        lunarChartTitle: "交互图 C3 · 农历月份朝政节律分布图",
+        lunarChartDesc: "观察秋狝启跸、秋审覆核、年终开印封印等政务随农历月份呈现的周期起伏。",
+        ledgerTitle: "乾隆朝编年大事多维检索账本",
+        searchPh: "搜关键词（如：会典、金川、王亶望、南巡、英吉利）…",
+        allTopics: "全部主题 (2,330)",
+        allRegions: "全部省区与边疆",
+        allOrgans: "全部《会典》衙门",
+        yearFromPrefix: "起始：",
+        yearToPrefix: "截止：",
+        sortAsc: "按年代正序（元年至六十年）",
+        sortDesc: "按年代倒序（六十年至元年）",
+        exportCsv: "导出筛选结果为账本表单",
+        exportJson: "导出结构化数据文件",
+        resetBtn: "重置全部筛选",
+        provenanceTitle: "史料来源与版权边界说明",
+        provenanceBody: "本编年实验室依据常建华编著《乾隆事典》（2010 年版）年表客观史日，经脚本结构化拆解出公元/年号、农历月份、省区边疆、对应会典衙门与多维主题索引（共 2,330 条，覆盖 90.6% 核心制度议题）；仅陈列客观史实摘要与时空坐标，不复制原书长篇现代辞条，亦不含任何未发表实证回归指标。"
       }
     }
   },
@@ -252,6 +288,7 @@ window.HUIDIAN_I18N = {
     nav: [
       { id: "home", href: "index.html", label: "Overview" },
       { id: "reigns", href: "reigns.html", label: "Editions" },
+      { id: "chronicle", href: "chronicle.html", label: "Chronicle" },
       { id: "architecture", href: "architecture.html", label: "Org Chart" },
       { id: "ranks", href: "ranks.html", label: "Ranks" },
       { id: "sources", href: "sources.html", label: "Sources" },
@@ -282,9 +319,11 @@ window.HUIDIAN_I18N = {
       placeholder: "Search 350+ entries (e.g., Assizes, Grand Council, Magistrate, Yanglian, Jiangsu, Juan 3)…",
       hint: "Searches all 100 juan, 56 sub-bureaus, 18 provinces, 19 rank tiers, 60 glossary terms, and 16 primary excerpts",
       empty: "No matching entries found. Try shorter keywords such as Rites, Viceroy, Assizes, or Edicts.",
+      chronicleJump: "Search 2,330 Qianlong Chronicle Events for",
       countLabel: "matches (showing top 24)",
       close: "Close (Esc)",
       categories: {
+        chronicle: "QL Chronicle",
         volume: "100-Juan Index",
         timeline: "Timeline Event",
         institution: "Central/Prov. Organ",
@@ -368,15 +407,16 @@ window.HUIDIAN_I18N = {
         threeBodyH2: "How Statutes, Precedents & Plates Work Together",
         threeBodyDesc: "Since Qianlong split Statutes from Precedents and Jiaqing added Illustrated Plates, every policy left tracks across three books. Pick a case below to inspect how all three interlock.",
         quickJumpTitle: "Direct Topic Shortcuts Across the Portal",
-        galleriesKicker: "Five Exhibition Galleries",
+        galleriesKicker: "Six Exhibition Galleries",
         galleriesH2: "Explore Dedicated Pages With Encyclopedic Data & Interactive Labs",
         galleriesDeck: "Every topic lives on a dedicated offline page with persistent language, study/research mode, and Ctrl+K search.",
         galleryCards: [
           { page: "reigns", badge: "Gallery 01", title: "Editions, 30-Milestone Timeline & 100-Juan Index", desc: "Trace the leap from 162 to 1,590 juan alongside a 30-event timeline, administrative clocks, and the full searchable 100-juan catalog.", img: "assets/images/woodblock_huidian_scroll.png" },
-          { page: "architecture", badge: "Gallery 02", title: "56 Sub-Bureaus, 4 Workflows, 18 Provinces & Armies", desc: "Inspect all 56 ministerial sub-bureaus, 5-step Keju/Assize/Lottery/Tiben workflows, all 18 inner provinces, and Banners vs. Green Standard.", img: "assets/images/six_ministries_governance.png" },
-          { page: "ranks", badge: "Gallery 03", title: "19-Grade Matrix, Dress Laws & Yanglian Ledgers", desc: "Search all 19 official tiers from 1a to Unranked alongside princely stipends, plume/rosary rules, and provincial Yanglian silver tables.", img: "assets/images/rank_robes_museum.png" },
-          { page: "sources", badge: "Gallery 04", title: "16 Primary Excerpts, 60-Term Glossary & 10 Classics", desc: "Read 16 primary passages with translations and citations, browse 60 filterable Qing institutional terms, and review foundational monographs.", img: "assets/images/hero_forbidden_city_archive.png" },
-          { page: "quiz", badge: "Gallery 05", title: "24-Question Tiered Challenge & Mistake Review", desc: "Filter by High School, Bureaucratic Architecture, or Research Methodology, run 10-question timed drills, and review missed items with gallery links.", img: "assets/images/woodblock_huidian_scroll.png" }
+          { page: "chronicle", badge: "Gallery 02", title: "Qianlong 60-Year Chronicle Lab (2,330 Events)", desc: "Explore all 2,330 dated entries from 1736–1796 across a 60×9 thematic heatmap, 26 spatial zones, lunar cadence, and 42 landmark edicts.", img: "assets/images/hero_forbidden_city_archive.png" },
+          { page: "architecture", badge: "Gallery 03", title: "56 Sub-Bureaus, 4 Workflows, 18 Provinces & Armies", desc: "Inspect all 56 ministerial sub-bureaus, 5-step Keju/Assize/Lottery/Tiben workflows, all 18 inner provinces, and Banners vs. Green Standard.", img: "assets/images/six_ministries_governance.png" },
+          { page: "ranks", badge: "Gallery 04", title: "19-Grade Matrix, Dress Laws & Yanglian Ledgers", desc: "Search all 19 official tiers from 1a to Unranked alongside princely stipends, plume/rosary rules, and provincial Yanglian silver tables.", img: "assets/images/rank_robes_museum.png" },
+          { page: "sources", badge: "Gallery 05", title: "16 Primary Excerpts, 60-Term Glossary & 10 Classics", desc: "Read 16 primary passages with translations and citations, browse 60 filterable Qing institutional terms, and review foundational monographs.", img: "assets/images/hero_forbidden_city_archive.png" },
+          { page: "quiz", badge: "Gallery 06", title: "24-Question Tiered Challenge & Mistake Review", desc: "Filter by High School, Bureaucratic Architecture, or Research Methodology, run 10-question timed drills, and review missed items with gallery links.", img: "assets/images/woodblock_huidian_scroll.png" }
         ]
       },
       reigns: {
@@ -486,6 +526,38 @@ window.HUIDIAN_I18N = {
         h1: "24-Question Tiered Mastery Bank: Qing Institutions & Codification",
         short: "Switch tracks across High School Essentials, Institutional Architecture, and Research Methodology—or launch a 10-question drill with post-quiz error review.",
         badge: "Tiered Tracks · Error Review"
+      },
+      chronicle: {
+        title: "Qianlong 60-Year Chronicle Lab (2,330 Events) · Daqing Huidian Studio",
+        kicker: "Gallery 02 · Qianlong Reign Chronicle",
+        h1: "2,330 Dated Events Across the 60-Year Qianlong Reign",
+        short: "What kept the Qing court busy day by day across six decades? Explore 2,330 dated entries indexed by theme, province, and ministry.",
+        p1: "From 1736 to 1796, frontier wars, Southern Tours, Yellow River breaches, corruption purges, and imperial book projects overlapped continuously. Reading statutory chapters alone rarely reveals when these shocks clustered across time.",
+        p2: "This lab indexes all 2,330 dated factual entries from the reign's day-by-day chronology alongside structured English institutional tags, geographic coordinates across 26 Inner Provinces and frontiers, and direct jumps to the corresponding Daqing Huidian ministries.",
+        lensTitle: "One-Click Study Lenses (Curated Thematic Filters)",
+        lensDesc: "Apply a thematic study lens in one click, or isolate the 42 flagship turning points across QL 1–60.",
+        flagshipBtn: "Only 42 Flagship Milestones",
+        heatmapTitle: "Interactive Chart C1 · 60-Year × 9-Theme Density Heatmap (1736–1796)",
+        heatmapSub: "Year-by-year institutional workload & crisis intensity",
+        heatmapDesc: "Darker tiles indicate denser dated records; click any tile, year column bar, or theme label to filter the ledger.",
+        geoChartTitle: "Interactive Chart C2 · 18 Provinces & Frontier Zones Frequency",
+        geoChartDesc: "Separates true provincial events from multi-province Viceroy title noise while highlighting Xinjiang, Tibet, Mongolia, Taiwan & diplomacy.",
+        lunarChartTitle: "Interactive Chart C3 · Lunar-Month Seasonal Governance Rhythm",
+        lunarChartDesc: "Compare court cadence from New Year audiences and Spring/Autumn Assizes to Mulan hunts and year-end seal closures.",
+        ledgerTitle: "Multi-Facet Qianlong Chronicle Search Ledger",
+        searchPh: "Filter 2,330 entries (e.g., Huidian, Jinchuan, Zouzhe, Tibet, Grand Council)…",
+        allTopics: "All Themes (2,330)",
+        allRegions: "All 26 Provinces & Zones",
+        allOrgans: "All 10 Huidian Organs",
+        yearFromPrefix: "From: ",
+        yearToPrefix: "To: ",
+        sortAsc: "Chronological (1736 → 1796)",
+        sortDesc: "Reverse (1796 → 1736)",
+        exportCsv: "Export CSV",
+        exportJson: "Export JSON",
+        resetBtn: "Reset All Filters",
+        provenanceTitle: "Source Provenance & Editorial Scope",
+        provenanceBody: "Constructed strictly from the 2,330 dated factual chronology headers indexed in Chang Jianhua (ed., 2010), tagged deterministically across 9 institutional themes, 26 geographic zones, and 10 Huidian central organs. Original long-form essays are omitted for copyright hygiene, and zero unpublished empirical figures appear."
       }
     }
   }

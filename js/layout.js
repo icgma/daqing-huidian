@@ -6,6 +6,7 @@
   const PAGE_ORDER = [
     "home",
     "reigns",
+    "chronicle",
     "architecture",
     "ranks",
     "sources",
@@ -860,6 +861,7 @@
 
   function renderSearchResults(rawQuery) {
     const sd = getSearchDict();
+    const isEn = state.lang === "en";
     const listEl = document.getElementById("globalSearchResults");
     const statusEl = document.getElementById("globalSearchStatus");
     if (!listEl || !statusEl) return;
@@ -878,13 +880,52 @@
       ? `${matched.length} ${sd.countLabel}`
       : `${sd.hint} (${index.length})`;
 
-    if (!matched.length) {
+    const cats = sd.categories || {};
+    const trimmedRaw = (rawQuery || "").trim();
+    const jumpCardHtml = tokens.length
+      ? (() => {
+          const chrHref = `chronicle.html?lang=${state.lang}&mode=${state.mode}&q=${encodeURIComponent(trimmedRaw)}#chronicle-ledger-sec`;
+          return `
+            <a href="${chrHref}" class="gs-result-item" style="background:rgba(158,42,34,0.06);border-color:rgba(158,42,34,0.35);">
+              <div class="gs-res-head">
+                <span class="tag tag-cinnabar">${cats.chronicle || "Chronicle"}</span>
+                <span class="gs-res-meta">1736–1796 · 2,330 ${isEn ? "events" : "条"}</span>
+              </div>
+              <div class="gs-res-title">${sd.chronicleJump || "Search 2,330 Qianlong Events"} “${trimmedRaw.replace(/</g, "&lt;")}” →</div>
+              <div class="gs-res-body">${isEn ? "Open full-database multi-facet ledger with 60-year heatmap, province filter, and organ links." : "直达乾隆六十年编年实验室（支持年份热力图、十八省边疆、六部司署与导出）。"}</div>
+            </a>`;
+        })()
+      : "";
+
+    let chrMatches = [];
+    if (tokens.length && global.HUIDIAN_CHRONICLE && Array.isArray(global.HUIDIAN_CHRONICLE.events)) {
+      const C = global.HUIDIAN_CHRONICLE;
+      for (let i = 0; i < C.events.length && chrMatches.length < 8; i++) {
+        const ev = C.events[i];
+        const topic = C.topics[ev[7]];
+        const hay = `${ev[1]} ql${ev[2]} 乾隆${ev[2]}年 ${ev[5]} ${ev[6]} ${(ev[11] || []).join(" ")} ${topic ? topic.name_zh + " " + topic.name_en : ""}`.toLowerCase();
+        if (tokens.every((tk) => hay.includes(tk))) {
+          chrMatches.push({
+            cat: "chronicle",
+            title: isEn
+              ? (ev[12] ? ev[12][0] : `${ev[1]} (QL ${ev[2]}) · ${(ev[11] && ev[11].length) ? ev[11].join(" / ") : (topic ? topic.name_en : "")}`)
+              : `${ev[1]}（乾隆${ev[2]}年）· ${ev[5]}`,
+            meta: isEn ? `${ev[5]} · ${topic ? topic.name_en : ""}` : (topic ? topic.name_zh : ""),
+            body: ev[12] && isEn ? `${ev[12][1]} [${ev[6]}]` : ev[6],
+            href: `chronicle.html?year=${ev[2]}&q=${encodeURIComponent(trimmedRaw)}#chronicle-ledger-sec`
+          });
+        }
+      }
+    }
+
+    const combined = [...chrMatches, ...matched];
+
+    if (!combined.length && !jumpCardHtml) {
       listEl.innerHTML = `<div class="gs-empty">${sd.empty}</div>`;
       return;
     }
 
-    const cats = sd.categories || {};
-    listEl.innerHTML = matched
+    listEl.innerHTML = jumpCardHtml + combined
       .slice(0, 24)
       .map((item) => {
         const snippet = item.body.length > 105 ? item.body.slice(0, 104) + "…" : item.body;
