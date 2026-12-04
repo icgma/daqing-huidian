@@ -1409,30 +1409,52 @@
   }
 
   // =========================================================================
-  // Gallery 02: Qianlong 60-Year Historical Chronicle Lab (2,330 Events)
+  // Gallery 02: Qianlong 60-Year Historical Event Index Lab (2,330 Entries)
   // =========================================================================
+  function qlYearZh(q) {
+    const d = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+    if (q === 1) return "乾隆元年";
+    if (q < 10) return "乾隆" + d[q] + "年";
+    if (q === 10) return "乾隆十年";
+    if (q < 20) return "乾隆十" + d[q % 10] + "年";
+    const tens = Math.floor(q / 10);
+    const ones = q % 10;
+    return "乾隆" + d[tens] + "十" + (ones ? d[ones] : "") + "年";
+  }
+
+  function getLensMatchedSets() {
+    const C = window.HUIDIAN_CHRONICLE;
+    if (!C) return {};
+    if (!chrLensCountsCache) {
+      chrLensCountsCache = {};
+      C.study_lenses.forEach((ln) => {
+        chrLensCountsCache[ln.id] = new Set(ln.matched_ids || []);
+      });
+    }
+    return chrLensCountsCache;
+  }
+
   function getFilteredChronicleEvents() {
     const C = window.HUIDIAN_CHRONICLE;
     if (!C) return [];
     const tokens = (chrSearchQuery || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
-    let lensRe = null;
-    if (chrLensId) {
-      const ln = C.study_lenses.find((l) => l.id === chrLensId);
-      if (ln && ln.regex) lensRe = new RegExp(ln.regex);
-    }
+    const lensSet = chrLensId ? getLensMatchedSets()[chrLensId] : null;
 
     const filtered = C.events.filter((ev) => {
+      const id = ev[0];
       const gYear = ev[1];
       const qYear = ev[2];
       const lMonth = ev[3];
       const lLeap = ev[4];
       const dateStr = ev[5];
-      const bodyStr = ev[6];
-      const secTopics = ev[8];
-      const regArr = ev[9];
-      const orgArr = ev[10];
-      const glossArr = ev[11] || [];
-      const flObj = ev[12] || null;
+      const titleStr = ev[6];
+      const prtPage = ev[7];
+      const primaryIdx = ev[8];
+      const secTopics = ev[9];
+      const regArr = ev[10];
+      const orgArr = ev[11];
+      const glossArr = ev[12] || [];
+      const flObj = ev[13] || null;
 
       if (chrYear > 0 && qYear !== chrYear) return false;
       if (qYear < Math.min(chrYearFrom, chrYearTo) || qYear > Math.max(chrYearFrom, chrYearTo)) return false;
@@ -1444,13 +1466,13 @@
         if (chrMonth >= 1 && chrMonth <= 12 && (lMonth !== chrMonth || lLeap === 1)) return false;
       }
       if (chrFlagshipOnly && !flObj) return false;
-      if (lensRe && !lensRe.test(`${dateStr}，${bodyStr}`)) return false;
+      if (lensSet && !lensSet.has(id)) return false;
       if (tokens.length) {
         const regText = regArr.map((ri) => `${C.regions[ri].name_zh} ${C.regions[ri].name_en}`).join(" ");
         const orgText = orgArr.map((oi) => `${C.organs[oi].name_zh} ${C.organs[oi].name_en}`).join(" ");
-        const tpText = C.topics[ev[7]] ? `${C.topics[ev[7]].name_zh} ${C.topics[ev[7]].name_en}` : "";
+        const tpText = C.topics[primaryIdx] ? `${C.topics[primaryIdx].name_zh} ${C.topics[primaryIdx].name_en}` : "";
         const flText = flObj ? `${flObj[0]} ${flObj[1]} ${flObj[2]}` : "";
-        const hay = `${gYear} ql${qYear} 乾隆${qYear}年 ${dateStr} ${bodyStr} ${glossArr.join(" ")} ${regText} ${orgText} ${tpText} ${flText}`.toLowerCase();
+        const hay = `${gYear} ql${qYear} ${qlYearZh(qYear)} p.${prtPage} 第${prtPage}页 ${dateStr} ${titleStr} ${glossArr.join(" ")} ${regText} ${orgText} ${tpText} ${flText}`.toLowerCase();
         if (!tokens.every((tk) => hay.includes(tk))) return false;
       }
       return true;
@@ -1495,46 +1517,43 @@
     if (!C) return;
     const isEn = lang() === "en";
     const pDict = getI18nPage("chronicle");
+    const m = C.meta;
 
-    // 1. KPI strip
+    // 1. Clean single-metric KPI strip (zero mashed numbers)
     const kpiEl = document.getElementById("chronicleKpis");
     if (kpiEl) {
       const kpis = isEn
         ? [
-            { num: C.meta.total_events.toLocaleString(), lbl: "Dated Chronicle Events (1736–1796)" },
-            { num: `${C.meta.ql_years} Years`, lbl: "Complete QL 1–60 Reign Coverage" },
-            { num: `${C.meta.geo_tagged_events.toLocaleString()} / 26`, lbl: "Geo-Tagged Events Across Provinces & Frontiers" },
-            { num: `${C.meta.organ_tagged_events.toLocaleString()} / 42`, lbl: "Organ-Linked Entries & Landmark Highlights" }
+            { num: m.total_events.toLocaleString(), lbl: `Synthesized Event Headings (${m.year_start}–${m.year_end})` },
+            { num: `pp. ${m.page_min}–${m.page_max}`, lbl: "Exact Qianlong Shidian Print-Page Citations" },
+            { num: m.geo_tagged_events.toLocaleString(), lbl: `Geo-Tagged Across ${C.regions.length} Provinces & Zones` },
+            { num: m.organ_tagged_events.toLocaleString(), lbl: `Cross-Linked to ${C.organs.length} Huidian Central Organs` }
           ]
         : [
-            { num: C.meta.total_events.toLocaleString(), lbl: "乾隆朝逐日编年大事坐标（1736–1796）" },
-            { num: "60 整年", lbl: "完整覆盖乾隆元年至乾隆六十年岁次" },
-            { num: `${C.meta.geo_tagged_events.toLocaleString()} 条 / 26 区`, lbl: "精准定位十八省与八大边疆外藩空间坐标" },
-            { num: `${C.meta.organ_tagged_events.toLocaleString()} 条 / 42 标`, lbl: "贯通十部院司署与核心里程碑导读" }
+            { num: m.total_events.toLocaleString(), lbl: `自拟简明史事短标目（${m.year_start}–${m.year_end}）` },
+            { num: `第 ${m.page_min}–${m.page_max} 页`, lbl: "逐条标明《乾隆事典》原书印刷页码" },
+            { num: m.geo_tagged_events.toLocaleString(), lbl: `定位 ${C.regions.length} 个省区、海疆与边疆外藩空间标签` },
+            { num: m.organ_tagged_events.toLocaleString(), lbl: `贯通 ${C.organs.length} 大《大清会典》中枢部院衙门` }
           ];
       kpiEl.innerHTML = kpis
         .map((k) => `<div class="kpi-card"><div class="kpi-num">${k.num}</div><div class="kpi-label">${k.lbl}</div></div>`)
         .join("");
     }
 
-    // 2. Provenance notice
+    // 2. Dynamic template-slot provenance notice
     const provEl = document.getElementById("chronicleProvenance");
     if (provEl) {
-      provEl.innerHTML = `<strong>${pDict.provenanceTitle}：</strong>${pDict.provenanceBody}`;
+      const dynStats = isEn
+        ? ` (${m.total_events.toLocaleString()} indexed entries, pp. ${m.page_min}–${m.page_max}, ${m.thematic_coverage_pct}% substantive 8-theme match)`
+        : `（共收录 ${m.total_events.toLocaleString()} 条，对应原书第 ${m.page_min} 至 ${m.page_max} 页，八大实体政务主题命中率 ${m.thematic_coverage_pct}%）`;
+      provEl.innerHTML = `<strong>${pDict.provenanceTitle}${dynStats}：</strong>${pDict.provenanceBody}`;
     }
 
-    // 3. Precompute study lens counts once
-    if (!chrLensCountsCache) {
-      chrLensCountsCache = {};
-      C.study_lenses.forEach((ln) => {
-        const re = new RegExp(ln.regex);
-        chrLensCountsCache[ln.id] = C.events.reduce((acc, ev) => acc + (re.test(`${ev[5]}，${ev[6]}`) ? 1 : 0), 0);
-      });
-    }
-
+    // 3. Study lenses & dynamic flagship count
+    getLensMatchedSets();
     const flBtn = document.getElementById("chronicleFlagshipBtn");
     if (flBtn) {
-      flBtn.textContent = pDict.flagshipBtn;
+      flBtn.textContent = `${pDict.flagshipBtn} (${m.flagship_count})`;
       flBtn.classList.toggle("active", chrFlagshipOnly);
     }
 
@@ -1543,7 +1562,7 @@
       lensEl.innerHTML = C.study_lenses
         .map((ln) => {
           const isAct = chrLensId === ln.id;
-          const cnt = chrLensCountsCache[ln.id] || 0;
+          const cnt = ln.count || 0;
           return `
             <button type="button" class="chr-lens-card ${isAct ? "active" : ""}" data-chr-lens="${ln.id}">
               <div class="chr-lens-top">
@@ -1598,7 +1617,7 @@
       const optsTo = [];
       for (let q = 1; q <= 60; q++) {
         const g = 1735 + q;
-        const lbl = isEn ? `QL ${q} (${g})` : `乾隆${q}年 (${g})`;
+        const lbl = isEn ? `QL ${q} (${g})` : `${qlYearZh(q)} (${g})`;
         optsFrom.push(`<option value="${q}">${pDict.yearFromPrefix}${lbl}</option>`);
         optsTo.push(`<option value="${q}">${pDict.yearToPrefix}${lbl}</option>`);
       }
@@ -1623,7 +1642,7 @@
       regSel.innerHTML = `
         <option value="-1">${pDict.allRegions}</option>
         <optgroup label="${isEn ? "18 Inner Provinces" : "内地十八省"}">${innerOpts}</optgroup>
-        <optgroup label="${isEn ? "Frontiers & Foreign" : "边疆军府与外藩"}">${frontierOpts}</optgroup>
+        <optgroup label="${isEn ? "Frontiers, Maritime & Foreign" : "边疆、海疆与外藩"}">${frontierOpts}</optgroup>
       `;
       regSel.value = String(chrRegion);
     }
@@ -1648,10 +1667,10 @@
     if (jsonBtn) jsonBtn.textContent = pDict.exportJson;
     if (rstBtn) rstBtn.textContent = pDict.resetBtn;
 
-    // 6. Topic filter pills
+    // 6. Topic filter pills (dynamic count)
     const pillsEl = document.getElementById("chronicleTopicPills");
     if (pillsEl) {
-      const allBtn = `<button type="button" class="reign-tab ${chrTopic === -1 ? "active" : ""}" data-chr-topic="-1">${pDict.allTopics}</button>`;
+      const allBtn = `<button type="button" class="reign-tab ${chrTopic === -1 ? "active" : ""}" data-chr-topic="-1">${pDict.allTopics} (${m.total_events.toLocaleString()})</button>`;
       const tBtns = C.topics
         .map((t, i) => `<button type="button" class="reign-tab ${chrTopic === i ? "active" : ""}" data-chr-topic="${i}"><span class="chr-dot" style="background:${t.color};"></span>${isEn ? t.name_en : t.name_zh} (${t.primary_count})</button>`)
         .join("");
@@ -1670,14 +1689,14 @@
     const sumEl = document.getElementById("chronicleFilterSummary");
     if (sumEl) {
       sumEl.textContent = isEn
-        ? `Showing ${filtered.length.toLocaleString()} of ${C.meta.total_events.toLocaleString()} dated entries (${Math.round((filtered.length / C.meta.total_events) * 100)}%)`
-        : `当前共命中 ${filtered.length.toLocaleString()} / ${C.meta.total_events.toLocaleString()} 条史实大事（占比 ${Math.round((filtered.length / C.meta.total_events) * 100)}%）`;
+        ? `Showing ${filtered.length.toLocaleString()} of ${m.total_events.toLocaleString()} synthesized entries (${Math.round((filtered.length / m.total_events) * 100)}%)`
+        : `当前共命中 ${filtered.length.toLocaleString()} / ${m.total_events.toLocaleString()} 条史事索引（占比 ${Math.round((filtered.length / m.total_events) * 100)}%）`;
     }
 
     const chipsEl = document.getElementById("chronicleActiveChips");
     if (chipsEl) {
       const activeChips = [];
-      if (chrYear > 0) activeChips.push({ key: "year", label: isEn ? `Year: QL ${chrYear} (${1735 + chrYear}) ×` : `限定年份：乾隆${chrYear}年（${1735 + chrYear}）×` });
+      if (chrYear > 0) activeChips.push({ key: "year", label: isEn ? `Year: QL ${chrYear} (${1735 + chrYear}) ×` : `限定年份：${qlYearZh(chrYear)}（${1735 + chrYear}）×` });
       if (chrTopic >= 0) activeChips.push({ key: "topic", label: `${isEn ? C.topics[chrTopic].name_en : C.topics[chrTopic].name_zh} ×` });
       if (chrRegion >= 0) activeChips.push({ key: "region", label: `${isEn ? C.regions[chrRegion].name_en : C.regions[chrRegion].name_zh} ×` });
       if (chrOrgan >= 0) activeChips.push({ key: "organ", label: `${isEn ? C.organs[chrOrgan].name_en : C.organs[chrOrgan].name_zh} ×` });
@@ -1689,7 +1708,7 @@
         const ln = C.study_lenses.find((l) => l.id === chrLensId);
         if (ln) activeChips.push({ key: "lens", label: `${isEn ? ln.name_en : ln.name_zh} ×` });
       }
-      if (chrFlagshipOnly) activeChips.push({ key: "flagship", label: isEn ? "42 Flagships Only ×" : "仅核心里程碑 ×" });
+      if (chrFlagshipOnly) activeChips.push({ key: "flagship", label: isEn ? `${m.flagship_count} Flagships Only ×` : `仅核心里程碑 (${m.flagship_count}) ×` });
       if (chrSearchQuery.trim()) activeChips.push({ key: "query", label: `“${chrSearchQuery.trim()}” ×` });
 
       chipsEl.innerHTML = activeChips
@@ -1721,26 +1740,28 @@
     const listEl = document.getElementById("chronicleEventList");
     if (listEl) {
       if (!pageRows.length) {
-        listEl.innerHTML = `<div class="gs-empty">${isEn ? "No matching events in the selected filter window. Click Reset All Filters above." : "当前筛选条件下无匹配事件，请点击上方“重置全部筛选”或放宽条件。"}</div>`;
+        listEl.innerHTML = `<div class="gs-empty">${isEn ? "No matching entries in the selected filter window. Click Reset All Filters above." : "当前筛选条件下无匹配条目，请点击上方“重置全部筛选”或放宽条件。"}</div>`;
       } else {
         listEl.innerHTML = pageRows
           .map((ev) => {
-            const tp = C.topics[ev[7]];
-            const regChips = ev[9]
+            const prtPage = ev[7];
+            const tp = C.topics[ev[8]];
+            const regChips = ev[10]
               .map((ri) => `<button type="button" class="chr-tag-btn" data-jump-reg="${ri}">${isEn ? C.regions[ri].name_en : C.regions[ri].name_zh}</button>`)
               .join("");
-            const orgChips = ev[10]
+            const orgChips = ev[11]
               .map((oi) => {
                 const org = C.organs[oi];
                 const href = LAYOUT.buildPageHref(`architecture.html?inst=${encodeURIComponent(org.arch_inst_id)}#architecture`);
                 return `<a href="${href}" class="chr-organ-link">${isEn ? org.name_en : org.name_zh} ↗</a>`;
               })
               .join("");
-            const flObj = ev[12] || null;
-            const glossHtml = isEn && ev[11] && ev[11].length
-              ? `<div class="chr-en-glosses">${ev[11].map((g) => `<span class="tag tag-gold">${g}</span>`).join("")}</div>`
+            const flObj = ev[13] || null;
+            const glossHtml = isEn && ev[12] && ev[12].length
+              ? `<div class="chr-en-glosses">${ev[12].map((g) => `<span class="tag tag-gold">${g}</span>`).join("")}</div>`
               : "";
-            const bodyHtml = highlightTextTokens(ev[6], qTokens);
+            const titleHtml = highlightTextTokens(ev[6], qTokens);
+            const pageCite = isEn ? `Shidian p. ${prtPage}` : `《乾隆事典》第 ${prtPage} 页`;
             const flagshipHtml = flObj
               ? `<div class="chr-flagship-note"><strong>${isEn ? flObj[0] : "关键里程碑导读"}：</strong>${isEn ? flObj[1] : flObj[2]}</div>`
               : "";
@@ -1750,16 +1771,16 @@
                 <div class="chr-ev-head">
                   <div class="chr-ev-date">
                     <span class="chr-ev-year">${ev[1]}</span>
-                    <span class="chr-ev-reign">${isEn ? `QL ${ev[2]} · ${ev[5].replace(" / Undated", "")}` : `乾隆${ev[2]}年 · ${ev[5]}`}</span>
+                    <span class="chr-ev-reign">${isEn ? `QL ${ev[2]} · ${ev[5]}` : `${qlYearZh(ev[2])} · ${ev[5]}`}</span>
                   </div>
                   <div class="chr-ev-badges">
                     ${flObj ? `<span class="tag tag-cinnabar">${isEn ? "Landmark" : "里程碑"}</span>` : ""}
                     <span class="tag" style="background:rgba(37,70,86,0.1);color:${tp.color};border-color:${tp.color};">${isEn ? tp.name_en : tp.name_zh}</span>
+                    <span class="chr-page-ref">${pageCite}</span>
                   </div>
                 </div>
-                ${isEn && flObj ? "" : `<div class="chr-ev-body">${bodyHtml}</div>`}
-                ${isEn && !flObj ? glossHtml : ""}
-                ${isEn && flObj ? `${glossHtml}<div class="chr-ev-zh-orig">${bodyHtml}</div>` : ""}
+                <div class="chr-ev-body">${titleHtml}</div>
+                ${glossHtml}
                 ${flagshipHtml}
                 ${(regChips || orgChips) ? `<div class="chr-ev-links">${regChips}${orgChips}</div>` : ""}
               </article>`;
@@ -1881,16 +1902,16 @@
       csvBtn.addEventListener("click", () => {
         const C = window.HUIDIAN_CHRONICLE;
         const rows = getFilteredChronicleEvents();
-        const header = ["id", "gregorian_year", "ql_year", "lunar_date", "primary_theme_zh", "primary_theme_en", "regions", "organs", "event_text"];
+        const header = ["id", "gregorian_year", "reign_year_zh", "lunar_date", "short_title", "primary_theme_zh", "primary_theme_en", "regions", "organs", "shidian_print_page"];
         const lines = [header.join(",")];
         const esc = (v) => `"${String(v).replace(/"/g, "\"\"")}"`;
         rows.forEach((ev) => {
-          const tp = C.topics[ev[7]];
-          const regs = ev[9].map((ri) => C.regions[ri].name_zh).join(";");
-          const orgs = ev[10].map((oi) => C.organs[oi].name_zh).join(";");
-          lines.push([ev[0], ev[1], ev[2], esc(ev[5]), esc(tp.name_zh), esc(tp.name_en), esc(regs), esc(orgs), esc(ev[6])].join(","));
+          const tp = C.topics[ev[8]];
+          const regs = ev[10].map((ri) => C.regions[ri].name_zh).join(";");
+          const orgs = ev[11].map((oi) => C.organs[oi].name_zh).join(";");
+          lines.push([ev[0], ev[1], esc(qlYearZh(ev[2])), esc(ev[5]), esc(ev[6]), esc(tp.name_zh), esc(tp.name_en), esc(regs), esc(orgs), ev[7]].join(","));
         });
-        triggerBlobDownload("qianlong_chronicle_filtered.csv", "text/csv;charset=utf-8", "\uFEFF" + lines.join("\n"));
+        triggerBlobDownload("qianlong_chronicle_index.csv", "text/csv;charset=utf-8", "\uFEFF" + lines.join("\n"));
       });
     }
     const jsonBtn = document.getElementById("chronicleExportJsonBtn");
@@ -1901,15 +1922,17 @@
           id: ev[0],
           gregorian_year: ev[1],
           ql_year: ev[2],
+          reign_year_zh: qlYearZh(ev[2]),
           lunar_date: ev[5],
-          primary_theme_zh: C.topics[ev[7]].name_zh,
-          primary_theme_en: C.topics[ev[7]].name_en,
-          regions: ev[9].map((ri) => C.regions[ri].name_zh),
-          organs: ev[10].map((oi) => C.organs[oi].name_zh),
-          en_entities: ev[11],
-          event_text: ev[6]
+          short_title: ev[6],
+          shidian_print_page: ev[7],
+          primary_theme_zh: C.topics[ev[8]].name_zh,
+          primary_theme_en: C.topics[ev[8]].name_en,
+          regions: ev[10].map((ri) => C.regions[ri].name_zh),
+          organs: ev[11].map((oi) => C.organs[oi].name_zh),
+          en_entities: ev[12]
         }));
-        triggerBlobDownload("qianlong_chronicle_filtered.json", "application/json;charset=utf-8", JSON.stringify(rows, null, 2));
+        triggerBlobDownload("qianlong_chronicle_index.json", "application/json;charset=utf-8", JSON.stringify(rows, null, 2));
       });
     }
   }

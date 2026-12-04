@@ -900,18 +900,29 @@
     let chrMatches = [];
     if (tokens.length && global.HUIDIAN_CHRONICLE && Array.isArray(global.HUIDIAN_CHRONICLE.events)) {
       const C = global.HUIDIAN_CHRONICLE;
+      const qlZh = (q) => {
+        const d = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+        if (q === 1) return "乾隆元年";
+        if (q < 10) return "乾隆" + d[q] + "年";
+        if (q === 10) return "乾隆十年";
+        if (q < 20) return "乾隆十" + d[q % 10] + "年";
+        const t = Math.floor(q / 10);
+        const o = q % 10;
+        return "乾隆" + d[t] + "十" + (o ? d[o] : "") + "年";
+      };
       for (let i = 0; i < C.events.length && chrMatches.length < 8; i++) {
         const ev = C.events[i];
-        const topic = C.topics[ev[7]];
-        const hay = `${ev[1]} ql${ev[2]} 乾隆${ev[2]}年 ${ev[5]} ${ev[6]} ${(ev[11] || []).join(" ")} ${topic ? topic.name_zh + " " + topic.name_en : ""}`.toLowerCase();
+        const topic = C.topics[ev[8]];
+        const qStr = qlZh(ev[2]);
+        const hay = `${ev[1]} ql${ev[2]} ${qStr} p.${ev[7]} ${ev[5]} ${ev[6]} ${(ev[12] || []).join(" ")} ${topic ? topic.name_zh + " " + topic.name_en : ""}`.toLowerCase();
         if (tokens.every((tk) => hay.includes(tk))) {
           chrMatches.push({
             cat: "chronicle",
             title: isEn
-              ? (ev[12] ? ev[12][0] : `${ev[1]} (QL ${ev[2]}) · ${(ev[11] && ev[11].length) ? ev[11].join(" / ") : (topic ? topic.name_en : "")}`)
-              : `${ev[1]}（乾隆${ev[2]}年）· ${ev[5]}`,
-            meta: isEn ? `${ev[5]} · ${topic ? topic.name_en : ""}` : (topic ? topic.name_zh : ""),
-            body: ev[12] && isEn ? `${ev[12][1]} [${ev[6]}]` : ev[6],
+              ? (ev[13] ? ev[13][0] : `${ev[1]} (QL ${ev[2]}) · ${(ev[12] && ev[12].length) ? ev[12].join(" / ") : (topic ? topic.name_en : "")}`)
+              : `${ev[1]}（${qStr}）· ${ev[5]}`,
+            meta: isEn ? `Shidian p.${ev[7]} · ${topic ? topic.name_en : ""}` : `《乾隆事典》第 ${ev[7]} 页 · ${topic ? topic.name_zh : ""}`,
+            body: ev[13] && isEn ? `${ev[13][1]} [${ev[6]}]` : ev[6],
             href: `chronicle.html?year=${ev[2]}&q=${encodeURIComponent(trimmedRaw)}#chronicle-ledger-sec`
           });
         }

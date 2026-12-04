@@ -409,7 +409,7 @@ window.HUIDIAN_STATIC_DATA_EN = {
       id: "dufu",
       name: "Governors-General & Governors (Provincial Chiefs)",
       tier: "provincial",
-      rank: "Governor-General 1b (often 1a); Governor 2b",
+      rank: "Governor-General 2a (1b with Minister brevet); Governor 2b (2a with Vice-Minister brevet)",
       staffing: "Governors-General oversaw 1–3 provinces; Governors led single provinces; strict avoidance",
       huidian_vol: "Distributed under Personnel & War",
       primary_quote: "“總督統轄文武，察吏安民；巡撫撫綏一省，節制官兵。” — Governors-General oversee civil and military officials; Governors pacify provincial administration and command local garrisons.",
