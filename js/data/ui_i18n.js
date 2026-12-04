@@ -29,7 +29,7 @@ window.HUIDIAN_I18N = {
     backHome: "返回馆舍首页",
     menuLabel: "菜单",
     footerTitle: "《钦定大清会典》数字研学馆",
-    footerDesc: "历史制度内容依据康熙、雍正、乾隆、嘉庆、光绪五朝《钦定大清会典》《大清会典事例》及《大清会典图》等公开官修文献校订，支持零外网离线双击打开研读。",
+    footerDesc: "历史制度内容依据康熙、雍正两朝《大清会典》与乾隆、嘉庆、光绪三朝《钦定大清会典》及《会典则例》《会典事例》《会典图》等公开官修文献校订，支持零外网离线双击打开研读。",
     footerRight1: "多页面离线入口：web/daqing_huidian/index.html",
     footerRight2: "双语双视角：中文 / English · 高中学习 / 大学科研",
     searchBtn: "全馆检索",
@@ -80,7 +80,7 @@ window.HUIDIAN_I18N = {
       {
         src: "assets/images/woodblock_huidian_scroll.png",
         title: "馆藏静物 · 武英殿官修政书函套与雕漆印匣",
-        caption: "靛蓝布面函套、四册线装书卷与朱漆雕龙印盒并陈案头，再现康熙至光绪五朝武英殿精刻石印《大清会典》典藏风貌。"
+        caption: "靛蓝布面函套、四册线装书卷与朱漆雕龙印盒并陈案头，再现《大清会典》典藏风貌：康熙至嘉庆四朝为内府刻本，光绪朝则由会典馆石印。"
       },
       {
         src: "assets/images/six_ministries_governance.png",
@@ -90,7 +90,7 @@ window.HUIDIAN_I18N = {
       {
         src: "assets/images/rank_robes_museum.png",
         title: "馆藏文物 · 文官一品仙鹤补服与红宝石花翎冠服",
-        caption: "依据《钦定大清会典图》冠服定制陈列。石青缎褂胸前织绣一品文官单只仙鹤方补，配红宝石顶戴花翎凉帽与一百零八颗东珠珊瑚朝珠。"
+        caption: "依据《钦定大清会典图》冠服定制陈列。石青缎褂胸前织绣一品文官单只仙鹤方补，配红宝石顶戴凉帽与一百零八颗珊瑚朝珠（花翎须奉特旨赏戴，东珠朝珠则限帝后专用）。"
       }
     ],
     pages: {
@@ -143,7 +143,7 @@ window.HUIDIAN_I18N = {
         kicker: "第一展厅 · 典册源流",
         h1: "五朝修典与制度时间轴：从 162 卷到 1,590 卷",
         short: "清朝立国近三百年，光靠一部死法典管不住日新月异的疆域和政务，于是五位皇帝接力把规矩越修越细。",
-        p1: "康熙二十三年，清军入关刚满四十年，朝廷下诏开馆，仿照明代旧典历时六年，于康熙二十九年编成第一部 162 卷的《大清会典》。那时候规矩写得直来直去，每个部委占几卷，后面直接挂着一堆历年处理过的小案件。到了雍正十年，皇帝推进税制改革、新设军机房，书里装进的条例越来越多，整部书一口气膨大到 250 卷。",
+        p1: "康熙二十三年，清军入关刚满四十年，朝廷下诏开馆，仿照明代旧典历时六年，于康熙二十九年编成第一部 162 卷的《大清会典》。那时候规矩写得直来直去，每个部委占几卷，后面直接挂着一堆历年处理过的小案件。雍正朝续修时记事截至雍正五年，摊丁入亩、耗羡归公前后各部新定条例大量增补，到雍正十年成书时整部书膨大到 250 卷。",
         p2: "真正让这部书脱胎换骨的是乾隆十二年。乾隆皇帝发现，旧书把百年不变的根本制度和随时修改的临时办法混在一起，后人翻书经常不知道哪条还能用、哪条早改了。他索性把书劈成两半：不可轻动的大原则缩编成 100 卷正典，具体办案细则全拆进 180 卷《则例》，这便是清代政书史上著名的“以典为纲，以则为目”。到了嘉庆与光绪两朝，朝廷又把礼器、官服和全国地图单独抽出来画成《大清会典图》，最终在 1899 年凑成正典、事例与图合计 1,590 卷的百科巨著。",
         chartTitle: "交互图 1A · 五朝《大清会典》卷帙结构演进",
         chartDesc: "点击下方朝代标签或柱状图，查看每一朝的修纂起止年份、总裁官与体例革新。",
@@ -190,18 +190,18 @@ window.HUIDIAN_I18N = {
         provDesc: "总督管哪几省？为什么直隶、四川、甘肃不设巡抚？哪三省没有总督？按片区或关键词一键速查全国督抚驻地与藩臬配置。",
         provSearchPh: "筛选省名、总督或省会（如：江宁、苏州、四川、广东、伊犁）…",
         milTitle: "专题 2E · 双重兵制：八旗二十四旗京师环卫与绿营九级体系",
-        milDesc: "据乾隆《会典》卷九十五及兵部诸卷整理，看清帝国如何用八旗上三旗拱卫九门，又靠汉人绿营散布十八省镇戍地方。"
+        milDesc: "据乾隆《会典》卷九十五及兵部诸卷整理，看清帝国如何让八旗按方位分驻京城内城、环卫宫禁（侍卫亲军主要出自上三旗），又靠汉人绿营散布十八省镇戍地方。"
       },
       ranks: {
         title: "九品十八级官服补子与俸禄账本 · 《钦定大清会典》数字研学馆",
         kicker: "第四展厅 · 衣冠与俸禄",
         h1: "飞禽走兽与官场账本：九品十八级官制图鉴",
         short: "清朝官服上绣着动物不是为了好看，而是行走在朝堂上的“立体人事名片”；可真正养活一家老小的，却藏在正俸之外的“养廉银”账本里。",
-        p1: "按《大清会典》及《大清会典图》定制，文官补服绣一只飞禽，武官绣一只走兽，顶戴帽珠也从一品红宝石一路降到九品阳文镂花金。高中同学常把七品知县胸前的水鸟念成“鸳鸯”，其实按礼部图式它叫“㶉𫛶”，真正负责反腐纠察的御史与按察使，更打破文禽武兽常规一律绣上神兽“獬豸”。",
+        p1: "按《大清会典》及《大清会典图》定制，文官补服绣一只飞禽，武官绣一只走兽，顶戴帽珠也从一品红宝石一路降到九品镂银顶（乾隆《会典》之制，后世改为阳文镂花金）。高中同学常把七品知县胸前的水鸟念成“鸳鸯”，其实按礼部图式它叫“㶉𫛶”，真正负责反腐纠察的御史与按察使，更打破文禽武兽常规一律绣上神兽“獬豸”。",
         p2: "比官服更有戏剧性的，是藏在户部卷册里的官员薪水单。各省总督本品正二品，加兵部尚书衔后升从一品，法定年俸也只有 180 两银子；正七品知县一年才领 45 两，可一个县衙光师爷和衙役就得雇上好几百人。为了堵住私下加派税款的口子，雍正帝推行“火耗归公”，把熔银损耗收归省库，再折算成高出正俸几十倍的“养廉银”发给地方官。",
         imgCap: "图 3-1：文官一品仙鹤补服、红宝石花翎顶戴与朝珠陈列（据《钦定大清会典图》冠服定制绘意）。",
         salTitle: "交互图 3 · 《会典》正俸银 vs 雍正后养廉银悬殊对比",
-        salDesc: "以七品知县为例，正俸仅 45 两，而各省核定养廉银常在 400 至 2,000 两之间，高出近 20 余倍。",
+        salDesc: "以七品知县为例，正俸仅 45 两，而各省核定养廉银常在 400 至 2,000 两之间，约为正俸的九倍至四十余倍。",
         atlasTitle: "交互九品官服与俸禄图鉴",
         filterCivil: "文官九品（独禽）",
         filterMil: "武官九品（独兽）",
@@ -262,7 +262,7 @@ window.HUIDIAN_I18N = {
         geoChartTitle: "交互图 C2 · 内地十八省与边疆海疆外事频次图",
         geoChartDesc: "已自动屏蔽督抚兼辖官衔泛词溢出，并单独析出新疆、西藏、蒙古、福建台湾府海疆及藩属外事。",
         lunarChartTitle: "交互图 C3 · 农历月份朝政节律分布图",
-        lunarChartDesc: "观察秋狝启跸、秋审覆核、年终开印封印等政务随农历月份呈现的周期起伏。",
+        lunarChartDesc: "观察秋狝启跸、秋审覆核、腊月封印与正月开印等政务随农历月份呈现的周期起伏。",
         ledgerTitle: "乾隆朝编年史事多维检索索引",
         searchPh: "搜短标题或标签（如：会典、金川、王亶望、南巡、英吉利）…",
         allTopics: "全部主题",
@@ -361,7 +361,7 @@ window.HUIDIAN_I18N = {
       {
         src: "assets/images/woodblock_huidian_scroll.png",
         title: "Archival Still Life · Wuying Hall Woodblock Statutes & Lacquer Seal Box",
-        caption: "Indigo silk bookcases, thread-bound volumes, carved cinnabar lacquer seal box, and cartographic scroll recalling five imperial editions printed at the Wuying Hall."
+        caption: "Indigo silk bookcases, thread-bound volumes, carved cinnabar lacquer seal box, and cartographic scroll recalling the five editions: palace woodblock prints from Kangxi to Jiaqing, and a lithographed Guangxu edition."
       },
       {
         src: "assets/images/six_ministries_governance.png",
@@ -379,7 +379,7 @@ window.HUIDIAN_I18N = {
         title: "Daqing Huidian · Digital Exhibition & Research Studio",
         heroBadge: "Qing Imperial Administrative Code · Study & Archival Research Portal",
         heroInspect: "Inspect Full Palace Mural",
-        heroH1: "Daqing Huidian: The Qing Empire's Constitutional Rulebook",
+        heroH1: "Daqing Huidian: The Qing Empire's Administrative Canon",
         heroDeck: "Imagine arriving in a Qing county as a newly appointed magistrate, or stepping into the Six Ministries in Beijing. Which statutory rules govern official rank badges, tax audits, and memorials? Across five reigns (1684–1899), Qing emperors codified everything from clan genealogy and official regalia to late-Qing diplomacy inside the Daqing Huidian. Explore six dedicated galleries tailored for both students and institutional historians.",
         cta1: "Enter Gallery 1: Five Editions →",
         cta2: "Explore Imperial Architecture",
@@ -425,7 +425,7 @@ window.HUIDIAN_I18N = {
         h1: "Five Editions & Institutional Timelines: From 162 to 1,590 Juan",
         short: "Across more than two centuries of dynastic expansion, five Qing emperors repeatedly revised the empire's foundational manual.",
         p1: "Commissioned in 1684 (Kangxi 23) and completed in 1690 (Kangxi 29), the court modeled its first 162-juan Daqing Huidian directly on the Ming canon—weaving ministry duties and case rulings into a single sequence. By 1732, Yongzheng's fiscal and administrative reforms had expanded the combined text to 250 juan.",
-        p2: "The true structural breakthrough came in Qianlong 12 (1747). Seeing that temporary precedents drowned out enduring principles, Qianlong split the code: permanent constitutional rules went into 100 juan of Statutes (Dian), while adjustable administrative procedures formed 180 juan of Precedents (Zeli). Jiaqing and Guangxu later spun off ritual, regalia, and maps into Daqing Huidian Tu, culminating in 1,590 juan by 1899.",
+        p2: "The true structural breakthrough came in Qianlong 12 (1747). Seeing that temporary precedents drowned out enduring principles, Qianlong split the code: fundamental administrative statutes went into 100 juan of Statutes (Dian), while adjustable administrative procedures formed 180 juan of Precedents (Zeli). Jiaqing and Guangxu later spun off ritual, regalia, and maps into Daqing Huidian Tu, culminating in 1,590 juan by 1899.",
         chartTitle: "Interactive Chart 1A · Volume Growth Across Five Qing Editions",
         chartDesc: "Click any reign tab or stacked bar to inspect compilation dates, chief editors, and structural breakthroughs.",
         imgCap: "Plate 1-1: Imperial palace woodblock volumes in indigo silk bookcases alongside carved lacquer seal box and scroll.",
@@ -479,7 +479,7 @@ window.HUIDIAN_I18N = {
         h1: "Birds, Beasts & Silver Ledgers: Nine-Rank Officialdom Illustrated",
         short: "Square embroidered chest badges acted as wearable rank credentials—while real living expenses depended on massive 'Yanglian' stipends beyond base pay.",
         p1: "Under Daqing Huidian Tu dress laws, civil officials wore single embroidered birds (Grades 1–9) and military officers wore single beasts, paired with distinct gemstone hat finials. Note two famous traps: Rank-7 civil badges depict the purple-crested Xichi waterfowl (not a mandarin duck), and Censors/Judges bypassed bird-beast rules to wear the single-horned Xiezhi.",
-        p2: "Even more striking was the fiscal ledger: a Governor-General (Rank 2a regular, Rank 1b with Minister of War brevet) earned just 180 taels in statutory base salary, and a 7th-rank magistrate received 45 taels while employing hundreds of local clerks. Yongzheng's 'Huohao Guigong' reform legalized local meltage fees into official Yanglian anti-corruption stipends 10× to 100× larger than base pay.",
+        p2: "Even more striking was the fiscal ledger: a Governor-General (Rank 2a regular, Rank 1b with Minister of War brevet) earned just 180 taels in statutory base salary, and a 7th-rank magistrate received 45 taels while employing hundreds of local clerks. Yongzheng's 'Huohao Guigong' reform legalized local meltage fees into official Yanglian anti-corruption stipends roughly 10× to 40× larger than base pay.",
         imgCap: "Plate 3-1: First-rank dark-indigo civil surcoat with white-crane rank badge, ruby finial summer hat with peacock feather, and 108-bead court necklace.",
         salTitle: "Interactive Chart 3 · Huidian Base Salary vs. Post-Yongzheng Yanglian Stipend",
         salDesc: "A 7th-rank magistrate's statutory salary was 45 taels/year, whereas typical provincial Yanglian ranged from 400 to 2,000 taels.",
@@ -543,7 +543,7 @@ window.HUIDIAN_I18N = {
         geoChartTitle: "Interactive Chart C2 · 18 Provinces, Maritime & Frontier Zones",
         geoChartDesc: "Separates true provincial events from multi-province Viceroy title noise while distinguishing Taiwan Prefecture (Fujian) alongside Inner Asian & foreign zones.",
         lunarChartTitle: "Interactive Chart C3 · Lunar-Month Seasonal Governance Rhythm",
-        lunarChartDesc: "Compare court cadence from New Year audiences and Spring/Autumn Assizes to Mulan hunts and year-end seal closures.",
+        lunarChartDesc: "Compare court cadence from New Year audiences, summer Hot Assizes, and autumn Assizes to Mulan hunts and the Month-12 seal closing and Month-1 reopening.",
         ledgerTitle: "Multi-Facet Qianlong Chronicle Index",
         searchPh: "Filter synthesized headings & tags (e.g., Huidian, Jinchuan, Zouzhe, Tibet)…",
         allTopics: "All Themes",

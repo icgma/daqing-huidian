@@ -914,7 +914,8 @@
         const ev = C.events[i];
         const topic = C.topics[ev[8]];
         const qStr = qlZh(ev[2]);
-        const hay = `${ev[1]} ql${ev[2]} ${qStr} p.${ev[7]} ${ev[5]} ${ev[6]} ${(ev[12] || []).join(" ")} ${topic ? topic.name_zh + " " + topic.name_en : ""}`.toLowerCase();
+        const errObj = C.errata && C.errata[String(ev[0])] ? C.errata[String(ev[0])] : null;
+        const hay = `${ev[1]} ql${ev[2]} ${qStr} p.${ev[7]} ${ev[5]} ${ev[6]} ${(ev[12] || []).join(" ")} ${topic ? topic.name_zh + " " + topic.name_en : ""} ${errObj ? errObj.zh + " " + errObj.en : ""}`.toLowerCase();
         if (tokens.every((tk) => hay.includes(tk))) {
           chrMatches.push({
             cat: "chronicle",

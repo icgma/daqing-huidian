@@ -950,7 +950,7 @@
       for (let yi = 0; yi < nYears; yi++) {
         const val = data.year_topic_matrix[yi][ti];
         const qYear = yi + 1;
-        const gYear = 1735 + qYear;
+        const gYear = (data.year_gregorian_spans && data.year_gregorian_spans[yi]) || (1735 + qYear);
         const cx = padL + yi * cellW;
         const isCellActive = activeYear === qYear && activeTopic === ti;
         const dimmed = (activeTopic >= 0 && activeTopic !== ti) || (activeYear > 0 && activeYear !== qYear);
@@ -1001,7 +1001,7 @@
 
     data.year_totals.forEach((tot, yi) => {
       const qYear = yi + 1;
-      const gYear = 1735 + qYear;
+      const gYear = (data.year_gregorian_spans && data.year_gregorian_spans[yi]) || (1735 + qYear);
       const cx = padL + yi * cellW;
       const bh = Math.max(3, (tot / maxYearTotal) * barMaxH);
       const isYr = activeYear === qYear;
