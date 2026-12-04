@@ -54,17 +54,18 @@
         </div>
 
         <div id="institutional-timeline" class="card" style="margin-top:28px;">
-          <h3 style="margin-bottom:6px;" data-i18n="timelineTitle">交互图 1C · 《大清会典》跨朝代制度演进多轨大事年表（1636–1899）</h3>
-          <p style="font-size:0.86rem;color:var(--ink-muted);margin:0 0 14px;" data-i18n="timelineDesc">按“中枢政治、财税考课、边疆治理、科举外交”四条制度长河追踪关键节点，点击任意圆点即可读取白话详解与会典出处。</p>
+          <h3 style="margin-bottom:6px;" data-i18n="timelineTitle">交互图 1C · 《大清会典》跨朝代制度演进多轨大事年表（1636–1905）</h3>
+          <p style="font-size:0.86rem;color:var(--ink-muted);margin:0 0 14px;" data-i18n="timelineDesc">沿四条长河追踪 30 个法定制度里程碑，点击图中圆点或下方速览徽章，即可详读白话拆解与会典出处。</p>
           <div class="timeline-filter-row">
-            <button type="button" class="pill-btn active" data-timeline-track="all" data-i18n="filterAll">全部四轨 (18)</button>
+            <button type="button" class="pill-btn active" data-timeline-track="all" data-i18n="filterAll">全部四轨 (30)</button>
             <button type="button" class="pill-btn" data-timeline-track="pivot" data-i18n="filterPivot">中枢政治</button>
-            <button type="button" class="pill-btn" data-timeline-track="fiscal" data-i18n="filterFiscal">财税与考课</button>
+            <button type="button" class="pill-btn" data-timeline-track="fiscal" data-i18n="filterFiscal">财税与法纪</button>
             <button type="button" class="pill-btn" data-timeline-track="frontier" data-i18n="filterFrontier">边疆治理</button>
             <button type="button" class="pill-btn" data-timeline-track="diplomacy" data-i18n="filterDiplomacy">科举与外交</button>
           </div>
           <div class="chart-wrap" id="institutionalTimelineChart"></div>
-          <div class="card-imperial" id="timelineEventDetail" aria-live="polite" style="margin-top:18px;"></div>
+          <div class="timeline-browse-strip" id="timelineBrowseStrip" aria-label="大事快速切换条"></div>
+          <div class="card-imperial" id="timelineEventDetail" aria-live="polite" style="margin-top:12px;"></div>
         </div>
 
         <div id="administrative-clock" class="card" style="margin-top:28px;">
@@ -81,6 +82,20 @@
               <div class="multi-cycle-grid" id="multiYearCycleGrid"></div>
             </div>
           </div>
+        </div>
+
+        <div id="vol-explorer" class="card" style="margin-top:28px;">
+          <div class="search-bar-row">
+            <div>
+              <h3 style="margin-bottom:4px;" data-i18n="volExplorerTitle">乾隆《钦定大清会典》百卷全目交互检索器（卷一 至 卷一百）</h3>
+              <p style="font-size:0.86rem;color:var(--ink-muted);margin:0;" data-i18n="volExplorerDesc">礼部独占三十八卷、刑部为何只有两卷？点击色块、部门标签或搜关键词，完整查核百卷每一卷主旨及光绪朝对应演进。</p>
+            </div>
+            <input type="search" id="volSearchInput" class="search-input" data-i18n-placeholder="volSearchPh" placeholder="在 100 卷目录中筛选（如：宗人府、秋审、漕运、云南、八旗、织造）…" aria-label="100-juan search">
+          </div>
+          <div class="chart-wrap" id="volDistChart" style="margin-bottom:10px;"></div>
+          <div class="reign-tabs" id="volDeptTabs" style="margin-bottom:8px;"></div>
+          <div id="volCountStatus" style="font-size:0.82rem;color:var(--ink-muted);margin-bottom:6px;"></div>
+          <div class="vol-scroll-grid" id="volExplorerGrid"></div>
         </div>
 
         <div id="catalog-diff" class="card" style="margin-top:28px;">
@@ -118,6 +133,8 @@
   <script src="js/data/ui_i18n.js"></script>
   <script src="js/data/huidian_static_data.js"></script>
   <script src="js/data/huidian_static_en.js"></script>
+  <script src="js/data/huidian_encyclopedia_zh.js"></script>
+  <script src="js/data/huidian_encyclopedia_en.js"></script>
   <script src="js/layout.js"></script>
   <script src="js/charts.js"></script>
   <script src="js/app.js"></script>

@@ -442,18 +442,18 @@
     container.appendChild(svg);
   }
 
-  // 7. Cross-Reign Multi-Track Institutional Timeline (1636-1899)
+  // 7. Cross-Reign Multi-Track Institutional Timeline (1636-1905, 30+ milestones with collision-free labels)
   function renderInstitutionalTimeline(containerId, events, reigns, activeTrack, activeEventId, onSelectEvent, lang) {
     const container = document.getElementById(containerId);
     if (!container || !events || !events.length) return;
     container.innerHTML = "";
     const isEn = lang === "en";
 
-    const W = 860, H = 335;
-    const pad = { top: 44, right: 32, bottom: 38, left: isEn ? 106 : 90 };
+    const W = 980, H = 350;
+    const pad = { top: 46, right: 34, bottom: 40, left: isEn ? 112 : 94 };
     const plotW = W - pad.left - pad.right;
     const plotH = H - pad.top - pad.bottom;
-    const minY = 1628, maxY = 1912;
+    const minY = 1628, maxY = 1916;
     const xFor = (yr) => pad.left + ((yr - minY) / (maxY - minY)) * plotW;
 
     const svg = el("svg", {
@@ -467,19 +467,19 @@
     (reigns || []).forEach((r) => {
       const mx = xFor(r.finish_year);
       svg.appendChild(el("line", { x1: mx, x2: mx, y1: pad.top - 10, y2: pad.top + plotH, stroke: "#C9BEAA", "stroke-dasharray": "4,3", "stroke-width": "1.1" }));
-      svg.appendChild(el("text", { x: mx, y: pad.top - 18, "text-anchor": "middle", fill: "#7A5B21", "font-size": "9.3", "font-weight": "700" },
+      svg.appendChild(el("text", { x: mx, y: pad.top - 18, "text-anchor": "middle", fill: "#7A5B21", "font-size": "9.4", "font-weight": "700" },
         isEn ? `${r.reign_zh} (${r.finish_year})` : `${r.reign_zh.replace("朝", "")}典 ${r.finish_year}`));
     });
 
     // Bottom X Year Axis
-    [1640, 1680, 1720, 1760, 1800, 1840, 1880, 1900].forEach((yr) => {
+    [1640, 1680, 1720, 1760, 1800, 1840, 1880, 1905].forEach((yr) => {
       const tx = xFor(yr);
-      svg.appendChild(el("text", { x: tx, y: pad.top + plotH + 22, "text-anchor": "middle", fill: "#5A6470", "font-size": "10.2" }, `${yr}`));
+      svg.appendChild(el("text", { x: tx, y: pad.top + plotH + 23, "text-anchor": "middle", fill: "#5A6470", "font-size": "10.2" }, `${yr}`));
     });
 
     const lanes = [
       { key: "pivot", label: isEn ? "Central Pivots" : "中枢政治", color: "#9E2A22" },
-      { key: "fiscal", label: isEn ? "Fiscal & Audits" : "财税与考课", color: "#254656" },
+      { key: "fiscal", label: isEn ? "Fiscal & Law" : "财税与法纪", color: "#254656" },
       { key: "frontier", label: isEn ? "Frontier" : "边疆治理", color: "#2D6A5B" },
       { key: "diplomacy", label: isEn ? "Exams & Dip." : "科举与外交", color: "#B58338" }
     ];
@@ -503,48 +503,55 @@
       }, ln.label));
     });
 
-    events.forEach((ev) => {
+    // Track last labeled X per lane (top & bottom half slots) to prevent collisions
+    const laneLabelXs = {
+      pivot: { top: -999, bottom: -999 },
+      fiscal: { top: -999, bottom: -999 },
+      frontier: { top: -999, bottom: -999 },
+      diplomacy: { top: -999, bottom: -999 }
+    };
+
+    // Draw inactive nodes first, then active node on top
+    const ordered = events
+      .filter((ev) => activeTrack === "all" || activeTrack === ev.track)
+      .sort((a, b) => (a.id === activeEventId ? 1 : b.id === activeEventId ? -1 : a.year - b.year));
+
+    let activeEventObj = null;
+
+    ordered.forEach((ev) => {
       const laneIdx = lanes.findIndex((l) => l.key === ev.track);
       if (laneIdx < 0) return;
       const ln = lanes[laneIdx];
-      const dimmed = activeTrack !== "all" && activeTrack !== ev.track;
-      if (dimmed) return;
-
       const cx = xFor(ev.year);
       const cy = pad.top + laneIdx * laneH + laneH / 2;
       const isActive = ev.id === activeEventId;
+      if (isActive) activeEventObj = { ev, ln, cx, cy };
 
       const g = el("g", { style: "cursor:pointer;", "data-timeline-event": ev.id });
       if (isActive) {
-        g.appendChild(el("circle", { cx: cx, cy: cy, r: 10.5, fill: "rgba(158,42,34,0.14)", stroke: ln.color, "stroke-width": "1.5" }));
+        g.appendChild(el("circle", { cx: cx, cy: cy, r: 10.5, fill: "rgba(158,42,34,0.16)", stroke: ln.color, "stroke-width": "1.6" }));
       }
       g.appendChild(el("circle", {
-        cx: cx, cy: cy, r: isActive ? 6.5 : 5, fill: isActive ? ln.color : "#FDFBF6",
-        stroke: ln.color, "stroke-width": "2.2"
+        cx: cx, cy: cy, r: isActive ? 6.5 : 4.8, fill: isActive ? ln.color : "#FDFBF6",
+        stroke: ln.color, "stroke-width": "2"
       }));
 
-      let textAnchor = "middle";
-      let dx = 0;
-      if (ev.year <= 1650) {
-        textAnchor = "start";
-        dx = -2;
-      } else if (ev.year >= 1880) {
-        textAnchor = "end";
-        dx = 2;
-      } else if (ev.id === "ev_1712_ding" || ev.id === "ev_1723_jingcha") {
-        textAnchor = "end";
-        dx = -3;
-      } else if (ev.id === "ev_1724_huohao") {
-        textAnchor = "start";
-        dx = 5;
+      // Decide inline label placement without overlaps
+      if (!isActive) {
+        const slot = ev.label_offset === "bottom" ? "bottom" : "top";
+        const minGap = activeTrack === "all" ? 86 : 64;
+        if (cx - laneLabelXs[ev.track][slot] >= minGap) {
+          laneLabelXs[ev.track][slot] = cx;
+          let textAnchor = "middle";
+          if (cx < pad.left + 44) textAnchor = "start";
+          else if (cx > W - pad.right - 44) textAnchor = "end";
+          const ly = slot === "bottom" ? cy + 18 : cy - 12;
+          g.appendChild(el("text", {
+            x: cx, y: ly, "text-anchor": textAnchor,
+            fill: "#39424C", "font-size": "9.1", "font-weight": "600"
+          }, `${ev.year} ${ev.short_label}`));
+        }
       }
-      const isBottom = ev.label_offset === "bottom";
-      const ly = isBottom ? cy + 19 : cy - 13;
-
-      g.appendChild(el("text", {
-        x: cx + dx, y: ly, "text-anchor": textAnchor,
-        fill: isActive ? ln.color : "#2B343E", "font-size": isActive ? "10.2" : "9.5", "font-weight": isActive ? "700" : "600"
-      }, `${ev.year} ${ev.short_label}`));
 
       g.addEventListener("click", () => onSelectEvent(ev.id));
       g.addEventListener("mousemove", (evt) => {
@@ -554,6 +561,25 @@
       g.addEventListener("mouseleave", hideTooltip);
       svg.appendChild(g);
     });
+
+    // Always draw active event pill label last on highest layer so it never hides behind anything
+    if (activeEventObj) {
+      const { ev, ln, cx, cy } = activeEventObj;
+      const lbl = `${ev.year} · ${ev.short_label}`;
+      const approxW = Math.max(76, lbl.length * (isEn ? 6.1 : 8.6) + 16);
+      const pillX = Math.max(pad.left + 2, Math.min(W - pad.right - approxW - 2, cx - approxW / 2));
+      const slotTop = cy - 30 >= pad.top;
+      const pillY = slotTop ? cy - 29 : cy + 12;
+
+      svg.appendChild(el("rect", {
+        x: pillX, y: pillY, width: approxW, height: 18, rx: 9,
+        fill: ln.color, stroke: "#FDFBF6", "stroke-width": "1.2"
+      }));
+      svg.appendChild(el("text", {
+        x: pillX + approxW / 2, y: pillY + 12.2, "text-anchor": "middle",
+        fill: "#FDFBF6", "font-size": "9.6", "font-weight": "700"
+      }, lbl));
+    }
 
     container.appendChild(svg);
   }
@@ -653,6 +679,171 @@
     container.appendChild(svg);
   }
 
+  // 9. 100-Juan Proportional Distribution Bar (Interactive Filter for Volume Explorer)
+  function renderVolumeDistributionBar(containerId, volumes, activeGroup, onSelectGroup, lang) {
+    const container = document.getElementById(containerId);
+    if (!container || !volumes || !volumes.length) return;
+    container.innerHTML = "";
+    const isEn = lang === "en";
+
+    const groups = [
+      { key: "pivot", label: isEn ? "Crown & Pivot (2)" : "宗人府·内阁(2)", color: "#7B1E18" },
+      { key: "libu_p", label: isEn ? "Personnel (5)" : "吏部(5)", color: "#9E2A22" },
+      { key: "hubu", label: isEn ? "Revenue (12)" : "户部(12)", color: "#254656" },
+      { key: "libu_r", label: isEn ? "Rites & Music (39)" : "礼乐二部(39)", color: "#B58338" },
+      { key: "bingbu", label: isEn ? "War (9)" : "兵部(9)", color: "#395D6E" },
+      { key: "xingbu", label: isEn ? "Justice (2)" : "刑部(2)", color: "#6F3E37" },
+      { key: "gongbu", label: isEn ? "Works (8)" : "工部(8)", color: "#2D6A5B" },
+      { key: "supervision", label: isEn ? "Colonial/Sup. (9)" : "理藩·三院寺监(9)", color: "#526370" },
+      { key: "palace_banner", label: isEn ? "Palace & Banners (14)" : "内务府·八旗(14)", color: "#7A5B21" }
+    ];
+
+    const W = 880, H = 96;
+    const svg = el("svg", {
+      viewBox: `0 0 ${W} ${H}`,
+      class: "chart-svg",
+      role: "img",
+      "aria-label": isEn ? "Qianlong 100-Juan Share by Ministry Group" : "乾隆大清会典百卷分部比例图"
+    });
+
+    svg.appendChild(el("text", { x: 14, y: 18, fill: "#5A6470", "font-size": "10.6", "font-weight": "700" },
+      isEn ? "Share of 100 Statutory Juan (Click any block to filter the index below)" : "乾隆《钦定大清会典》百卷比例分布（点击任一色块筛选下方目录）"));
+
+    const barX = 14, barW = W - 28, barY = 28, barH = 34;
+    let curX = barX;
+
+    groups.forEach((grp) => {
+      const count = volumes.filter((v) => v.dept_group === grp.key).length;
+      if (!count) return;
+      const segW = (count / 100) * barW;
+      const isSelected = activeGroup === grp.key;
+      const dimmed = activeGroup !== "all" && !isSelected;
+
+      const g = el("g", { style: "cursor:pointer;" });
+      g.appendChild(el("rect", {
+        x: curX, y: barY, width: Math.max(8, segW - 1.5), height: barH, rx: 3,
+        fill: grp.color, opacity: dimmed ? "0.35" : "1",
+        stroke: isSelected ? "#1C232B" : "#FDFBF6", "stroke-width": isSelected ? "2.2" : "1"
+      }));
+
+      if (segW >= 46) {
+        g.appendChild(el("text", {
+          x: curX + segW / 2, y: barY + 21, "text-anchor": "middle",
+          fill: "#FDFBF6", "font-size": "10.4", "font-weight": "700"
+        }, count + (isEn ? " j." : "卷")));
+      }
+
+      if (segW >= 54) {
+        g.appendChild(el("text", {
+          x: curX + segW / 2, y: barY + barH + 17, "text-anchor": "middle",
+          fill: isSelected ? "#9E2A22" : "#39424C", "font-size": "9.4", "font-weight": "600"
+        }, grp.label.replace(/\s*\(\d+\)$/, "").replace(/\(\d+\)$/, "")));
+      }
+
+      g.addEventListener("click", () => onSelectGroup(isSelected ? "all" : grp.key));
+      g.addEventListener("mousemove", (evt) => {
+        showTooltip(evt, `<strong>${grp.label}</strong><br>${isEn ? `${count} of 100 juan (${count}%)` : `占正典百卷中 ${count} 卷（${count}%）`}`);
+      });
+      g.addEventListener("mouseleave", hideTooltip);
+      svg.appendChild(g);
+      curX += segW;
+    });
+
+    container.appendChild(svg);
+  }
+
+  // 10. Five-Stage Interactive Institutional Workflow Diagram
+  function renderWorkflowDiagram(containerId, workflow, activeStepIdx, onSelectStep, lang) {
+    const container = document.getElementById(containerId);
+    if (!container || !workflow || !workflow.steps) return;
+    container.innerHTML = "";
+    const isEn = lang === "en";
+
+    const W = 900, H = 178;
+    const svg = el("svg", {
+      viewBox: `0 0 ${W} ${H}`,
+      class: "chart-svg",
+      role: "img",
+      "aria-label": workflow.title
+    });
+
+    const defs = el("defs");
+    const marker = el("marker", { id: "wfArrowHead", viewBox: "0 0 10 10", refX: "8", refY: "5", markerWidth: "6", markerHeight: "6", orient: "auto-start-reverse" });
+    marker.appendChild(el("path", { d: "M 0 1 L 10 5 L 0 9 z", fill: "#9E2A22" }));
+    defs.appendChild(marker);
+    svg.appendChild(defs);
+
+    const n = workflow.steps.length;
+    const marginX = 16;
+    const gap = 22;
+    const cardW = (W - marginX * 2 - gap * (n - 1)) / n;
+    const cardH = 126;
+    const topY = 26;
+
+    workflow.steps.forEach((st, idx) => {
+      const x = marginX + idx * (cardW + gap);
+      const isActive = idx === activeStepIdx;
+      const g = el("g", { style: "cursor:pointer;", "data-workflow-step": idx });
+
+      if (idx < n - 1) {
+        const ax1 = x + cardW + 2;
+        const ax2 = x + cardW + gap - 3;
+        const ay = topY + cardH / 2;
+        svg.appendChild(el("line", {
+          x1: ax1, y1: ay, x2: ax2, y2: ay,
+          stroke: "#9E2A22", "stroke-width": "2", "marker-end": "url(#wfArrowHead)"
+        }));
+      }
+
+      g.appendChild(el("rect", {
+        x: x, y: topY, width: cardW, height: cardH, rx: 7,
+        fill: isActive ? "#FFF6F0" : "#FDFBF6",
+        stroke: isActive ? "#9E2A22" : "#CFC5B2",
+        "stroke-width": isActive ? "2.4" : "1.2"
+      }));
+
+      g.appendChild(el("rect", {
+        x: x + 10, y: topY + 10, width: isEn ? 56 : 54, height: 18, rx: 9,
+        fill: isActive ? "#9E2A22" : "#254656"
+      }));
+      g.appendChild(el("text", {
+        x: x + 10 + (isEn ? 28 : 27), y: topY + 22.5, "text-anchor": "middle",
+        fill: "#FDFBF6", "font-size": "9.4", "font-weight": "700"
+      }, isEn ? `Step ${st.step_no}` : `第 ${st.step_no} 步`));
+
+      const words = st.short_label.split(" · ");
+      const line1 = words[0] || st.short_label;
+      const line2 = words[1] || "";
+
+      g.appendChild(el("text", {
+        x: x + cardW / 2, y: topY + 55, "text-anchor": "middle",
+        fill: "#1C232B", "font-size": isEn ? "11.2" : "12.4", "font-weight": "700"
+      }, line1));
+
+      if (line2) {
+        g.appendChild(el("text", {
+          x: x + cardW / 2, y: topY + 75, "text-anchor": "middle",
+          fill: isActive ? "#9E2A22" : "#39424C", "font-size": isEn ? "10.1" : "10.8", "font-weight": "600"
+        }, line2));
+      }
+
+      const actorClip = st.actor.length > (isEn ? 24 : 14) ? st.actor.slice(0, isEn ? 23 : 13) + "…" : st.actor;
+      g.appendChild(el("text", {
+        x: x + cardW / 2, y: topY + 106, "text-anchor": "middle",
+        fill: "#6C7680", "font-size": "9.2"
+      }, actorClip));
+
+      g.addEventListener("click", () => onSelectStep(idx));
+      g.addEventListener("mousemove", (evt) => {
+        showTooltip(evt, `<strong>${st.title}</strong><br>${st.actor}`);
+      });
+      g.addEventListener("mouseleave", hideTooltip);
+      svg.appendChild(g);
+    });
+
+    container.appendChild(svg);
+  }
+
   global.HUIDIAN_CHARTS = {
     renderFiveReignsChart,
     renderOrgChart,
@@ -660,6 +851,8 @@
     renderSalaryChart,
     renderCodificationGantt,
     renderInstitutionalTimeline,
-    renderAdministrativeClock
+    renderAdministrativeClock,
+    renderVolumeDistributionBar,
+    renderWorkflowDiagram
   };
 })(window);

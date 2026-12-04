@@ -140,6 +140,9 @@
           </nav>
 
           <div class="nav-controls">
+            <button type="button" class="nav-search-btn" id="globalSearchTrigger" aria-label="${dict.searchBtn || "Search"}" title="Ctrl+K">
+              🔍 <span class="nav-search-text">${dict.searchBtn || "全馆检索"}</span>
+            </button>
             <div class="mode-switcher" role="group" aria-label="Perspective switcher">
               ${modeButtonsHtml}
             </div>
@@ -196,6 +199,12 @@
         const isOpen = drawer.classList.toggle("open");
         toggleBtn.setAttribute("aria-expanded", String(isOpen));
       });
+    }
+
+    // Global instant search button
+    const searchTrigger = document.getElementById("globalSearchTrigger");
+    if (searchTrigger) {
+      searchTrigger.addEventListener("click", () => openSearchModal());
     }
   }
 
@@ -688,11 +697,299 @@
     });
   }
 
+  // Global Instant Search Modal (Ctrl+K across 350+ Bilingual Institutional Records)
+  const searchState = { isOpen: false };
+
+  function getSearchDict() {
+    return I18N[state.lang].searchModal || {
+      title: "全馆典章词条即时检索",
+      placeholder: "输入关键词检索（如：秋审、军机处、知县、养廉银、两江、卷三）…",
+      hint: "支持检索百卷目录、56 个司署、十八行省、19 级品阶、60 条术语及 16 篇原典",
+      empty: "没有找到匹配的典章词条，请换用更短的关键词（如：礼部、巡抚、科举）。",
+      countLabel: "条命中记录（展示前 24 条）",
+      close: "关闭",
+      categories: {
+        volume: "百卷目录",
+        timeline: "制度大事",
+        institution: "中枢地方署",
+        bureau: "六部司署",
+        workflow: "政务流程",
+        province: "十八省与边疆",
+        rank: "品级与养廉",
+        source: "原典精选",
+        glossary: "制度术语",
+        biblio: "经典书目"
+      }
+    };
+  }
+
+  function collectSearchIndex() {
+    const isEn = state.lang === "en";
+    const S = isEn ? global.HUIDIAN_STATIC_DATA_EN : global.HUIDIAN_STATIC_DATA;
+    const E = isEn ? global.HUIDIAN_ENCYCLOPEDIA_EN : global.HUIDIAN_ENCYCLOPEDIA_ZH;
+    const items = [];
+    if (!S) return items;
+
+    (S.institutional_timeline || []).forEach((ev) => {
+      items.push({
+        cat: "timeline",
+        title: `${ev.year} · ${ev.title}`,
+        meta: `${ev.reign_date} | ${ev.huidian_ref}`,
+        body: `${ev.plain_summary} ${ev.research_note}`,
+        href: `reigns.html?focus=${encodeURIComponent(ev.id)}#institutional-timeline`
+      });
+    });
+
+    (S.institutions || []).forEach((inst) => {
+      items.push({
+        cat: "institution",
+        title: inst.name,
+        meta: `${inst.huidian_vol} | ${inst.rank}`,
+        body: `${inst.staffing} ${inst.plain_summary} ${inst.exam_tip}`,
+        href: `architecture.html?inst=${encodeURIComponent(inst.id)}#architecture`
+      });
+    });
+
+    (S.primary_sources || []).forEach((ps) => {
+      items.push({
+        cat: "source",
+        title: ps.title,
+        meta: ps.source_ref,
+        body: `${ps.original_text} ${ps.plain_translation} ${ps.research_value}`,
+        href: `sources.html?src=${encodeURIComponent(ps.id)}#primary-sources`
+      });
+    });
+
+    if (E) {
+      (E.volumes_100 || []).forEach((v) => {
+        items.push({
+          cat: "volume",
+          title: `${v.vol_label} · ${v.dept_name}`,
+          meta: v.topics,
+          body: `${v.summary} ${v.gx_note}`,
+          href: `reigns.html?vol=${v.vol}#vol-explorer`
+        });
+      });
+
+      (E.sub_bureau_groups || []).forEach((grp) => {
+        (grp.bureaus || []).forEach((b) => {
+          items.push({
+            cat: "bureau",
+            title: `${b.name}（${grp.name.split(" · ")[0]}）`,
+            meta: grp.huidian_ref,
+            body: `${b.role} ${b.highlight}`,
+            href: `architecture.html?bureau=${encodeURIComponent(grp.id)}#sub-bureaus`
+          });
+        });
+      });
+
+      (E.workflows || []).forEach((wf) => {
+        const stepsTxt = (wf.steps || []).map((st) => `${st.title} ${st.detail}`).join(" ");
+        items.push({
+          cat: "workflow",
+          title: wf.title,
+          meta: wf.huidian_ref,
+          body: `${wf.summary} ${stepsTxt}`,
+          href: `architecture.html?wf=${encodeURIComponent(wf.id)}#imperial-workflows`
+        });
+      });
+
+      (E.provinces_18 || []).forEach((p) => {
+        items.push({
+          cat: "province",
+          title: `${p.name} · ${p.capital}`,
+          meta: p.gov_general,
+          body: `${p.governor_note} ${p.treasurer_judge} ${p.feature}`,
+          href: `architecture.html?prov=${encodeURIComponent(p.id)}#provinces-matrix`
+        });
+      });
+
+      (E.frontier_posts || []).forEach((fp) => {
+        items.push({
+          cat: "province",
+          title: fp.name,
+          meta: fp.area,
+          body: fp.detail,
+          href: `architecture.html#provinces-matrix`
+        });
+      });
+
+      (E.rank_matrix_19 || []).forEach((rm) => {
+        items.push({
+          cat: "rank",
+          title: `${rm.grade} · ${rm.honorific}`,
+          meta: isEn ? `Base Pay ${rm.base_salary_tael} taels` : `法定正俸 ${rm.base_salary_tael} 两`,
+          body: `${rm.civil_capital} ${rm.civil_provincial} ${rm.military_posts}`,
+          href: `ranks.html#rank-matrix`
+        });
+      });
+
+      (E.yanglian_schedule || []).forEach((yl) => {
+        items.push({
+          cat: "rank",
+          title: `${yl.post} · ${yl.yanglian_tael}`,
+          meta: `${yl.region} | ${yl.grade}`,
+          body: yl.source_note,
+          href: `ranks.html#yanglian-schedule`
+        });
+      });
+
+      (E.glossary_terms || []).forEach((gt) => {
+        items.push({
+          cat: "glossary",
+          title: `${gt.term} · ${gt.pinyin_en}`,
+          meta: gt.huidian_ref,
+          body: gt.definition,
+          href: `sources.html?term=${encodeURIComponent(gt.id)}#glossary-hub`
+        });
+      });
+
+      (E.classic_bibliography || []).forEach((bk) => {
+        items.push({
+          cat: "biblio",
+          title: `${bk.author} ${bk.title}`,
+          meta: bk.publisher_year,
+          body: `${bk.topic} ${bk.annotation}`,
+          href: `sources.html#classic-biblio`
+        });
+      });
+    }
+
+    return items;
+  }
+
+  function renderSearchResults(rawQuery) {
+    const sd = getSearchDict();
+    const listEl = document.getElementById("globalSearchResults");
+    const statusEl = document.getElementById("globalSearchStatus");
+    if (!listEl || !statusEl) return;
+
+    const q = (rawQuery || "").trim().toLowerCase();
+    const index = collectSearchIndex();
+    const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+    const matched = tokens.length
+      ? index.filter((item) => {
+          const hay = `${item.title} ${item.meta} ${item.body}`.toLowerCase();
+          return tokens.every((tk) => hay.includes(tk));
+        })
+      : index.slice(0, 14);
+
+    statusEl.textContent = tokens.length
+      ? `${matched.length} ${sd.countLabel}`
+      : `${sd.hint} (${index.length})`;
+
+    if (!matched.length) {
+      listEl.innerHTML = `<div class="gs-empty">${sd.empty}</div>`;
+      return;
+    }
+
+    const cats = sd.categories || {};
+    listEl.innerHTML = matched
+      .slice(0, 24)
+      .map((item) => {
+        const snippet = item.body.length > 105 ? item.body.slice(0, 104) + "…" : item.body;
+        const baseParts = item.href.split("?");
+        const pageOnly = baseParts[0].split("#")[0];
+        const queryAndHash = baseParts[1] ? baseParts[1] : "";
+        const [extraQs, hashPart] = queryAndHash.split("#");
+        const finalHref = `${pageOnly}?lang=${state.lang}&mode=${state.mode}${extraQs ? "&" + extraQs : ""}${hashPart ? "#" + hashPart : ""}`;
+        return `
+          <a href="${finalHref}" class="gs-result-item">
+            <div class="gs-res-head">
+              <span class="tag tag-cinnabar">${cats[item.cat] || item.cat}</span>
+              <span class="gs-res-meta">${item.meta}</span>
+            </div>
+            <div class="gs-res-title">${item.title}</div>
+            <div class="gs-res-body">${snippet}</div>
+          </a>`;
+      })
+      .join("");
+  }
+
+  function closeSearchModal() {
+    const root = document.getElementById("globalSearchModal");
+    searchState.isOpen = false;
+    if (root) {
+      root.classList.remove("open");
+      root.setAttribute("aria-hidden", "true");
+    }
+    document.body.classList.remove("lb-open");
+  }
+
+  function ensureSearchModalDom() {
+    let root = document.getElementById("globalSearchModal");
+    if (root) return root;
+    const sd = getSearchDict();
+    root = document.createElement("div");
+    root.id = "globalSearchModal";
+    root.className = "search-modal";
+    root.setAttribute("aria-hidden", "true");
+    root.innerHTML = `
+      <div class="search-modal-card" role="dialog" aria-modal="true" aria-labelledby="gsModalTitle">
+        <div class="gs-modal-top">
+          <strong id="gsModalTitle">${sd.title}</strong>
+          <button type="button" class="btn btn-outline-dark btn-sm" id="gsCloseBtn">${sd.close || "✕"}</button>
+        </div>
+        <div class="gs-input-wrap">
+          <input type="search" id="globalSearchInput" class="search-input gs-input" placeholder="${sd.placeholder}" autocomplete="off">
+        </div>
+        <div class="gs-status" id="globalSearchStatus"></div>
+        <div class="gs-results" id="globalSearchResults"></div>
+      </div>
+    `;
+    document.body.appendChild(root);
+
+    root.addEventListener("click", (e) => {
+      if (e.target === root) closeSearchModal();
+    });
+    document.getElementById("gsCloseBtn").addEventListener("click", closeSearchModal);
+    document.getElementById("globalSearchInput").addEventListener("input", (e) => {
+      renderSearchResults(e.target.value);
+    });
+    document.getElementById("globalSearchResults").addEventListener("click", (e) => {
+      if (e.target.closest("a.gs-result-item")) closeSearchModal();
+    });
+    return root;
+  }
+
+  function openSearchModal(prefill) {
+    if (lbState.isOpen) closeLightbox();
+    const root = ensureSearchModalDom();
+    const sd = getSearchDict();
+    document.getElementById("gsModalTitle").textContent = sd.title;
+    document.getElementById("gsCloseBtn").textContent = sd.close || "✕";
+    const inp = document.getElementById("globalSearchInput");
+    inp.placeholder = sd.placeholder;
+    if (typeof prefill === "string") inp.value = prefill;
+    searchState.isOpen = true;
+    root.classList.add("open");
+    root.setAttribute("aria-hidden", "false");
+    document.body.classList.add("lb-open");
+    renderSearchResults(inp.value);
+    setTimeout(() => inp.focus(), 40);
+  }
+
+  function initGlobalShortcuts() {
+    if (initGlobalShortcuts._bound) return;
+    initGlobalShortcuts._bound = true;
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) {
+        e.preventDefault();
+        if (searchState.isOpen) closeSearchModal();
+        else openSearchModal();
+      } else if (e.key === "Escape" && searchState.isOpen) {
+        e.preventDefault();
+        closeSearchModal();
+      }
+    });
+  }
+
   function initChrome() {
     renderChrome();
     applyPageTextTranslations();
     refreshAllPageLinks();
     initScrollProgress();
+    initGlobalShortcuts();
     enhanceExpandableVisuals();
   }
 
@@ -704,6 +1001,7 @@
     refreshAllPageLinks,
     openImageLightbox,
     openChartLightbox,
+    openSearchModal,
     enhanceExpandableVisuals
   };
 })(window);

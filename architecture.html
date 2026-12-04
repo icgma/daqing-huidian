@@ -32,7 +32,7 @@
 
         <figure class="museum-figure museum-banner">
           <img src="assets/images/six_ministries_governance.png" alt="青绿工笔长卷描绘清代大运河漕运粮船、科举考棚、八百里加急驿马与黄河堤工">
-          <figcaption data-i18n="imgCap">图 2-1：六部政务实景长卷意象——从左至右依次展现户部漕粮储运、礼部科举文风、兵部驿传急递与工部河防筑堤。</figcaption>
+          <figcaption data-i18n="imgCap">图 2-1：六部政务实景长卷意象：从左至右依次展现户部漕粮储运、礼部科举文风、兵部驿传急递与工部河防筑堤。</figcaption>
         </figure>
 
         <div class="org-layout">
@@ -43,6 +43,54 @@
           </div>
 
           <aside class="card-imperial" id="institutionInspector" aria-live="polite"></aside>
+        </div>
+
+        <!-- 2B: 六部九卿理藩内务府 56 司署拆解 -->
+        <div id="sub-bureaus" class="card" style="margin-top:28px;">
+          <h3 style="margin-bottom:6px;" data-i18n="subTitle">专题 2B · 六部九卿、理藩与内务府下属 56 司署全拆解</h3>
+          <p style="font-size:0.86rem;color:var(--ink-muted);margin:0 0 14px;" data-i18n="subDesc">尚书堂官只是大领导，真正核批全天下公文与账册的是下属几十个清吏司与科道。切换部门卡片查看每司核心职掌与制衡玄机。</p>
+          <div class="reign-tabs" id="subBureauTabs"></div>
+          <div id="subBureauStage"></div>
+        </div>
+
+        <!-- 2C: 四大制度五步运作流程图 -->
+        <div id="imperial-workflows" class="card" style="margin-top:28px;">
+          <h3 style="margin-bottom:6px;" data-i18n="wfTitle">专题 2C · 交互图：清代四大核心制度运作五步流程图</h3>
+          <p style="font-size:0.86rem;color:var(--ink-muted);margin:0 0 14px;" data-i18n="wfDesc">制度不是静态名词，而是一环扣一环的程序链条。切换四大流程并点击图上每一步骤，读透科举、秋审、掣签与题本如何实际推进。</p>
+          <div class="reign-tabs" id="workflowTabs"></div>
+          <div id="workflowIntro" style="font-size:0.9rem;color:var(--ink-secondary);margin-bottom:10px;"></div>
+          <div class="chart-wrap" id="workflowDiagramChart"></div>
+          <div class="workflow-detail-grid" id="workflowMiniGrid"></div>
+          <div class="card-imperial" id="workflowStepDetail" aria-live="polite" style="margin-top:14px;"></div>
+        </div>
+
+        <!-- 2D: 内地十八省督抚藩臬全表 + 八大边疆专署 -->
+        <div id="provinces-matrix" class="card" style="margin-top:28px;">
+          <div class="search-bar-row">
+            <div>
+              <h3 style="margin-bottom:4px;" data-i18n="provTitle">专题 2D · 内地十八行省督抚藩臬分布暨八大边疆专署全表</h3>
+              <p style="font-size:0.86rem;color:var(--ink-muted);margin:0;" data-i18n="provDesc">总督管哪几省？为什么直隶、四川、甘肃不设巡抚？哪三省没有总督？按片区或关键词一键速查全国督抚驻地与藩臬配置。</p>
+            </div>
+            <input type="search" id="provSearchInput" class="search-input" data-i18n-placeholder="provSearchPh" placeholder="筛选省名、总督或省会（如：江宁、苏州、四川、广东、伊犁）…" aria-label="Province filter">
+          </div>
+          <div class="reign-tabs" id="provRegionTabs" style="margin-bottom:12px;"></div>
+          <div class="table-scroll">
+            <table class="huidian-table">
+              <thead>
+                <tr id="provTableHeadRow"></tr>
+              </thead>
+              <tbody id="provTableBody"></tbody>
+            </table>
+          </div>
+          <h4 style="margin:22px 0 8px;color:var(--indigo-official);" id="frontierSubheading"></h4>
+          <div class="frontier-grid" id="frontierPostsGrid"></div>
+        </div>
+
+        <!-- 2E: 八旗二十四旗与绿营体系 -->
+        <div id="military-system" class="card" style="margin-top:28px;">
+          <h3 style="margin-bottom:6px;" data-i18n="milTitle">专题 2E · 双重兵制：八旗二十四旗京师环卫与绿营九级体系</h3>
+          <p style="font-size:0.86rem;color:var(--ink-muted);margin:0 0 14px;" data-i18n="milDesc">据乾隆《会典》卷九十五及兵部诸卷整理，看清帝国如何用八旗上三旗拱卫九门，又靠汉人绿营散布十八省镇戍地方。</p>
+          <div class="grid-2" id="militarySplitContainer"></div>
         </div>
       </div>
     </section>
@@ -57,6 +105,8 @@
   <script src="js/data/ui_i18n.js"></script>
   <script src="js/data/huidian_static_data.js"></script>
   <script src="js/data/huidian_static_en.js"></script>
+  <script src="js/data/huidian_encyclopedia_zh.js"></script>
+  <script src="js/data/huidian_encyclopedia_en.js"></script>
   <script src="js/layout.js"></script>
   <script src="js/charts.js"></script>
   <script src="js/app.js"></script>

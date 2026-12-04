@@ -18,6 +18,7 @@ window.HUIDIAN_STATIC_DATA_EN = {
       vol_tu: 0,
       total_vols: 162,
       structure_label: "Statutes & Precedents Combined (after Ming Huidian)",
+      format_note: "10 slipcases, 80 volumes (1 prefatory volume + 79 volumes covering 162 juan)",
       editors: "Supervised by Isangga, Wang Xi, et al.",
       innovation: "The Qing dynasty's first imperial administrative canon after entering Beijing. Modeled on the Ming Huidian, it organized rules by central office while embedding administrative precedents directly beneath each statutory clause.",
       highlight_student: "Think of it as the Qing court's first 'Imperial Operations Manual'—listing every ministry, what each staff member owned, and the standard steps for daily government work.",
@@ -39,6 +40,7 @@ window.HUIDIAN_STATIC_DATA_EN = {
       vol_tu: 0,
       total_vols: 250,
       structure_label: "Statutes & Precedents Combined (Expanded)",
+      format_note: "14 slipcases, 100 volumes (1 prefatory volume + 99 volumes covering 250 juan)",
       editors: "Supervised by Yunlu, Zhang Tingyu, et al.",
       innovation: "Substantially enlarged the Kangxi canon from 162 to 250 juan to incorporate new ministerial ordinances, fiscal adjustments, and ceremonial regulations from late Kangxi and early Yongzheng.",
       highlight_student: "As the empire consolidated frontier rule and launched fiscal reforms like yanglian anti-corruption stipends, new rules piled up until 162 volumes could no longer hold them.",
@@ -62,6 +64,7 @@ window.HUIDIAN_STATIC_DATA_EN = {
       vol_tu: 0,
       total_vols: 280,
       structure_label: "Split Framework: Core Statutes (Dian) + Precedents (Zeli)",
+      format_note: "100-juan Statutes + 180-juan Zeli preserved complete inside the Imperial Wenyuange Siku Quanshu",
       editors: "Chief Editors Neqin, Fuheng, Zhang Tingyu, et al.",
       innovation: "The decisive editorial revolution of all five editions: enduring constitutional rules were distilled into 100 juan of Statutes, while mutable operational precedents moved into 180 juan of Zeli, alongside new dedicated chapters on Eight Banners and Imperial Guard commands.",
       highlight_student: "Emperor Qianlong realized mixing permanent laws with temporary patches caused confusion. He split the code in two: unchanging core laws went into the Statutes, and day-to-day updates went into the Precedents.",
@@ -83,6 +86,7 @@ window.HUIDIAN_STATIC_DATA_EN = {
       vol_tu: 132,
       total_vols: 1132,
       structure_label: "Tripartite Architecture: Statutes + Shili + Illustrations",
+      format_note: "Statutes: 10 cases/40 vols; Shili: 72 cases/360 vols; Illustrations: 10 cases/40 vols",
       editors: "Supervised by Tuojin, Cao Zhenyong, et al.",
       innovation: "Renamed Zeli to Huidian Shili (Collected Precedents), spun off ritual, regalia, and cartographic plates into 132 juan of Daqing Huidian Tu, and promoted the Grand Council (Junjichu) to its own dedicated juan.",
       highlight_student: "From Jiaqing onward, the code became a clean three-part suite: concise core laws (Huidian), a massive chronological casebook (Shili), and a visual encyclopedia of maps and official robes (Tu).",
@@ -104,6 +108,7 @@ window.HUIDIAN_STATIC_DATA_EN = {
       vol_tu: 270,
       total_vols: 1590,
       structure_label: "Monumental Tripartite Synthesis (1,590 Juan)",
+      format_note: "Statutes: 6 cases/36 vols; Shili: 64 cases/384 vols; Illustrations: 12 cases/73 vols",
       editors: "Compiled by Kungang, Wu Shumei, et al.",
       innovation: "The final and largest edition (1,590 juan total). Added full chapters for the Zongli Yamen (Foreign Affairs Board), modern firearms divisions, telegraphic memorials/edicts, and latitude-longitude surveyed provincial atlases.",
       highlight_student: "By 1899, this ancient dynastic rulebook remarkably included rules for encrypted telegraph orders and Western diplomatic audiences without kowtowing.",
@@ -575,6 +580,7 @@ window.HUIDIAN_STATIC_DATA_EN = {
   primary_sources: [
     {
       id: "ps_fanli",
+      category: "pivot",
       title: "Qianlong Daqing Huidian, Fanli: 'Statutes as Frame, Precedents as Detail'",
       source_ref: "Qianlong 29 Palace Edition (Wenyuange Siku Quanshu), Introductory Rules",
       original_text: "一、會典以典章會要為義，所載必經久常行之制。茲編於國家大經大法，官司所守，朝野所遵，皆總括綱領，勒為完書。其諸司事例，隨時損益……縷析條分，並詳《則例》。以典為綱，以則為目，庶詳略有體。",
@@ -589,6 +595,7 @@ window.HUIDIAN_STATIC_DATA_EN = {
     },
     {
       id: "ps_neige",
+      category: "pivot",
       title: "Qianlong Huidian, Juan 2: Grand Secretariat Tiben Processing",
       source_ref: "Qianlong Qinding Daqing Huidian, Juan 2, 'Neige'",
       original_text: "各部院及直省題疏到內閣（舊制公事用題本，私事用奏本，乾隆十三年定並改題本），大學士票擬進呈，得旨轉下六科鈔發各部院施行，以副本錄旨，送皇史宬存貯。如原疏折出未定處分，俟御門聽政時，滿學士一人敷奏折本，大學士面奉諭旨，如前施行。",
@@ -604,6 +611,7 @@ window.HUIDIAN_STATIC_DATA_EN = {
     },
     {
       id: "ps_tongzheng",
+      category: "pivot",
       title: "Qianlong Huidian, Juan 81: Office of Transmission Entry Gate",
       source_ref: "Qianlong Huidian, 'Tongzheng Shisi' compared with Jiaqing Edition",
       original_text: "（乾隆本）凡內外臣工封事，許自達其陳事之疏，在京徑送內閣，在外皆郵遞至司，移送內閣，進呈御覽。（嘉慶本精簡為）掌納各省之題本，以達於內閣。",
@@ -618,6 +626,7 @@ window.HUIDIAN_STATIC_DATA_EN = {
     },
     {
       id: "ps_zongrenfu",
+      category: "pivot",
       title: "Qianlong Huidian, Juan 1: Imperial Clan Governance & Han Clerks",
       source_ref: "Qianlong Huidian, Juan 1, 'Zongrenfu'",
       original_text: "宗令一人，左、右宗正各一人，左、右宗人各一人……掌皇族之屬籍，以時修輯《玉牒》，辨昭穆，序爵祿，均其惠養而布之教令，凡親疏之屬胥受治焉。府丞一人（用漢人），掌校理漢文冊籍。",
@@ -632,6 +641,7 @@ window.HUIDIAN_STATIC_DATA_EN = {
     },
     {
       id: "ps_hubu",
+      category: "boards",
       title: "Huidian, Hubu: Provincial Fiscal Auditing Across 14 Bureaus",
       source_ref: "Qianlong / Guangxu Huidian, 'Hubu'",
       original_text: "戶部：尚書，滿、漢各一人，左、右侍郎，滿、漢各一人，掌天下土田、戶口、財穀之政，平準出納，以均邦賦。屬司十有四……江南清吏司……掌稽江蘇、安徽二布政使司民賦收支奏冊，兼核江寧、蘇州織造支銷奏冊……",
@@ -646,6 +656,7 @@ window.HUIDIAN_STATIC_DATA_EN = {
     },
     {
       id: "ps_duchayuan",
+      category: "boards",
       title: "Huidian, Juan 81: Censorate Circuit Audits",
       source_ref: "Qianlong Huidian, Juan 81, 'Duchayuan'",
       original_text: "左都御史，滿、漢各一人；左副都御史，滿、漢各二人，掌察核官常、整飭綱紀……江南道掌印監察御史，分理江南刑名，稽察戶部寶泉局……監督在京十有二倉，總督漕運，磨勘三庫、月終奏銷之籍。",
@@ -660,6 +671,7 @@ window.HUIDIAN_STATIC_DATA_EN = {
     },
     {
       id: "ps_zongli",
+      category: "frontier_law",
       title: "Guangxu Huidian, Juan 99: Zongli Yamen & Telegraphic Memorials",
       source_ref: "Guangxu 25 Edition (1899), Juan 99, 'Zongli Geguo Shiwu Yamen'",
       original_text: "總理各國事務，親郡王、貝勒、大臣……掌各國盟約，昭布朝廷德信……凡電旨則迅譯以行，遇電奏到，則迅譯以遞。軍機處進呈御覽……使臣行禮，如見其國君。",
@@ -674,6 +686,7 @@ window.HUIDIAN_STATIC_DATA_EN = {
     },
     {
       id: "ps_edicts",
+      category: "precedents",
       title: "Qianlong Shidian Edicts (1787 & 1795): Cross-Checking vs. Channel Drift",
       source_ref: "Chang Jianhua, Qianlong Shidian (2010), pp. 419, 478",
       original_text: "（乾隆五十二年）各省總兵例得專折奏事……如果所奏與督撫不同，原可收兼聽之益。\n（乾隆六十年）自康熙年間行用奏折以來，各省尋常事件只係照例題報。乾隆中葉以後，督撫每將例應具題之件改為奏折，題奏淆雜，不能劃一。",
@@ -685,6 +698,126 @@ window.HUIDIAN_STATIC_DATA_EN = {
       research_value: "Highlights why Qing historians read static Huidian codes alongside chronological imperial edicts to track tension between formal rules and everyday administrative practice.",
       cite_gbt: "常建华编著．乾隆事典［M］．长春：吉林文史出版社，2010：419，478．",
       cite_chicago: "Chang Jianhua 常建華, ed. Qianlong shidian 乾隆事典 (Changchun: Jilin Wenshi Chubanshe, 2010), 419, 478."
+    },
+    {
+      id: "ps_junjichu",
+      category: "pivot",
+      title: "Guangxu Huidian, Juan 3: Grand Council Directives & Court Letters",
+      source_ref: "Guangxu 25 Qinding Daqing Huidian, Juan 3",
+      original_text: "辦理軍機處：軍機大臣掌書諭旨，綜軍國之要，以贊上治機務。常日直禁庭，以待召見……凡諭旨明降者既述，則下於內閣；諭軍機大臣行者既述，則封寄焉……議大政，讞大獄，得旨則與部院大臣或刑部堂官會訊；臨時軍旅，則考其山川道里與兵馬錢糧之數，以備顧問。",
+      plain_translation: "On continuous palace duty inside the Forbidden City, Grand Councilors draft imperial edicts and oversee grand state and military affairs. Publicly promulgated edicts pass down to the Grand Secretariat; confidential instructions transmitted in their names are sealed directly as express Court Letters (Tingji). When campaigns arise, they consult terrain, relay distances, troop counts, and treasury figures on demand.",
+      glossary: [
+        { term: "Open Edicts vs. Tingji", desc: "Public decrees went through Neige; sealed Tingji bypassed Neige directly by courier relay to provincial leaders." },
+        { term: "Terrain & Logistics Briefing", desc: "Demonstrates the Grand Council functioned as executive military staff rather than a passive clerical pool." }
+      ],
+      research_value: "Unprinted as a dedicated chapter in Qianlong 1764, the Grand Council entered official codification at Juan 3 in Jiaqing/Guangxu.",
+      cite_gbt: "［清］昆冈等奉敕修．钦定大清会典：卷三·办理军机处［M］．光绪二十五年石印本．",
+      cite_chicago: "Kungang 崑岡 et al., comp. Qinding Daqing huidian 欽定大清會典, juan 3, \"Banli Junjichu\" 辦理軍機處 (1899 ed.)."
+    },
+    {
+      id: "ps_libu_xuan",
+      category: "boards",
+      title: "Qianlong Huidian, Juan 5: Personnel Entry Tracks & Imperial Appointments",
+      source_ref: "Qianlong Huidian, Juan 5, 'Libu · Bureau of Appointments'",
+      original_text: "凡滿漢出身之途：由科目，由貢監，由蔭生，由薦舉，由吏員。遷秩改除，在京四品以上及翰詹官、在外運使以上官，列名請特簡；郎中道府以下循例銓選……舉人授職，近省俟會試三科後、遠省會試一科後，呈部註冊以知縣用……至署職、試俸、開復、起復、降補、改補、迴避、告假悉有定制。",
+      plain_translation: "Manchu and Han candidates entered civil office through five tracks: examinations, academy studentships, hereditary yin privileges, special recommendations, or senior clerkships. Positions Grade 4 and above in Beijing plus provincial Salt Controllers and above awaited imperial selection from Personnel's roster; Bureau Directors, Prefects, and Magistrates below followed statutory selection lotteries and waiting lists, with explicit mourning and avoidance rules.",
+      glossary: [
+        { term: "Imperially Shortlisted Posts (特簡)", desc: "Senior offices filled by the Emperor selecting directly from Personnel's biographical rosters rather than public lottery." },
+        { term: "Regional Waiting Equity", desc: "Provincial Juren from distant regions like Yunnan/Sichuan qualified for magistrate rosters after one Metropolitan failure instead of three." }
+      ],
+      research_value: "Pinpoints the constitutional boundary separating imperial discretionary patronage at the top from routine bureaucratic allotment below.",
+      cite_gbt: "［清］傅恒等奉敕撰．钦定大清会典：卷五·吏部［M］．乾隆二十九年内府刻本．",
+      cite_chicago: "Qinding Daqing huidian 欽定大清會典, juan 5, \"Libu Quanzheng\" 吏部銓政 (1764 ed.)."
+    },
+    {
+      id: "ps_hubu_feng",
+      category: "boards",
+      title: "Qianlong Huidian, Juan 18: Statutory Base Pay, Double Stipend & Rice",
+      source_ref: "Qianlong Huidian, Juan 18, 'Hubu · Salaries & Military Pay'",
+      original_text: "在京文職、八旗武職：一品官百八十兩，二品百五十五兩，三品百三十兩，四品百有五兩，五品八十兩，六品六十兩，七品四十五兩，八品四十兩，均正從同祿；九品三十三兩，從九品三十一兩各有奇，未入流與從九品同……文職於正俸外加增一倍，曰恩俸。祿米自王公至文武官弁，均以俸定數，每俸銀一兩支米一斛。外文職自一品至未入流，頒祿與內文職正俸同。",
+      plain_translation: "Beijing civil officials and Eight Banner officers received identical base salaries across upper/lower sub-grades from Grade 1 (180 taels/yr) down to Grade 7 (45 taels) and Unranked (31.52 taels). Metropolitan civil servants also received a 100% Grace Double Stipend (Enfeng) plus 1 hu of government grain per tael of base salary, while provincial civil officials drew identical nominal base pay before adding Yanglian stipends.",
+      glossary: [
+        { term: "Identical Sub-Grade Pay", desc: "From Grade 1 down through Grade 8, regular and associate sub-ranks shared identical nominal silver pay." },
+        { term: "Semi-Annual Disbursement", desc: "Salaries were distributed twice a year in Month 2 (spring) and Month 8 (autumn) rather than monthly." }
+      ],
+      research_value: "Explains the structural root of low statutory base pay—clarifying why Yongzheng's Yanglian stipends were indispensable to keep provincial offices solvent.",
+      cite_gbt: "［清］傅恒等奉敕撰．钦定大清会典：卷十八·户部俸饷［M］．乾隆二十九年内府刻本．",
+      cite_chicago: "Qinding Daqing huidian 欽定大清會典, juan 18, \"Hubu Fengxiang\" 戶部俸餉 (1764 ed.)."
+    },
+    {
+      id: "ps_libu_gongju",
+      category: "boards",
+      title: "Qianlong Huidian, Juan 31: Triennial Civil Examination Schedule",
+      source_ref: "Qianlong Huidian, Juan 31, 'Rites · Examination Statutes'",
+      original_text: "凡試有定期，歲在子卯午酉，以八月鄉試；丑辰未戌，以三月會試。均於九日、十有二日、十有五日鎖闈三試之……殿試以四月二十六日，傳臚以五月一日。凡試以文藝：鄉會試均第一場書藝三、論一，第二場經藝四、五言八韻詩一，第三場時務策五；殿試御製策問，令貢士條對。",
+      plain_translation: "Civil examinations ran on an iron clockwork cycle: Provincial Exams in Month 8 of Zi/Mao/Wu/You years and Metropolitan Exams in Month 3 of Chen/Xu/Chou/Wei years, each sealed inside compounds across Days 9, 12, and 15. Session 1 tested Four Books essays and discourse; Session 2 Five Classics essays and regulated poetry; Session 3 five statecraft policy essays—culminating on 4/26 in an imperial policy essay and 5/1 roll call.",
+      glossary: [
+        { term: "Sealed Examination Compound (鎖闈)", desc: "Strict three-session lockdown isolating examiners and thousands of candidates against external leaks." },
+        { term: "Imperial Policy Essays (策問)", desc: "Examined practical questions of taxation, hydraulic works, military frontiers, and governance rather than prose alone." }
+      ],
+      research_value: "Demonstrates that Qing civil exams combined classical textual orthodoxy with substantial statecraft and public-administration policy essays.",
+      cite_gbt: "［清］傅恒等奉敕撰．钦定大清会典：卷三十一·礼部［M］．乾隆二十九年内府刻本．",
+      cite_chicago: "Qinding Daqing huidian 欽定大清會典, juan 31, \"Libu Gongju\" 禮部貢舉 (1764 ed.)."
+    },
+    {
+      id: "ps_bingbu_ma",
+      category: "boards",
+      title: "Qianlong Huidian, Juan 66: Cavalry Herds & North-South Horse Lifespans",
+      source_ref: "Qianlong Huidian, Juan 66, 'War · Bureau of Communications'",
+      original_text: "凡牧馬：八旗馬每歲季春，由部以出牧之數具奏……領赴口外馬場，擇水草丰茂處牧養，歸牧之期以八九月為率。陝甘牧馬場……通計三馬得一匹，至三歲均齊，計其盈虧為賞罰。凡直省營馬……報斃定以年限：江南、江西、福建、浙江、湖北、湖南、四川、廣東、廣西、雲南、貴州三年；直隸、山東、山西、河南、陝西、甘肅五年。未及期斃者責賠。",
+      plain_translation: "War rotated Banner cavalry horses out beyond the Great Wall to steppe pastures every spring until early autumn fatness, while auditing Northwest state studs every three years for foal reproduction bonuses. Notably, provincial cavalry horse mortality depreciation varied by climate: humid southern provinces allowed replacement every 3 years, whereas drier northern provinces enforced a 5-year service minimum before replacement funds applied.",
+      glossary: [
+        { term: "Climate-Adjusted Horse Quotas", desc: "Southern 3-year vs. northern 5-year lifespans reveal sharp ecological adaptation embedded inside statutory military rules." },
+        { term: "Mutual Remount Pool (朋扣)", desc: "Monthly micro-deductions from cavalry troopers' rations funding replacement mount purchases." }
+      ],
+      research_value: "Shows how the early modern Qing logistics state codified regional ecology directly into budgetary audit thresholds.",
+      cite_gbt: "［清］傅恒等奉敕撰．钦定大清会典：卷六十六·兵部［M］．乾隆二十九年内府刻本．",
+      cite_chicago: "Qinding Daqing huidian 欽定大清會典, juan 66, \"Bingbu Mazheng\" 兵部馬政 (1764 ed.)."
+    },
+    {
+      id: "ps_xingbu_qiushen",
+      category: "frontier_law",
+      title: "Qianlong Huidian, Juan 69: Trial Restraints, Farming Pause & Clemency",
+      source_ref: "Qianlong Huidian, Juan 69, 'Justice · Hearings & Clemency'",
+      original_text: "凡鞫獄官聽訟，依原告人本狀推問，不得於狀外別求他事……不得刪改供辭、鍛鍊成招。凡農忙停訟，歲以四月始、七月止，戶口婚姻田土細事不得受理，命盜重案不在此限。凡熱審，歲於小滿後十日始、立秋前一日止……凡獄囚日給倉米一升，冬給棉衣一襲，夜給燈油，病者給醫藥。",
+      plain_translation: "Magistrates must adjudicate strictly within the plaintiff's petition without fabricating extra charges or altering recorded confessions. Every lunar Months 4 to 7, civil debt, marriage, and land suits halt nationwide so peasants complete harvests—while homicide and robbery proceed unchecked. Midsummer 'Hot Assizes' ease lesser punishments to prevent jail deaths, and Huidian guarantees every inmate 1 sheng daily rice, winter padded coats, lamp oil, and medical care.",
+      glossary: [
+        { term: "Farming Moratorium (農忙停訟)", desc: "Paused minor civil dockets for four peak agricultural months so litigation would not disrupt grain harvests." },
+        { term: "Statutory Recovery (保辜)", desc: "Mandatory 20-, 30-, or 50-day injury healing periods distinguishing non-lethal assault from capital homicide." }
+      ],
+      research_value: "Refutes caricatures of arbitrary pre-modern justice by documenting explicit evidentiary limits, agricultural-season flexibility, and statutory prison rations.",
+      cite_gbt: "［清］傅恒等奉敕撰．钦定大清会典：卷六十九·刑部［M］．乾隆二十九年内府刻本．",
+      cite_chicago: "Qinding Daqing huidian 欽定大清會典, juan 69, \"Xingbu Qinxu\" 刑部欽恤 (1764 ed.)."
+    },
+    {
+      id: "ps_gongbu_he",
+      category: "boards",
+      title: "Qianlong Huidian, Juan 74: River Directors-General & Grand Canal Control",
+      source_ref: "Qianlong Huidian, Juan 74, 'Works · Waterways'",
+      original_text: "凡河道工程，黃淮二瀆為大，運河次之，永定河又次之……江南河道總督一人，掌黃淮會流入海、洪澤湖刷黃濟運、南北運河泄水行漕及瓜洲江工支河湖港疏浚堤防之事……山東河南河道總督一人，掌黃河南下、汶水分流、運河蓄泄及支河湖港疏浚堤防之事。",
+      plain_translation: "Imperial hydraulic engineering prioritized the Yellow and Huai Rivers first, the Grand Canal second, and the Yongding River third. Two viceregal Directors-General divided the system: the Southern River Director harnessed clear Hongze Lake outflows to scour Yellow River silt and float grain barges across Jiangsu, while the Eastern Director regulated mid-course dikes and Shandong sluice-gate feeder waters.",
+      glossary: [
+        { term: "Scouring Silt via Clear Outflow (刷黃濟運)", desc: "High-precision hydrological strategy harnessing Hongze Lake's higher level to push Yellow River sediment out to sea." },
+        { term: "Dedicated River Troops", desc: "Separate river battalions and specialized dike sub-prefects maintained continuous structural surveillance." }
+      ],
+      research_value: "Documents the monumental hydraulic administration safeguarding the empire's grain-tribute artery across provincial borders.",
+      cite_gbt: "［清］傅恒等奉敕撰．钦定大清会典：卷七十四·工部［M］．乾隆二十九年内府刻本．",
+      cite_chicago: "Qinding Daqing huidian 欽定大清會典, juan 74, \"Gongbu Dushui\" 工部都水 (1764 ed.)."
+    },
+    {
+      id: "ps_lifan_baqi",
+      category: "frontier_law",
+      title: "Qianlong Huidian, Juan 79 & 95: Lifanyuan 6 Bureaus & Eight-Gate Defense",
+      source_ref: "Qianlong Huidian, Juan 79 ('Lifanyuan') & Juan 95 ('Eight Banners')",
+      original_text: "（卷七十九）理藩院尚書一人，左右侍郎各一人，均滿洲或以蒙古補授……掌內外藩蒙古、回部之政令，控馭撫綏，以固邦翰，所屬有旗籍、王會、典屬、柔遠、徠遠、理刑六司。\n（卷九十五）凡八旗序次：曰鑲黃、曰正黃、曰正白為上三旗；曰正紅、曰鑲白、曰鑲紅、曰正藍、曰鑲藍為下五旗……皆四周星拱，以環衛宸居。",
+      plain_translation: "Staffed exclusively by Manchu and Mongol officers through six specialized bureaus, the Lifanyuan governed Inner and Outer Mongolia, Tibet, Qinghai, and Xinjiang according to regional legal and religious customs rather than enforcing county conformity. Simultaneously inside Beijing, the Three Upper Banners (Bordered Yellow, Plain Yellow, Plain White) led the Five Lower Banners arrayed radially around all eight Inner City gates 'like stars orbiting the North Star around the Forbidden City.'",
+      glossary: [
+        { term: "Customary Multi-Ethnic Governance", desc: "Institutionalized pluralism adapting law and local titles (Jasagh, Ambans, Beks) across Inner Asian frontiers." },
+        { term: "Star-Ringed Capital Garrisons", desc: "Symmetric Left and Right Banner wing residential zones mapped military readiness directly onto Beijing urban geography." }
+      ],
+      research_value: "Pairing these two chapters illuminates the twin institutional pillars of Qing imperial durability: capital Banner cohesion and flexible Inner Asian frontier rule.",
+      cite_gbt: "［清］傅恒等奉敕撰．钦定大清会典：卷七十九、九十五［M］．乾隆二十九年内府刻本．",
+      cite_chicago: "Qinding Daqing huidian 欽定大清會典, juan 79 & 95 (1764 ed.)."
     }
   ],
 
@@ -766,6 +899,7 @@ window.HUIDIAN_STATIC_DATA_EN = {
   quiz_questions: [
     {
       id: "q1",
+      track: "highschool",
       level: "High School Foundation",
       question: "Among the five Qing editions of the Daqing Huidian, which reign pioneered separating unchanging core Statutes (Dian) from evolving Precedents (Zeli)?",
       options: ["A. Kangxi Reign", "B. Yongzheng Reign", "C. Qianlong Reign", "D. Jiaqing Reign"],
@@ -775,6 +909,7 @@ window.HUIDIAN_STATIC_DATA_EN = {
     },
     {
       id: "q2",
+      track: "research",
       level: "Bridge: High School to College",
       question: "Comparing the 100-juan catalogs of Qianlong vs. Guangxu, which two chapters newly formalized in the Guangxu edition signal major institutional transformations?",
       options: [
@@ -789,6 +924,7 @@ window.HUIDIAN_STATIC_DATA_EN = {
     },
     {
       id: "q3",
+      track: "institutions",
       level: "Central Judicial Procedure",
       question: "Under Daqing Huidian Ministry of Justice regulations, local officials could not finalize capital sentences alone. Which three central organs jointly reviewed capital cases (the 'Three Judicial Offices')?",
       options: [
@@ -803,6 +939,7 @@ window.HUIDIAN_STATIC_DATA_EN = {
     },
     {
       id: "q4",
+      track: "highschool",
       level: "Regalia Identification",
       question: "If a Qing official wears a dark-indigo surcoat embroidered with the mythical single-horned beast Xiezhi on the square rank badge, what post does he hold?",
       options: [
@@ -817,6 +954,7 @@ window.HUIDIAN_STATIC_DATA_EN = {
     },
     {
       id: "q5",
+      track: "highschool",
       level: "Fiscal History",
       question: "Why did Yongzheng introduce 'Yanglian' anti-corruption stipends (400–2,000 taels for a magistrate) when a 7th-rank magistrate's Huidian base salary was only 45 taels?",
       options: [
@@ -831,6 +969,7 @@ window.HUIDIAN_STATIC_DATA_EN = {
     },
     {
       id: "q6",
+      track: "institutions",
       level: "Frontier Governance",
       question: "Which Qing central institution—absent in the Ming dynasty—was staffed by Manchu and Mongol officials to govern Mongolia, Tibet, Qinghai, and Xinjiang?",
       options: [
@@ -845,6 +984,7 @@ window.HUIDIAN_STATIC_DATA_EN = {
     },
     {
       id: "q7",
+      track: "research",
       level: "Research Methodology",
       question: "Why is reading only the 100-juan core Statutes of the Daqing Huidian without consulting Huidian Shili (Collected Precedents) risky for scholars?",
       options: [
@@ -859,6 +999,7 @@ window.HUIDIAN_STATIC_DATA_EN = {
     },
     {
       id: "q8",
+      track: "research",
       level: "Terminology Pitfall",
       question: "When encountering a Hubu or Gongbu archival document labeled 'Zouxiao' (奏銷), which institutional interpretation is accurate?",
       options: [
@@ -870,6 +1011,246 @@ window.HUIDIAN_STATIC_DATA_EN = {
       answer: 1,
       explanation: "A classic Qing terminology trap! Although 'Zouxiao' starts with 'Zou', it refers to statutory year-end revenue and engineering settlement ledgers audited through routine public Tiben—not secret Zouzhe.",
       anchor: "sources.html"
+    },
+    {
+      id: "q9",
+      track: "research",
+      level: "100-Juan Architecture",
+      question: "Examining the 100-juan catalog of the 1764 Qianlong Daqing Huidian, which ministry occupies by far the largest share (38 juan)—compared to only 2 juan for the Ministry of Justice?",
+      options: [
+        "A. Ministry of Personnel (only 5 juan)",
+        "B. Ministry of Revenue (12 juan)",
+        "C. Ministry of Rites (38 juan governing court ceremonies, regalia, civil exams, and state sacrifices)",
+        "D. Ministry of Works (8 juan)"
+      ],
+      answer: 2,
+      explanation: "Under Qing Confucian ritual governance, state sacrifices, court audiences, dress codes, and civil exams concentrated in Rites (38 juan), while granular criminal sentencing stayed in the separate Great Qing Code (Daqing Luli).",
+      anchor: "reigns.html#vol-explorer"
+    },
+    {
+      id: "q10",
+      track: "institutions",
+      level: "Six-Ministry Sub-Bureaus",
+      question: "Across Revenue's 14 regional bureaus, each audited both its home province and a cross-cutting national fiscal portfolio. Which inland bureau audited ALL maritime and overland customs duties nationwide?",
+      options: [
+        "A. Guangdong Bureau (home to Canton)",
+        "B. Jiangsu Bureau",
+        "C. Guizhou Bureau (far inland southwest bureau cross-checking Chongwen to Canton Customs!)",
+        "D. Fujian Bureau"
+      ],
+      answer: 2,
+      explanation: "To block local collusion between coastal tollhouses and coastal bureaus, Revenue placed national customs auditing under inland Guizhou Bureau, Grain Tribute under Yunnan Bureau, and Zhili taxes under Fujian Bureau.",
+      anchor: "architecture.html#sub-bureaus"
+    },
+    {
+      id: "q11",
+      track: "institutions",
+      level: "Provincial Governance",
+      question: "Among the Eighteen Inner Provinces codified in the Daqing Huidian, which single province separated its Viceroy and Governor into two cities AND maintained two Provincial Treasurers?",
+      options: [
+        "A. Guangdong (both GG and Governor sat in Guangzhou)",
+        "B. Jiangsu (GG of Liangjiang sat in Nanjing with Jiangning Treasurer, while Governor and Suzhou Treasurer sat in Suzhou)",
+        "C. Zhili",
+        "D. Zhejiang"
+      ],
+      answer: 1,
+      explanation: "Following the 1667 split of Jiangnan into Jiangsu and Anhui, Jiangsu's immense tax load led the court to split Jiangning and Suzhou Treasurers while stationing GG Liangjiang in Nanjing and the Jiangsu Governor in Suzhou.",
+      anchor: "architecture.html#provinces-matrix"
+    },
+    {
+      id: "q12",
+      track: "institutions",
+      level: "Banner Hierarchy",
+      question: "Per Qianlong Huidian Juan 95, which three banners formed the 'Upper Three Banners' directly commanded by the Emperor without princely lords and supplying Imperial Bodyguards?",
+      options: [
+        "A. Plain Yellow, Plain Red & Plain Blue",
+        "B. Bordered Yellow, Plain Yellow & Plain White",
+        "C. Bordered Yellow, Bordered White & Bordered Red",
+        "D. Plain White, Plain Red & Bordered Blue"
+      ],
+      answer: 1,
+      explanation: "After taking Plain White into crown control following Dorgon's death, the Emperor directly led Bordered Yellow, Plain Yellow, and Plain White ('Upper Three Banners'), while Banner princes held the remaining 'Lower Five.'",
+      anchor: "architecture.html#military-system"
+    },
+    {
+      id: "q13",
+      track: "highschool",
+      level: "Civil Examination Rhythm",
+      question: "Under Huidian Juan 31 ('Examination Statutes'), in which fixed Earthly Branch years did the triennial Provincial (Xiangshi) and Metropolitan (Huishi) exams occur?",
+      options: [
+        "A. Random leap years",
+        "B. Zi/Mao/Wu/You years in Month 8 (Provincial), followed by Chen/Xu/Chou/Wei years in Month 3 (Metropolitan) and Month 4 (Palace)",
+        "C. Every spring and autumn annually",
+        "D. Once every ten years alongside the Jade Genealogy"
+      ],
+      answer: 1,
+      explanation: "Juan 31 locked exams onto an exact alternating three-year astronomical cadence: Month 8 Zi/Mao/Wu/You for provincial Juren and Month 3 Chen/Xu/Chou/Wei for Beijing Jinshi, supplemented only by special imperial Grace Exams.",
+      anchor: "architecture.html#imperial-workflows"
+    },
+    {
+      id: "q14",
+      track: "highschool",
+      level: "Capital Appellate Assizes",
+      question: "During the annual Autumn Assizes reviewing capital sentences, which verdict spared a convicted felon's life on the fall execution roll?",
+      options: [
+        "A. 'Verifiably Guilty' (Qingshi — awaiting the Emperor's vermilion circle)",
+        "B. 'Deferred Execution' (Huanjue) or 'Filial Support Waiver' (Liuyang Chengsi for sole sons caring for elderly parents)",
+        "C. Immediate county-courtyard beheading",
+        "D. Transfer to the Ministry of Works coin mint"
+      ],
+      answer: 1,
+      explanation: "Only Qingshi prisoners went to the Emperor's autumn execution brush; Huanjue cases remained confined until eventual commutation to frontier exile, while Liuyang spared eligible non-treasonous sole sons.",
+      anchor: "architecture.html#imperial-workflows"
+    },
+    {
+      id: "q15",
+      track: "research",
+      level: "Judicial & Agrarian Timing",
+      question: "What did Huidian Juan 69 actually require under its famous 'Farming-Season Litigation Moratorium' (Nongmang Tingsong) from Month 4 to Month 7?",
+      options: [
+        "A. All courts shut completely—even murder and banditry went uninvestigated",
+        "B. Minor civil suits over marriage, households, debts, and land paused to protect farm labor, whereas homicide and robbery trials proceeded normally",
+        "C. Only Juren degree-holders could file lawsuits during summer",
+        "D. All civil cases moved directly to the Arrests Bureau"
+      ],
+      answer: 1,
+      explanation: "Juan 69 explicitly distinguished minor property/civil disputes from violent felonies, balancing agrarian labor preservation against strict criminal order.",
+      anchor: "sources.html#primary-sources"
+    },
+    {
+      id: "q16",
+      track: "research",
+      level: "Penal Clemency Calendar",
+      question: "To prevent prison heatstroke fatalities in Beijing between Lesser Heat and Autumn Begins each summer, what special judicial procedure did Huidian Justice stipulate?",
+      options: [
+        "A. Hot Assizes (Reshen — waiving/reducing bamboo and cangue penalties for minor inmates, excluding thieves)",
+        "B. Autumn Assizes (Qiushen — pre-winter death review)",
+        "C. Court Assizes (Chaoshen — clan reviews)",
+        "D. Capital Merit Audits (Jingcha)"
+      ],
+      answer: 0,
+      explanation: "Hot Assizes (Reshen) paired midsummer clemency for minor detainees and jail sanitation with pre-winter capital scrutiny at the Autumn Assizes.",
+      anchor: "reigns.html#administrative-clock"
+    },
+    {
+      id: "q17",
+      track: "highschool",
+      level: "Capital vs. Provincial Pay",
+      question: "Although Huidian Juan 18 assigned Beijing and provincial 7th-rank officials the same 45-tael base pay, what matching supplement did capital civil officials receive—and why did many still struggle financially?",
+      options: [
+        "A. They received provincial Yanglian stipends far exceeding Viceroys",
+        "B. They drew a 100% 'Grace Double Stipend' (Enfeng) plus grain—yet received ZERO Yanglian stipends, leaving them dependent on seasonal 'Ice/Charcoal Gifts'",
+        "C. Hanlin fellows confiscated local salt taxes",
+        "D. Double pay went only to palace bondservants"
+      ],
+      answer: 1,
+      explanation: "Enfeng doubled a 7th-rank capital clerk from 45 to 90 taels—tiny beside the 400–2,000-tael Yanglian available to provincial magistrates.",
+      anchor: "ranks.html#regalia-rules"
+    },
+    {
+      id: "q18",
+      track: "highschool",
+      level: "Historical Costume Check",
+      question: "If a historical drama depicts an ordinary provincial 7th-rank County Magistrate wearing a 108-bead Chaozhu court necklace while hearing trials, why does this violate the Daqing Huidian?",
+      options: [
+        "A. Chaozhu was worn uniformly by all ranks from 1a down to Unranked",
+        "B. Eligibility required Civil Rank 5+ or Military Rank 4+ (outside select capital posts like Hanlin/Censors/Rites); county magistrates ranked Grade 7a",
+        "C. Only county magistrates could wear Chaozhu while Viceroys could not",
+        "D. Magistrates had to wear Manchurian Dongzhu pearls exclusively"
+      ],
+      answer: 1,
+      explanation: "Per Huidian Juan 30 dress codes, 7th-rank provincial magistrates fell below the Civil Rank 5 threshold (and Dongzhu pearls were strictly reserved for Emperor, Empress Dowager, and Empress).",
+      anchor: "ranks.html#regalia-rules"
+    },
+    {
+      id: "q19",
+      track: "institutions",
+      level: "Anti-Nepotism Statutes",
+      question: "What multi-layered conflict-of-interest safeguard did Personnel's Avoidance Regulations enforce over rotating civil and military officers?",
+      options: [
+        "A. Local men were preferred as magistrates in their home towns",
+        "B. Officials could not serve in their native/ancestral province, within 500 li of home across provincial borders, or in the same office/province as close kin",
+        "C. Avoidance applied only to Han Chinese, never to Banner generals",
+        "D. Avoidance took effect only after ten years in post"
+      ],
+      answer: 1,
+      explanation: "Preventing 'border-edge loopholes' where a magistrate posted just across a provincial boundary remained near his hometown, Qianlong's 1784 edict reinforced the strict 500-li radius ban.",
+      anchor: "architecture.html#imperial-workflows"
+    },
+    {
+      id: "q20",
+      track: "institutions",
+      level: "Inner Asian Institutional Growth",
+      question: "Following the 1759 pacification of Xinjiang, which specialized bureau did Qianlong add to the Lifanyuan in 1761 to manage Hami, Turfan, and Southern Xinjiang Muslim Beks?",
+      options: [
+        "A. Jiangnan Bureau",
+        "B. Eastern Turkestan Bureau (Laiyuan Si — 'Attracting the Distant')",
+        "C. Bureau of Ceremonies (Yizhi Si)",
+        "D. Bureau of Arrests (Dubu Si)"
+      ],
+      answer: 1,
+      explanation: "Codified in Qianlong Huidian Juan 80, Laiyuan Si integrated Turko-Muslim civic governance under local Beks within the Lifanyuan's flexible frontier architecture.",
+      anchor: "architecture.html#sub-bureaus"
+    },
+    {
+      id: "q21",
+      track: "highschool",
+      level: "Geographical Clarification",
+      question: "Which three modern provinces comprised the jurisdiction of the famous 'Viceroy of Liangjiang' (Two Jiangs) stationed in Nanjing?",
+      options: [
+        "A. Zhejiang & Jiangxi",
+        "B. Jiangsu, Anhui & Jiangxi (derived from early Qing Jiangnan + Jiangxi Provinces)",
+        "C. Sichuan & Hubei along the Yangzi",
+        "D. Heilongjiang & Songhua River"
+      ],
+      answer: 1,
+      explanation: "'Two Jiangs' united the rich Lower Yangzi province of Jiangnan (split into Jiangsu and Anhui in 1667) with neighboring Jiangxi.",
+      anchor: "architecture.html#provinces-matrix"
+    },
+    {
+      id: "q22",
+      track: "institutions",
+      level: "Green Standard Command Chain",
+      question: "Which sequence correctly charts the statutory Qing Green Standard (Han standing army) officer hierarchy from provincial commander down to local picket leader?",
+      options: [
+        "A. Commander-in-Chief (Tidu) -> Brigade General (Zongbing) -> Colonel -> Lt. Col -> Major -> Captain -> 1st Capt. -> Lieutenant -> 2nd Lt. (Bazong)",
+        "B. Banner Commander -> Minister -> Governor -> Chancellor -> Clerk",
+        "C. Bodyguard -> Bitieshi Clerk -> Hanlin -> Zhuangyuan",
+        "D. Jail Warden -> Constable -> Prefect -> Magistrate"
+      ],
+      answer: 0,
+      explanation: "Regulated by the Ministry of War in Huidian Juan 59–67, this 9-step command ladder fielded roughly 600,000 troops across provincial garrisons and county outposts.",
+      anchor: "architecture.html#military-system"
+    },
+    {
+      id: "q23",
+      track: "research",
+      level: "Archival Material Culture",
+      question: "Why are the fireproof stone Imperial Historical Archives (Huangshicheng) and Grand Secretariat Red-Original Vaults crucial to modern Qing historians?",
+      options: [
+        "A. They housed imperial recreational poetry collections only",
+        "B. Huidian Juan 2 mandated archiving vermilion-endorsed Tiben duplicates inside Huangshicheng, preserving decades of imperial decisions and official logs intact",
+        "C. Secret palace memorials were displayed publicly at the stone gate",
+        "D. The building fell into disuse after the Ming dynasty"
+      ],
+      answer: 1,
+      explanation: "Juan 2 explicitly required copying imperial vermilion rescripts on Tiben duplicates for permanent stone storage—forming today's core Ming-Qing documentary collections.",
+      anchor: "sources.html#primary-sources"
+    },
+    {
+      id: "q24",
+      track: "research",
+      level: "End of the Traditional Code",
+      question: "Why did the monumental 1,590-juan Guangxu Daqing Huidian (1899) mark the final capstone of the traditional Huidian genre within just 6–12 years?",
+      options: [
+        "A. Only three chapters were ever printed",
+        "B. Its cutoff ended in 1896, and sweeping New Policies (Foreign Ministry 1901, abolishing Keju exams 1905, 1906 cabinet ministries & constitutional prep) outgrew Six-Board categories",
+        "C. Paper shortages halted distribution permanently",
+        "D. Fire destroyed every printing plate in 1900"
+      ],
+      answer: 1,
+      explanation: "Even after squeezing the Zongli Yamen and telegraphy into Juan 99–100, post-1901 administrative, educational, and military reforms dismantled the traditional Six-Board framework.",
+      anchor: "reigns.html#institutional-timeline"
     }
   ],
 
@@ -923,6 +1304,18 @@ window.HUIDIAN_STATIC_DATA_EN = {
       research_note: "Through the Ministry of Rites, early Qing rulers used uninterrupted examination cycles to integrate Han literati into the newly consolidated imperial bureaucracy."
     },
     {
+      id: "ev_1646_huishi",
+      year: 1646,
+      reign_date: "Shunzhi Year 3",
+      track: "diplomacy",
+      title: "Held First Qing Metropolitan & Palace Examinations (Chuanlu Established)",
+      short_label: "First Qing Jinshi",
+      huidian_ref: "Shili · Rites (Gongju)",
+      label_offset: "top",
+      plain_summary: "Following the autumn provincial exams of 1645, Beijing hosted the dynasty's inaugural spring Metropolitan Exam and Taihedian Palace Exam, crowning Fu Yijian first Qing Zhuangyuan.",
+      research_note: "Locked in the alternating Zi/Mao/Wu/You -> Chen/Xu/Chou/Wei triennial recruitment cadence bringing Han degree-holders rapidly into metropolitan boards."
+    },
+    {
       id: "ev_1658_neige",
       year: 1658,
       reign_date: "Shunzhi Year 15",
@@ -933,6 +1326,30 @@ window.HUIDIAN_STATIC_DATA_EN = {
       label_offset: "bottom",
       plain_summary: "Reorganized central offices around the Grand Secretariat to handle draft rescripts and routine Tiben memorials channeled through the Office of Transmission.",
       research_note: "Locked in Juan 2's institutional blueprint; even after strategic decisions shifted to the Grand Council under Yongzheng, the Grand Secretariat retained formal seniority."
+    },
+    {
+      id: "ev_1661_neiwufu",
+      year: 1661,
+      reign_date: "Shunzhi Year 18",
+      track: "pivot",
+      title: "Abolished Eunuch Thirteen Yamen & Restored Bondservant Imperial Household",
+      short_label: "Neiwufu Restored",
+      huidian_ref: "Qianlong Huidian Juan 87",
+      label_offset: "top",
+      plain_summary: "Upon Kangxi's accession, regents dismantled Shunzhi's Ming-style eunuch offices and empowered Upper-Three-Banner bondservants via the Imperial Household Department (Neiwufu).",
+      research_note: "Explains why the Qing avoided late-Ming eunuch dictatorship while placing seven palace bureaus and three courts directly under crown supervision."
+    },
+    {
+      id: "ev_1667_jiangnan",
+      year: 1667,
+      reign_date: "Kangxi Year 6",
+      track: "fiscal",
+      title: "Formally Split Jiangnan into Jiangsu & Anhui, Shaping the 18 Provinces",
+      short_label: "Jiangsu & Anhui",
+      huidian_ref: "Huidian Shili · Revenue & Personnel",
+      label_offset: "bottom",
+      plain_summary: "Following the 1664 split of Huguang into Hubei and Hunan, separating Jiangnan formally established the enduring Eighteen Inner Provinces blueprint.",
+      research_note: "Underpins the Ministry of Revenue's 14th regional bureau (Jiangnan Bureau) and Jiangsu's unique dual Treasurers at Jiangning and Suzhou."
     },
     {
       id: "ev_1690_kx_hd",
@@ -983,6 +1400,18 @@ window.HUIDIAN_STATIC_DATA_EN = {
       research_note: "Notice how statutory Huidian base pay remained unchanged on paper while Shili documented the massive practical expansion of legal local stipends."
     },
     {
+      id: "ev_1727_amban",
+      year: 1727,
+      reign_date: "Yongzheng Year 5",
+      track: "frontier",
+      title: "Dispatched Permanent Imperial Residents (Ambans) to Lhasa, Tibet",
+      short_label: "Lhasa Ambans",
+      huidian_ref: "Jiaqing Huidian · Lifanyuan",
+      label_offset: "top",
+      plain_summary: "Following regional stabilization, the Qing court installed two permanent Imperial Residents in Lhasa backed by garrison posts linking Sichuan and Tibet.",
+      research_note: "Anchored Qing central sovereignty in Tibet via Lifanyuan/Grand Council reporting decades before the 1793 Golden Urn ordinance."
+    },
+    {
       id: "ev_1729_junjichu",
       year: 1729,
       reign_date: "Yongzheng Year 7",
@@ -993,6 +1422,18 @@ window.HUIDIAN_STATIC_DATA_EN = {
       label_offset: "bottom",
       plain_summary: "Established confidential quarters steps away from the emperor's residence for urgent Northwestern campaign dispatches; formally cast its seal in 1732.",
       research_note: "Regarded formally as an ad hoc inner-court commission rather than a statutory ministry, it received no dedicated juan in the 1764 Qianlong Statutes."
+    },
+    {
+      id: "ev_1732_yz_hd",
+      year: 1732,
+      reign_date: "Yongzheng Year 10",
+      track: "pivot",
+      title: "Completed 250-Juan Yongzheng Huidian & Cast Grand Council Seal",
+      short_label: "YZ Code & Seal",
+      huidian_ref: "Yongzheng Huidian",
+      label_offset: "top",
+      plain_summary: "Zhang Tingyu's team delivered the expanded 250-juan Huidian in the very same year Rites cast an official seal formalizing 'Handling Grand Council Affairs.'",
+      research_note: "Side-by-side milestone showing the outer combined code hitting statutory bloat just as the streamlined inner Grand Council solidified."
     },
     {
       id: "ev_1747_ql_split",
@@ -1007,6 +1448,18 @@ window.HUIDIAN_STATIC_DATA_EN = {
       research_note: "Spanning 17 years of editing (1747–1764), Qianlong's structural separation defined the bibliographic template for both Jiaqing and Guangxu codes."
     },
     {
+      id: "ev_1750_delay",
+      year: 1750,
+      reign_date: "Qianlong Year 15",
+      track: "pivot",
+      title: "Enacted Strict Sanctions for Relay Delays on Grand Council Dispatches",
+      short_label: "Express Relay Law",
+      huidian_ref: "Qianlong Shidian p. 151",
+      label_offset: "bottom",
+      plain_summary: "Month 5 edict imposed graded demerits and dismissal rules for provincial courier stations delaying secret Grand Council Court Letters (Tingji).",
+      research_note: "Codified inside Shili Postal Statutes regulating 300- to 600-li daily express dispatches along empire-wide military post roads."
+    },
+    {
       id: "ev_1759_xinjiang",
       year: 1759,
       reign_date: "Qianlong Year 24",
@@ -1017,6 +1470,54 @@ window.HUIDIAN_STATIC_DATA_EN = {
       label_offset: "top",
       plain_summary: "Integrated Xinjiang via the General of Ili while appointing local Muslim Beks for civil administration—showcasing Qing indirect frontier governance.",
       research_note: "To record the new settlement, the Lifanyuan chapters in Qianlong's Huidian uniquely extended coverage through 1762 while other boards closed at 1758."
+    },
+    {
+      id: "ev_1762_ili",
+      year: 1762,
+      reign_date: "Qianlong Year 27",
+      track: "frontier",
+      title: "Created the Supreme Generalship of Ili Over North & South Xinjiang",
+      short_label: "General of Ili",
+      huidian_ref: "Qianlong Huidian Juan 80",
+      label_offset: "bottom",
+      plain_summary: "Established the General of Ili at Huiyuan City to command Banner/Green Standard garrisons and agricultural colonies—also marking the latest year entered in Qianlong's Statutes.",
+      research_note: "Complemented the newly founded Laiyuan Si bureau inside Lifanyuan coordinating Turko-Muslim Begs across oasis towns."
+    },
+    {
+      id: "ev_1767_qiushen",
+      year: 1767,
+      reign_date: "Qianlong Year 32",
+      track: "fiscal",
+      title: "Distributed Standardized 'Autumn Assizes Regulations' to All Provinces",
+      short_label: "Assize Standards",
+      huidian_ref: "Qianlong Shidian p. 279",
+      label_offset: "top",
+      plain_summary: "Just after completing the Qianlong Huidian and Zeli, the Ministry of Justice issued printed Autumn Assizes Guidelines so provinces judged Verifiably Guilty vs. Deferred consistently.",
+      research_note: "Curbed dozens of annual provincial reversals by the Nine Ministers during Beijing's autumn review."
+    },
+    {
+      id: "ev_1773_siku",
+      year: 1773,
+      reign_date: "Qianlong Year 38",
+      track: "diplomacy",
+      title: "Opened Siku Quanshu Bureau; Copied Complete Qianlong Statutes & Zeli",
+      short_label: "Siku Preservation",
+      huidian_ref: "Siku Catalog · History 13",
+      label_offset: "bottom",
+      plain_summary: "Imperial editors placed the full 100-juan Statutes and 180-juan Precedents at the head of the History/Statecraft division inside China's largest manuscript library.",
+      research_note: "Siku editors framed the Huidian as the direct institutional heir to the Zhouli, Tang Six Statutes, and Ming Collected Statutes."
+    },
+    {
+      id: "ev_1784_huibi",
+      year: 1784,
+      reign_date: "Qianlong Year 49",
+      track: "fiscal",
+      title: "Tightened '500-Li Native Avoidance' Rule for Expectant Provincial Staff",
+      short_label: "500-Li Avoidance",
+      huidian_ref: "Qianlong Shidian p. 400",
+      label_offset: "top",
+      plain_summary: "Closed border-county loopholes by forcing provincial appointees to avoid not just their home province, but any out-of-province county lying within 500 li of their ancestral home.",
+      research_note: "Recorded in Qianlong Year 49 Month 11 edicts; enforced during Personnel's monthly public appointment draws."
     },
     {
       id: "ev_1792_golden_urn",
@@ -1079,6 +1580,18 @@ window.HUIDIAN_STATIC_DATA_EN = {
       research_note: "Marked a major late-Qing shift from multi-ethnic Banner frontier pluralism toward standardized provincial integration later mirrored in Taiwan."
     },
     {
+      id: "ev_1885_taiwan",
+      year: 1885,
+      reign_date: "Guangxu Year 11",
+      track: "frontier",
+      title: "Created Taiwan Province & Admiralty Yamen (Late-Qing Expansion)",
+      short_label: "Taiwan Province",
+      huidian_ref: "Guangxu Huidian · Late Additions",
+      label_offset: "bottom",
+      plain_summary: "Following the Sino-French conflict, elevated Taiwan from a Fujian prefecture into China's twentieth province under Liu Mingchuan while founding the Navy Board.",
+      research_note: "Expanded the traditional 18 inner provinces toward 22 provinces (with Manchuria in 1907), documented in Guangxu's surveyed maps."
+    },
+    {
       id: "ev_1899_gx_hd",
       year: 1899,
       reign_date: "Guangxu Year 25",
@@ -1089,6 +1602,18 @@ window.HUIDIAN_STATIC_DATA_EN = {
       label_offset: "bottom",
       plain_summary: "The dynasty's grand 1,590-juan capstone documented foreign envoys, encrypted telegraphic memorials, and longitude-latitude maps just before imperial reforms.",
       research_note: "Reproduced today in the 1991 Zhonghua Shuju reprint; within six years after completion, the Zongli Yamen became the Ministry of Foreign Affairs (1901) and exams ended (1905)."
+    },
+    {
+      id: "ev_1905_abolish",
+      year: 1905,
+      reign_date: "Guangxu Year 31",
+      track: "diplomacy",
+      title: "Abolished 1,300-Year Civil Examinations & Created Ministry of Education",
+      short_label: "Exams Ended",
+      huidian_ref: "Late-Qing Edict (Post-1899 Epilogue)",
+      label_offset: "top",
+      plain_summary: "Just six years after the Guangxu Huidian appeared, an imperial decree terminated all traditional provincial and metropolitan civil exams in favor of modern schools.",
+      research_note: "Followed in 1906 by reorganizing the classic Six Ministries into eleven modern cabinet ministries—closing the historical era of the Huidian."
     }
   ],
 

@@ -51,6 +51,47 @@
           </div>
         </div>
         <div class="rank-grid" id="rankGrid"></div>
+
+        <!-- 3B: 正一品至未入流 19 级完整京外官阶与宗室八爵 -->
+        <div id="rank-matrix" class="card" style="margin-top:32px;">
+          <div class="search-bar-row">
+            <div>
+              <h3 style="margin-bottom:4px;" data-i18n="matrixTitle">专题 3B · 正一品至未入流 19 级完整京外文武官阶全表</h3>
+              <p style="font-size:0.86rem;color:var(--ink-muted);margin:0;" data-i18n="matrixDesc">涵括每级正从散阶称号、法定正俸、在京及各省文武代表官缺，附皇室宗爵八等岁俸表，支持输入任一官名即时查询其对应几品。</p>
+            </div>
+            <input type="search" id="rankMatrixSearchInput" class="search-input" data-i18n-placeholder="matrixSearchPh" placeholder="搜索官职名称或散阶（如：御史、知府、按察使、总兵、笔帖式）…" aria-label="Rank matrix search">
+          </div>
+          <div class="reign-tabs" id="rankMatrixTierTabs" style="margin-bottom:12px;"></div>
+          <div class="table-scroll">
+            <table class="huidian-table">
+              <thead><tr id="rankMatrixHeadRow"></tr></thead>
+              <tbody id="rankMatrixBody"></tbody>
+            </table>
+          </div>
+          <h4 style="margin:22px 0 8px;color:var(--cinnabar-deep);" id="nobilitySubheading"></h4>
+          <div class="frontier-grid" id="nobilityGrid"></div>
+        </div>
+
+        <!-- 3C: 冠服细制博物馆 -->
+        <div id="regalia-rules" class="card" style="margin-top:28px;">
+          <h3 style="margin-bottom:6px;" data-i18n="regaliaTitle">专题 3C · 冠服细制博物馆：四服场合、花翎眼数、朝珠与双俸薪银</h3>
+          <p style="font-size:0.86rem;color:var(--ink-muted);margin:0 0 14px;" data-i18n="regaliaDesc">补服只是官装冰山一角，礼服吉服何日穿着、谁才能戴三眼花翎、七品知县能否挂朝珠，全部有据可依。</p>
+          <div class="reign-tabs" id="regaliaTabs"></div>
+          <div id="regaliaStage"></div>
+        </div>
+
+        <!-- 3D: 公开《会典事例》养廉银全表与知县收支真账 -->
+        <div id="yanglian-schedule" class="card" style="margin-top:28px;">
+          <h3 style="margin-bottom:6px;" data-i18n="yanglianTitle">专题 3D · 公开《会典事例》督抚司道及知县养廉银实额暨收支账本</h3>
+          <p style="font-size:0.86rem;color:var(--ink-muted);margin:0 0 14px;" data-i18n="yanglianDesc">展示各地总督、巡抚、两司、学政、知府及知县法定养廉银档案定额，并细算七品知县真实衙门开销从何而来。</p>
+          <div class="table-scroll">
+            <table class="huidian-table">
+              <thead><tr id="yanglianHeadRow"></tr></thead>
+              <tbody id="yanglianBody"></tbody>
+            </table>
+          </div>
+          <div class="card-imperial" id="magistrateBudgetCard" style="margin-top:18px;"></div>
+        </div>
       </div>
     </section>
   </main>
@@ -64,6 +105,8 @@
   <script src="js/data/ui_i18n.js"></script>
   <script src="js/data/huidian_static_data.js"></script>
   <script src="js/data/huidian_static_en.js"></script>
+  <script src="js/data/huidian_encyclopedia_zh.js"></script>
+  <script src="js/data/huidian_encyclopedia_en.js"></script>
   <script src="js/layout.js"></script>
   <script src="js/charts.js"></script>
   <script src="js/app.js"></script>
